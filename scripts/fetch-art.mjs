@@ -1,5 +1,5 @@
-// Downloads portraits and icons for the dolls we have into the git-ignored art/ folder.
-// The art belongs to the game's owners: keep it for local preview unless you have permission to publish.
+// Downloads portraits and icons for the dolls we have into the art/ folder.
+// The art belongs to the game's owners.
 // Usage: node scripts/fetch-art.mjs [path to a local clone of the source repo]
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';

@@ -63,7 +63,7 @@ context: |
   - HTML and CSS first. JavaScript only when the platform cannot do it, as a small custom
     element, and the content stays readable without it.
   - Comfortable from 320 px to 3440 px, with touch, mouse and keyboard. Contrast at least 4.5:1.
-  - Game art stays in the git-ignored art/ folder and is never published. Every page must look
+  - Game art lives only in art/. It is published by the user's decision. Every page must look
     finished without it.
   - Internal links work under the repository base path (/<repo>/) and in both languages.
   - The site shows only what helps the player act. Research notes stay in docs. An unconfirmed
@@ -159,7 +159,7 @@ operations:
         - do public URLs and anchors still work, in both languages and under a base path
         - does everything work by keyboard and touch, at 320 px, and without art/ or JavaScript
         - is there needless JavaScript, a new dependency or a request to another site
-        - can game art, personal data or research notes get into the published site
+        - can personal data or research notes get into the published site
 
         # Feature (description below)
       - Stay inside the change. Mention other problems you notice, do not fix them silently.

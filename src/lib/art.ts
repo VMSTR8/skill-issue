@@ -1,8 +1,8 @@
 import type { ImageMetadata } from 'astro';
 
 /**
- * Optional game art from the git-ignored /art folder (see scripts/fetch-art.mjs).
- * In CI the folder does not exist, so every lookup is undefined and components draw a fallback.
+ * Optional game art from the /art folder (see scripts/fetch-art.mjs).
+ * Any file may be missing, so every use needs a fallback.
  */
 const files = import.meta.glob<{ default: ImageMetadata }>('/art/**/*.webp', { eager: true });
 
