@@ -1,5 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
+import Evidence from '@/components/ui/Evidence.astro';
 import { art } from '@/lib/art';
 import { i18n } from '@/i18n';
 interface Props { team: string }
@@ -27,7 +28,7 @@ const members = await Promise.all(
 				<span class="level">{m.investment}</span>
 				<span class="role">{m.role}</span>
 			</a>
-			<p><span class="who">{m.data.name}. {m.role}.</span> {m.why}</p>
+			<p><span class="who">{m.data.name}. {m.role}.</span> {m.why} {m.evidence && <Evidence kind={m.evidence} />}</p>
 		</li>
 	))}
 </ol></div>

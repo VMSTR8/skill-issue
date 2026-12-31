@@ -69,7 +69,12 @@ const teams = defineCollection({
 				doll: reference('dolls'),
 				investment: z.string().regex(/^V[0-6]$/),
 				role: text,
+				/** One sentence: why she is here and why at this place in the order. */
 				why: text,
+				/** Set when the place in the order is not confirmed. */
+				evidence: z.enum(['guide', 'inference', 'untested']).optional(),
+				/** Build advice that only matters in this team. */
+				tips: z.array(text).default([]),
 			}),
 		),
 		/** Doll whose follow-ups are triggered by allied targeted attacks. */

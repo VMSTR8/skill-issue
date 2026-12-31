@@ -1,6 +1,6 @@
 ---
 /**
- * Marks where a claim comes from. Readers see only what matters to them: a "testing" badge on
+ * Marks where a claim comes from. Readers see only what matters to them: an "untested" badge on
  * anything not confirmed. A claim backed by a source renders nothing, the kind stays in the content.
  */
 import { i18n } from '@/i18n';
@@ -8,7 +8,7 @@ interface Props { kind: 'guide' | 'inference' | 'untested' }
 const { kind } = Astro.props;
 const { t } = i18n(Astro.currentLocale);
 ---
-{kind !== 'guide' && <span>{t.testing}</span>}
+{kind !== 'guide' && <span data-terms>{t.untested}</span>}
 <style>
 	span { font-size: 0.8125rem; font-weight: 400; white-space: nowrap; padding: 0.05rem 0.45rem; border-inline-start: 3px solid; background: var(--surface-2); color: var(--warn); }
 </style>

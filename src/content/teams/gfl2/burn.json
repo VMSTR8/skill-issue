@@ -15,8 +15,8 @@
         "en": "Main damage"
       },
       "why": {
-        "ru": "Support Actions после targeted-атак союзников",
-        "en": "Support Actions after allied targeted attacks"
+        "ru": "Ходит первой: ульта должна сработать до targeted-атак союзников, на которые она отвечает",
+        "en": "Goes first: her ultimate must be active before the allied targeted attacks she answers"
       }
     },
     {
@@ -27,9 +27,15 @@
         "en": "Buffs, tiles"
       },
       "why": {
-        "ru": "Уязвимость к Burn и ещё одна Support Action для Qiongjiu",
-        "en": "Burn vulnerability and one more Support Action for Qiongjiu"
-      }
+        "ru": "До основного урона: вешает уязвимость к Burn и даёт Qiongjiu ещё одну Support Action",
+        "en": "Before the main damage: applies Burn vulnerability and gives Qiongjiu one more Support Action"
+      },
+      "tips": [
+        {
+          "ru": "Если на боссе важные баффы, возьми Dispassionate Support.",
+          "en": "If the boss relies on buffs, take Dispassionate Support."
+        }
+      ]
     },
     {
       "doll": "gfl2/loreley",
@@ -39,9 +45,19 @@
         "en": "Buffs, defense"
       },
       "why": {
-        "ru": "Glowing Embers, саммон, блок урона",
-        "en": "Glowing Embers, a summon, damage block"
-      }
+        "ru": "До основного урона: даёт команде Glowing Embers, ставит саммон и блокирует попадания",
+        "en": "Before the main damage: gives the team Glowing Embers, places a summon and blocks hits"
+      },
+      "tips": [
+        {
+          "ru": "Hidden Passion нужен для ульты в первый ход.",
+          "en": "Hidden Passion is needed for a turn 1 ultimate."
+        },
+        {
+          "ru": "С Vector V2 сигнатурное оружие слабее: их Attack Up II не складывается.",
+          "en": "With V2 Vector the signature weapon gives less: their Attack Up II does not stack."
+        }
+      ]
     },
     {
       "doll": "gfl2/cecilia",
@@ -51,9 +67,10 @@
         "en": "Second damage, shields"
       },
       "why": {
-        "ru": "Burn-атака каждый ход и бафф урона вне хода",
-        "en": "A Burn attack every turn and a buff to off-turn damage"
-      }
+        "ru": "После баффов и до Lewis: бьёт Burn каждый ход и успевает запустить Volley Fire",
+        "en": "After the buffs and before Lewis: makes a Burn attack every turn in time to set off Volley Fire"
+      },
+      "evidence": "inference"
     },
     {
       "doll": "gfl2/lewis",
@@ -63,9 +80,15 @@
         "en": "Second damage"
       },
       "why": {
-        "ru": "Volley Fire и быстрый набор Searing Flame",
-        "en": "Volley Fire and fast Searing Flame"
-      }
+        "ru": "Последняя: до её хода носители солдатиков успевают накопить ей Index",
+        "en": "Last: by her turn the tin soldier holders have built up her Index"
+      },
+      "tips": [
+        {
+          "ru": "Если на боссе важные баффы, возьми Protector of Innocence.",
+          "en": "If the boss relies on buffs, take Protector of Innocence."
+        }
+      ]
     }
   ],
   "counter": {
@@ -74,153 +97,7 @@
   },
   "rotations": [
     {
-      "id": "optimized",
-      "evidence": "inference",
-      "turns": [
-        {
-          "gfl2/qiongjiu": [
-            "momentum"
-          ],
-          "gfl2/vector": [
-            "finale",
-            "meltdown"
-          ],
-          "gfl2/loreley": [
-            "grace",
-            "redbound"
-          ],
-          "gfl2/cecilia": [
-            "ult",
-            "desens",
-            "targeted"
-          ],
-          "gfl2/lewis": [
-            "funball"
-          ]
-        },
-        {
-          "gfl2/qiongjiu": [
-            "momentum"
-          ],
-          "gfl2/vector": [
-            "portent"
-          ],
-          "gfl2/loreley": [
-            "brand",
-            "prelude"
-          ],
-          "gfl2/cecilia": [
-            "positive",
-            "area"
-          ],
-          "gfl2/lewis": [
-            "cleanup"
-          ]
-        },
-        {
-          "gfl2/qiongjiu": [
-            "momentum"
-          ],
-          "gfl2/vector": [
-            "finale",
-            "meltdown"
-          ],
-          "gfl2/loreley": [
-            "redbound",
-            "prelude"
-          ],
-          "gfl2/cecilia": [
-            "desens",
-            "targeted"
-          ],
-          "gfl2/lewis": [
-            "carnival"
-          ]
-        },
-        {
-          "gfl2/qiongjiu": [
-            "momentum"
-          ],
-          "gfl2/vector": [
-            "portent"
-          ],
-          "gfl2/loreley": [
-            "grace",
-            "brand"
-          ],
-          "gfl2/cecilia": [
-            "ult",
-            "positive",
-            "area"
-          ],
-          "gfl2/lewis": [
-            "funball"
-          ]
-        },
-        {
-          "gfl2/qiongjiu": [
-            "momentum"
-          ],
-          "gfl2/vector": [
-            "finale",
-            "meltdown"
-          ],
-          "gfl2/loreley": [
-            "redbound",
-            "prelude"
-          ],
-          "gfl2/cecilia": [
-            "desens",
-            "targeted"
-          ],
-          "gfl2/lewis": [
-            "cleanup"
-          ]
-        },
-        {
-          "gfl2/qiongjiu": [
-            "momentum"
-          ],
-          "gfl2/vector": [
-            "portent"
-          ],
-          "gfl2/loreley": [
-            "brand",
-            "prelude"
-          ],
-          "gfl2/cecilia": [
-            "positive",
-            "area"
-          ],
-          "gfl2/lewis": [
-            "carnival"
-          ]
-        },
-        {
-          "gfl2/qiongjiu": [
-            "momentum"
-          ],
-          "gfl2/vector": [
-            "finale",
-            "meltdown"
-          ],
-          "gfl2/loreley": [
-            "grace",
-            "redbound"
-          ],
-          "gfl2/cecilia": [
-            "ult",
-            "desens",
-            "targeted"
-          ],
-          "gfl2/lewis": [
-            "funball"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "guide",
+      "id": "main",
       "evidence": "guide",
       "turns": [
         {

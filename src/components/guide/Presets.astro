@@ -4,30 +4,18 @@ import Evidence from '@/components/ui/Evidence.astro';
 import CopyCode from '@/components/ui/CopyCode.astro';
 import { i18n } from '@/i18n';
 import { readPreset } from '@/lib/preset';
-interface Props { team?: string; doll?: string }
-const { team: teamId, doll } = Astro.props;
+interface Props { doll: string }
+const { doll } = Astro.props;
 const { loc } = i18n(Astro.currentLocale);
-const team = teamId ? await getEntry('teams', teamId) : undefined;
-const wanted = team
-	? team.data.members.map((m) => ({ ref: m.doll, mine: Number(m.investment.slice(1)) }))
-	: [{ ref: { collection: 'dolls' as const, id: doll! }, mine: undefined }];
-
-const rows = (
-	await Promise.all(
-		wanted.map(async ({ ref, mine }) => {
-			const entry = await getEntry(ref);
-			if (!entry) throw new Error(`Unknown doll: ${ref.id}`);
-			// A team page lists only codes for the member's own V-level; a doll page lists all of them.
-			return entry.data.presets.filter((p) => mine === undefined || p.level === mine).map((p) => {
-				const parsed = readPreset(p.code);
-				if (parsed.gameId !== entry.data.gameId || parsed.level !== p.level) {
-					throw new Error(`Preset does not match ${entry.id} V${p.level}: ${p.code}`);
-				}
-				return { ...p, note: loc(p.note), name: entry.data.name };
-			});
-		}),
-	)
-).flat();
+const entry = await getEntry('dolls', doll);
+if (!entry) throw new Error(`Unknown doll: ${doll}`);
+const rows = entry.data.presets.map((p) => {
+	const parsed = readPreset(p.code);
+	if (parsed.gameId !== entry.data.gameId || parsed.level !== p.level) {
+		throw new Error(`Preset does not match ${entry.id} V${p.level}: ${p.code}`);
+	}
+	return { ...p, note: loc(p.note), name: entry.data.name };
+});
 ---
 <div class="presets"><ul>
 	{rows.map((r) => (

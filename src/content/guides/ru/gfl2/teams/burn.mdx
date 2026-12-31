@@ -3,82 +3,53 @@ title: Burn
 description: "Burn-команда GFL2: Qiongjiu, Vector, Loreley, Cecilia, Lewis. Порядок ходов, ротация, ключи и замены."
 ---
 
-Сервер Global, 31 декабря 2026.
+## Расстановка
 
-## Почему такой порядок
-
-1. **Qiongjiu первая.** Её ульта должна сработать до targeted-атак союзников. <Evidence kind="guide" />
-2. **Vector и Loreley до дамагеров.** Их баффы и дебаффы нужны раньше основного урона. <Evidence kind="guide" />
-3. **Cecilia перед Lewis.** Получает баффы и успевает запустить Volley Fire. <Evidence kind="inference" />
-4. **Lewis последняя.** Атаки носителей солдатиков дают ей Index. <Evidence kind="guide" />
+- **Поставь Cecilia и Loreley ближе всех к Lewis.** Они получат солдатиков, а бьют Burn каждый ход.
+- **Qiongjiu и Vector держи дальше от Lewis.** Ульта и Support Actions Qiongjiu не запускают Volley Fire.
+- **Ставь саммон не дальше 5 тайлов от босса.**
+- **Держи босса в радиусе Qiongjiu и Cecilia.** Иначе они не ответят на атаку союзника.
 
 ## Ротация на 7 ходов
 
-Навыки применяй сверху вниз. «Триггеры» показывают, сколько targeted-атак союзников запустят Qiongjiu.
+Применяй навыки сверху вниз. Нажми на навык, чтобы узнать, что он делает.
 
-<Rotation team="gfl2/burn" variant="optimized" />
+<Rotation team="gfl2/burn" variant="main" />
 
-<details>
-<summary>Другой вариант: Loreley начинает с Searing Brand</summary>
+- **Делай минимум 3 триггера за ход.** Усиленная ульта Qiongjiu требует полных 6 Index и тратит 3, а три Support Actions их возвращают.
+- **Стреляй обоими солдатиками каждый ход.** Тогда Toy Carnival готова ровно на 3-й и 6-й ходы, один пропуск её сдвигает. <Evidence kind="inference" />
 
-На 2-й ход у Qiongjiu только 2 триггера.
+| Если | То |
+|---|---|
+| У Lewis меньше 6 Index | Отложи Toy Carnival, примени Surprising Funball или Bad Guy Cleanup |
+| У Vector нет Depression Empathy | Чередуй два её активных навыка: Searing Finale не успеет за таблицей |
+| Не хватает триггеров | Ставь Cecilia в Targeted каждый ход, чередовать стойки не обязательно <Evidence kind="inference" /> |
+| Босс прикрыт толпой | Оставь Cecilia в Area. Searing Flame копится быстрее, но триггеров меньше |
+| Cecilia не отвечает на атаки Vector и Loreley | Со 2-го хода ставь её сразу после Qiongjiu <Evidence kind="untested" /> |
 
-<Rotation team="gfl2/burn" variant="guide" />
+## Сборка
 
-</details>
+Код автобоя вставь в игре: Fire Control Presets у куклы, кнопка Load Plan.
 
-**Держи минимум 3 триггера за ход.** Ульта Qiongjiu тратит 3 Index, а усиленная требует полных 6. Три Support Actions возвращают потраченное.
+<Builds team="gfl2/burn" />
 
-**Когда отступать от таблицы:**
+## Прокачка
 
-- **У Lewis меньше 6 Index.** Toy Carnival отложи, примени Surprising Funball или Bad Guy Cleanup.
-- **У Vector нет Depression Empathy.** Searing Finale не будет готова через ход, чередуй два активных навыка.
-- **Босс прикрыт толпой.** Оставь Cecilia в стойке Area, но у Qiongjiu будет меньше триггеров.
-- **Cecilia не отвечает на атаки Vector и Loreley.** Со 2-го хода ставь её сразу после Qiongjiu. <Evidence kind="untested" />
+Поднимай в таком порядке: <Evidence kind="inference" />
 
-## Расстановка
-
-- **Cecilia и Loreley ближе всех к Lewis на старте боя.** Они получат солдатиков и бьют Burn каждый ход.
-- **Qiongjiu и Vector дальше от Lewis**, чем эта пара. Ульта и Support Actions Qiongjiu не запускают Volley Fire.
-- **Ranger Mk.II не дальше 5 тайлов от босса.**
-- **Босс в радиусе Qiongjiu и Cecilia.** Иначе они не ответят на атаку союзника.
-
-## Ключи
-
-<TeamKeys team="gfl2/burn" />
-
-Если на боссе важные баффы, возьми Protector of Innocence для Lewis и Dispassionate Support для Vector. Остальные замены есть на страницах кукол.
-
-## Коды для автобоя
-
-Скопируй код, открой Fire Control Presets у нужной куклы и нажми Load Plan. Код подходит только для указанного V-уровня.
-
-<Presets team="gfl2/burn" />
-
-## Minmax
-
-- **Оба солдатика должны стрелять каждый ход.** Lewis получает 2 Index за ход, поэтому Toy Carnival готова ровно на 3-й и 6-й ходы. Один пропуск сдвигает ульту. <Evidence kind="inference" />
-- **Hidden Passion даёт Loreley ульту в первый ход.** 3 Confectance на старте, +1 от ключа, +2 в начале раунда. <Evidence kind="inference" />
-- **Стойки Cecilia можно не чередовать.** Targeted каждый ход даёт Qiongjiu больше триггеров, Area быстрее копит Searing Flame. <Evidence kind="inference" />
-- **Сигнатурное оружие Loreley и V2 Vector частично дублируются.** Их Attack Up II не складывается. <Evidence kind="guide" />
-- **V1 Loreley уже полезен Lewis.** Дополнительные импульсы саммона быстрее набирают Searing Flame. <Evidence kind="guide" />
+1. **Vector V1:** цель получает на 30% больше Burn-урона, плюс ещё одна Burn Support Attack.
+2. **Vector V2:** +20% Burn-урона через Accelerant и Blazing Assault II всей команде.
+3. **Loreley V1:** саммон чаще бьёт, Searing Flame копится быстрее.
+4. **Loreley V2:** Glowing Embers даёт +45% любого урона.
 
 ## Замены
 
 Без Cecilia таблица ротации не подходит: у Qiongjiu станет меньше триггеров.
 
-| Замена | Когда | Что меняется |
+| Кого взять | Когда | Что меняется |
 |---|---|---|
 | [OTs-14](../../dolls/ots-14/) вместо Cecilia | Нет Centaureissi, бой длится 7 ходов | Ходит последней, кроме 4-го хода. Солдатики у Vector и Loreley |
 | [Qiuhua](../../dolls/qiuhua/) V6 вместо Cecilia | Есть Qiuhua V6 | Порядок: Qiongjiu, Vector, Loreley, Lewis, Qiuhua |
-| Centaureissi | Есть её Tier 2 Expansion Key | Усиливает Cecilia. Остальные места: Lewis, Loreley, OTs-14 |
+| Centaureissi к Cecilia | Есть её Tier 2 Expansion Key | Усиливает Cecilia. Остальные места: Lewis, Loreley, OTs-14 |
 
-## Куда вкладываться
-
-Сначала V2 для обеих саппортов. Порядок внутри: <Evidence kind="inference" />
-
-1. **Vector V1:** +30% получаемого Burn-урона на цели и ещё одна Burn Support Attack.
-2. **Vector V2:** +20% Burn-урона через Accelerant и Blazing Assault II команде.
-3. **Loreley V2:** Glowing Embers даёт +45% любого урона.
-
-[Источники](../../../sources/)
+Сервер Global, 31 декабря 2026. [Источники](../../../sources/)

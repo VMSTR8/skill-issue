@@ -17,11 +17,25 @@
           "V-уровня",
           "V-уровней",
           "V-уровнях",
-          "V-уровнем"
+          "V-уровнем",
+          "V0",
+          "V1",
+          "V2",
+          "V3",
+          "V4",
+          "V5",
+          "V6"
         ],
         "en": [
           "V-level",
-          "V-levels"
+          "V-levels",
+          "V0",
+          "V1",
+          "V2",
+          "V3",
+          "V4",
+          "V5",
+          "V6"
         ]
       },
       "text": {
@@ -87,6 +101,59 @@
       "text": {
         "ru": "Три Fixed Keys, один Common Key и отдельный слот Expansion Key, если он открыт у куклы. Лучшие наборы указаны на страницах кукол.",
         "en": "Three Fixed Keys, one Common Key and a separate Expansion Key slot if the doll has it unlocked. The best sets are on the doll pages."
+      }
+    },
+    {
+      "id": "signature-weapon",
+      "group": {
+        "ru": "Основа",
+        "en": "Basics"
+      },
+      "title": {
+        "ru": "Сигнатурное оружие",
+        "en": "Signature weapon"
+      },
+      "match": {
+        "ru": [
+          "Сигнатурное оружие",
+          "сигнатурное оружие",
+          "сигнатурное",
+          "сигнатурного оружия"
+        ],
+        "en": [
+          "Signature weapon",
+          "signature weapon",
+          "signature"
+        ]
+      },
+      "text": {
+        "ru": "Оружие, созданное под конкретную куклу. Обычно лучшее для неё, замены указаны на её странице.",
+        "en": "A weapon made for one doll. Usually the best one for her, alternatives are on her page."
+      }
+    },
+    {
+      "id": "presets",
+      "group": {
+        "ru": "Основа",
+        "en": "Basics"
+      },
+      "title": {
+        "ru": "Коды автобоя",
+        "en": "Auto-battle codes"
+      },
+      "match": {
+        "ru": [
+          "Fire Control Presets",
+          "Load Plan"
+        ],
+        "en": [
+          "Fire Control Presets",
+          "Load Plan"
+        ]
+      },
+      "text": {
+        "ru": "Код задаёт порядок навыков одной куклы в автобое. Скопируй его, открой Fire Control Presets у этой куклы и нажми Load Plan. Код подходит только для своего V-уровня.",
+        "en": "A code sets the skill order of one doll in auto-battle. Copy it, open Fire Control Presets for that doll and press Load Plan. A code only fits its own V-level."
       }
     },
     {
@@ -191,6 +258,35 @@
       }
     },
     {
+      "id": "trigger",
+      "group": {
+        "ru": "Действия и атаки",
+        "en": "Actions and attacks"
+      },
+      "title": {
+        "ru": "Триггер",
+        "en": "Trigger"
+      },
+      "match": {
+        "ru": [
+          "Триггер",
+          "Триггеры",
+          "триггер",
+          "триггера",
+          "триггеры",
+          "триггеров",
+          "триггерами"
+        ],
+        "en": [
+          "Triggers"
+        ]
+      },
+      "text": {
+        "ru": "Targeted-атака союзника, на которую Qiongjiu отвечает своей Support Action.",
+        "en": "An allied targeted attack that Qiongjiu answers with a Support Action."
+      }
+    },
+    {
       "id": "emergency-support",
       "group": {
         "ru": "Действия и атаки",
@@ -257,6 +353,64 @@
       "text": {
         "ru": "Ещё одно действие в тот же ход. У части кукол включает и перемещение, дальность указана в навыке.",
         "en": "One more action in the same turn. For some dolls it includes movement, the range is given in the skill."
+      }
+    },
+    {
+      "id": "stance",
+      "group": {
+        "ru": "Действия и атаки",
+        "en": "Actions and attacks"
+      },
+      "title": {
+        "ru": "Стойка",
+        "en": "Stance"
+      },
+      "match": {
+        "ru": [
+          "Стойка",
+          "Стойки",
+          "стойка",
+          "стойки",
+          "стойке",
+          "стойку",
+          "стоек"
+        ],
+        "en": [
+          "Stance",
+          "stance",
+          "stances"
+        ]
+      },
+      "text": {
+        "ru": "Режим Cecilia на один раунд: Targeted или Area. За раунд доступен один из двух. Обе стойки дают щиты союзникам, и только в стойке работают её Support Actions.",
+        "en": "Cecilia's mode for one round: Targeted or Area. One of the two is available per round. Both give shields to allies, and her Support Actions only work in a stance."
+      }
+    },
+    {
+      "id": "summon",
+      "group": {
+        "ru": "Действия и атаки",
+        "en": "Actions and attacks"
+      },
+      "title": {
+        "ru": "Саммон",
+        "en": "Summon"
+      },
+      "match": {
+        "ru": [
+          "саммон",
+          "саммона",
+          "саммоном",
+          "Ranger Mk.II"
+        ],
+        "en": [
+          "summon",
+          "Ranger Mk.II"
+        ]
+      },
+      "text": {
+        "ru": "Ranger Mk.II, которого ставит ульта Loreley. Пока он на поле, команда получает её бонусы. Повторная ульта переставляет его.",
+        "en": "Ranger Mk.II, placed by Loreley's ultimate. While it is on the field the team gets her bonuses. Casting the ultimate again moves it."
       }
     },
     {
@@ -387,11 +541,16 @@
       "match": {
         "ru": [
           "Incineration-тайлы",
-          "Incineration"
+          "Incineration",
+          "Burn-тайлы",
+          "Burn-тайле",
+          "Burn-тайлов"
         ],
         "en": [
           "Incineration tiles",
-          "Incineration"
+          "Incineration",
+          "Burn tiles",
+          "Burn tile"
         ]
       },
       "text": {
@@ -466,6 +625,39 @@
       "text": {
         "ru": "Усиленные Embers от Loreley: +30% Burn-урона, +15% любого урона, получаемый урон ниже на 15%, постоянные +5% Crit DMG. С V2 Loreley +45% любого урона.",
         "en": "Embers strengthened by Loreley: +30% Burn damage, +15% to all damage, 15% less damage taken, a permanent +5% Crit DMG. With V2 Loreley, +45% to all damage."
+      }
+    },
+    {
+      "id": "tin-soldier",
+      "group": {
+        "ru": "Солдатики Lewis",
+        "en": "Lewis's tin soldiers"
+      },
+      "title": {
+        "ru": "Солдатик",
+        "en": "Tin soldier"
+      },
+      "match": {
+        "ru": [
+          "Солдатик",
+          "Солдатики",
+          "солдатик",
+          "солдатика",
+          "солдатики",
+          "солдатиков",
+          "солдатикам",
+          "солдатиками"
+        ],
+        "en": [
+          "tin soldier",
+          "tin soldiers",
+          "Tin soldiers",
+          "Tin soldier"
+        ]
+      },
+      "text": {
+        "ru": "На старте боя Lewis выдаёт солдатиков двум ближайшим к ней Burn-куклам. Когда носитель бьёт базовой или активной Burn-атакой, солдатик стреляет следом.",
+        "en": "At the start of the battle Lewis gives tin soldiers to the two Burn dolls nearest to her. When a holder makes a basic or active Burn attack, the soldier fires after it."
       }
     },
     {
@@ -613,15 +805,15 @@
         "en": "Labels"
       },
       "title": {
-        "ru": "Тестируем",
-        "en": "Testing"
+        "ru": "Не проверено",
+        "en": "Untested"
       },
       "match": {
         "ru": [
-          "Тестируем"
+          "Не проверено"
         ],
         "en": [
-          "Testing"
+          "Untested"
         ]
       },
       "text": {

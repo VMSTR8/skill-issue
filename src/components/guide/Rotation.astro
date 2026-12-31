@@ -57,7 +57,7 @@ const rows = rotation.turns.map((turn, i) => {
 					<td data-doll={dolls[j].data.name}>
 						<ul>
 							{skills.map((s) => (
-								<li class:list={[s.hit]}>
+								<li class:list={[s.hit]} data-terms>
 									<Icon src={art(game, 'skills', s.icon)} name={s.name} size={30} kind={s.kind} />
 									{s.name}
 								</li>
@@ -81,6 +81,8 @@ const rows = rotation.turns.map((turn, i) => {
 	tbody th span { display: none; }
 	ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
 	li { display: flex; gap: 0.45rem; align-items: center; margin: 0; }
+	/* Every skill opens its description, so the underline stays quiet here. */
+	li :global(.term) { text-decoration-color: var(--line); }
 	li.targeted { color: var(--accent-text); }
 	.count { font: 700 1.5rem / 1.2 var(--font-display); color: var(--good); }
 	.count.low { color: var(--warn); }

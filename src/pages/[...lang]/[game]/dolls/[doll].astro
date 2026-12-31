@@ -31,6 +31,7 @@ const keys = [
 const alternatives = d.keys.alternatives.map((k) => ({ ...k, icon: art(game, 'keys', slugify(k.name)) }));
 ---
 <GameLayout game={game} title={d.name} description={t.dollLead(d.name)} section="dolls">
+	<Terms game={game}>
 	<div class="masthead">
 		<div>
 			<h1>{d.name}</h1>
@@ -40,7 +41,7 @@ const alternatives = d.keys.alternatives.map((k) => ({ ...k, icon: art(game, 'ke
 		</div>
 		{portrait && <img src={portrait} alt={`${t.portrait}: ${d.name}`} width="256" height="256" />}
 	</div>
-	<div class="prose"><Terms game={game}>
+	<div class="prose">
 		<h2>{t.howToPlay}</h2>
 		<ul>{d.tips.map((tip) => <li>{tip}</li>)}</ul>
 		<h2>{t.keys}</h2>
@@ -59,7 +60,8 @@ const alternatives = d.keys.alternatives.map((k) => ({ ...k, icon: art(game, 'ke
 		<FactList items={d.vertebrae.map((v) => ({ name: `V${v.level}`, text: v.text }))} icons={false} />
 		<h2>{t.sources}</h2>
 		<ul>{sources.map((s) => <li><a href={s.data.url}>{loc(s.data.title)}</a>{s.data.updated && `, ${s.data.updated}`}</li>)}</ul>
-	</Terms></div>
+	</div>
+	</Terms>
 </GameLayout>
 <style>
 	.masthead { display: flex; justify-content: space-between; align-items: end; gap: 2rem; }

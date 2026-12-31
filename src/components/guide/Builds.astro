@@ -1,0 +1,64 @@
+---
+/** Everything to set up before the battle, one block per doll: keys, weapon, attachments, code for her V-level. */
+import { getEntry } from 'astro:content';
+import CopyCode from '@/components/ui/CopyCode.astro';
+import Evidence from '@/components/ui/Evidence.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { i18n } from '@/i18n';
+import { art, slugify } from '@/lib/art';
+interface Props { team: string }
+const { t, dollHref, loc } = i18n(Astro.currentLocale);
+const team = await getEntry('teams', Astro.props.team);
+if (!team) throw new Error(`Unknown team: ${Astro.props.team}`);
+const game = team.id.split('/')[0];
+const builds = await Promise.all(
+	team.data.members.map(async (m) => {
+		const doll = await getEntry(m.doll);
+		if (!doll) throw new Error(`Unknown doll: ${m.doll.id}`);
+		const { name, keys, weapons, attachments, presets } = loc(doll.data);
+		return {
+			id: doll.id,
+			name,
+			level: m.investment,
+			tips: loc(m.tips),
+			weapon: weapons[0],
+			attachments,
+			keys: [...keys.fixed.map((k) => ({ name: k.name, slot: '' })), { name: keys.common.name, slot: 'Common' }, ...(keys.expansion ? [{ name: keys.expansion.name, slot: 'Expansion' }] : [])],
+			// Only codes for the member's own V-level, never a neighbouring one.
+			presets: presets.filter((p) => `V${p.level}` === m.investment),
+		};
+	}),
+);
+---
+<div class="builds">
+	{builds.map((b) => (
+		<section>
+			<header>
+				<h3><a href={dollHref(b.id)}>{b.name}</a> <span>{b.level}</span></h3>
+				{b.presets.map((p) => <div class="code">{p.untested && <Evidence kind="untested" />}<CopyCode code={p.code} label={`${b.name} V${p.level}`} compact /></div>)}
+			</header>
+			<ul>
+				{b.keys.map((k) => (
+					<li data-terms><Icon src={art(game, 'keys', slugify(k.name))} name={k.name} size={40} /><span>{k.name}{k.slot && <small>{k.slot}</small>}</span></li>
+				))}
+			</ul>
+			<p><b>{t.weapon}:</b> {b.weapon}. <b>{t.set}:</b> {b.attachments}.</p>
+			{b.tips.map((tip) => <p>{tip}</p>)}
+		</section>
+	))}
+</div>
+<style>
+	section { padding: 1rem 1.1rem 1.1rem; margin-block-end: 0.75rem; background: var(--surface); border: 1px solid var(--line); }
+	header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; min-block-size: var(--tap); }
+	h3 { margin: 0; font-size: 1.2rem; }
+	h3 a { display: inline-flex; align-items: center; min-block-size: var(--tap); color: var(--text); text-decoration: none; }
+	h3 a:hover { color: var(--accent-text); }
+	h3 span { color: var(--accent-text); }
+	.code { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; min-inline-size: 0; }
+	ul { list-style: none; margin: 0.8rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.6rem 1rem; }
+	li { display: flex; gap: 0.6rem; align-items: center; margin: 0; font-size: 0.92rem; line-height: 1.25; }
+	li :global(.term) { text-decoration-color: var(--line); }
+	small { display: block; color: var(--accent-text); }
+	p { margin: 0.3rem 0 0; font-size: 0.92rem; line-height: 1.5; color: var(--muted); }
+	b { color: var(--text); font-weight: 600; }
+</style>

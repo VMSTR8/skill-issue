@@ -76,7 +76,7 @@
         "ru": "150% ATK в радиусе 3 тайлов. Тратит Pulse и добавляет 10% записанного в нём урона как фиксированный.",
         "en": "150% ATK within 3 tiles. Spends Pulse and adds 10% of the damage recorded in it as fixed damage."
       },
-      "icon": "10740101"
+      "icon": "ots-14-blast"
     },
     {
       "id": "boojum",

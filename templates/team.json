@@ -15,9 +15,15 @@
         "en": "Main damage"
       },
       "why": {
-        "ru": "Почему она в команде",
-        "en": "Why she is in the team"
-      }
+        "ru": "Место в порядке: зачем она здесь и почему ходит в этот момент",
+        "en": "Place in the order: why she is here and why she acts at this moment"
+      },
+      "tips": [
+        {
+          "ru": "Совет по сборке только для этой команды.",
+          "en": "Build advice for this team only."
+        }
+      ]
     }
   ],
   "rotations": [

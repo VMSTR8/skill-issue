@@ -1,22 +1,41 @@
 ---
-/** Turns glossary terms in the slotted content into buttons with a pop-up. Native popovers, no script. */
-import { getEntry } from 'astro:content';
+/** Turns glossary terms, skills and keys in the slotted content into buttons with a pop-up. Native popovers, no script. */
+import { getCollection, getEntry } from 'astro:content';
 import { i18n } from '@/i18n';
-import { linkTerms } from '@/lib/terms';
+import { slugify } from '@/lib/art';
+import { linkTerms, type Term } from '@/lib/terms';
 interface Props { game: string }
 const { game } = Astro.props;
-const { t: labels, href, loc } = i18n(Astro.currentLocale);
+const { t: labels, href, dollHref, loc } = i18n(Astro.currentLocale);
 const glossary = await getEntry('glossary', game);
 if (!glossary) throw new Error(`Missing glossary: ${game}`);
-const { html, used } = linkTerms(await Astro.slots.render('default'), loc(glossary.data.terms));
+const terms: Term[] = loc(glossary.data.terms).map((term) => ({ ...term, href: `${href(`${game}/basics`)}#${term.id}`, link: labels.allTerms }));
+// Skills and keys are explained by the doll data itself, nothing is written twice.
+const known = new Set(terms.flatMap((term) => term.match));
+for (const doll of (await getCollection('dolls')).filter((d) => d.id.startsWith(`${game}/`))) {
+	const { name, skills, keys } = loc(doll.data);
+	const page = dollHref(doll.id);
+	const own = page === Astro.url.pathname ? {} : { href: page, link: name };
+	const items = [
+		...skills.map((s) => ({ name: s.name, text: s.text, note: labels.kinds[s.kind] })),
+		...[...keys.fixed, ...keys.alternatives, keys.common, ...(keys.expansion ? [keys.expansion] : [])].map((k) => ({ ...k, note: labels.key })),
+	];
+	for (const item of items) {
+		if (known.has(item.name)) continue;
+		known.add(item.name);
+		terms.push({ id: `${slugify(name)}-${slugify(item.name)}`, title: item.name, match: [item.name], text: item.text, note: `${name}, ${item.note.toLowerCase()}`, ...own });
+	}
+}
+const { html, used } = linkTerms(await Astro.slots.render('default'), terms);
 ---
 <Fragment set:html={html} />
 {used.map((t) => (
 	<div class="pop" id={`term-${t.id}`} popover role="dialog" aria-labelledby={`term-${t.id}-title`}>
 		<strong id={`term-${t.id}-title`}>{t.title}</strong>
 		<button type="button" popovertarget={`term-${t.id}`} popovertargetaction="hide" aria-label={labels.close}>×</button>
+		{t.note && <small>{t.note}</small>}
 		<p>{t.text}</p>
-		<a href={`${href(`${game}/basics`)}#${t.id}`}>{labels.allTerms}</a>
+		{t.href && <a href={t.href}>{t.link}</a>}
 	</div>
 ))}
 <style>

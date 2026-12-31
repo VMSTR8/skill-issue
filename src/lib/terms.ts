@@ -1,9 +1,12 @@
-export interface Term { id: string; title: string; match: string[]; text: string }
+export interface Term { id: string; title: string; match: string[]; text: string; note?: string; href?: string; link?: string }
 
 /** Text inside these is a control, a name or code: never put a button there. */
 const skip = new Set(['a', 'button', 'code', 'dt', 'h1', 'h2', 'h3', 'h4', 'script', 'style', 'summary', 'svg', 'thead']);
-/** A term is marked once per block, otherwise dense pages turn into a field of dots. */
-const blocks = new Set(['p', 'li', 'dd', 'td']);
+/**
+ * A term is marked once per section (h2), otherwise dense pages turn into a field of dots.
+ * Inside an element with data-terms every one is marked: skills in the rotation, the "untested" badge.
+ */
+const always = /\sdata-terms[\s=>]/;
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/['’]/g, "(?:'|’|&#39;|&#x27;)");
 const plain = (s: string) => s.replace(/’|&#39;|&#x27;/g, "'");
@@ -16,6 +19,7 @@ export function linkTerms(html: string, terms: Term[]) {
 	const pattern = new RegExp(`(?<![\\p{L}\\p{N}&#])(?:${words.join('|')})(?![\\p{L}\\p{N}])`, 'gu');
 	const used = new Set<Term>();
 	let seen = new Set<Term>();
+	let local: { tag: string; depth: number; outer: Set<Term> } | undefined;
 	let skipping: string | undefined;
 	let depth = 0;
 
@@ -23,13 +27,24 @@ export function linkTerms(html: string, terms: Term[]) {
 		if (raw || token.startsWith('<!--')) return token;
 		if (name) {
 			const tag = name.toLowerCase();
+			if (!close && tag === 'h2') seen = new Set();
+			if (local && tag === local.tag) {
+				local.depth += close ? -1 : 1;
+				if (local.depth === 0) {
+					seen = local.outer;
+					local = undefined;
+				}
+			} else if (!local && !close && always.test(token)) {
+				local = { tag, depth: 1, outer: seen };
+				seen = new Set();
+			}
 			if (skipping) {
 				if (tag === skipping) depth += close ? -1 : 1;
 				if (depth === 0) skipping = undefined;
 			} else if (!close && skip.has(tag)) {
 				skipping = tag;
 				depth = 1;
-			} else if (!close && blocks.has(tag)) seen = new Set();
+			}
 			return token;
 		}
 		if (skipping) return token;

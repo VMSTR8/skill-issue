@@ -58,34 +58,34 @@
     },
     {
       "id": "targeted",
-      "name": "Soothing Words: Targeted",
+      "name": "Soothing Words - Targeted",
       "kind": "basic",
       "hit": "targeted",
       "text": {
         "ru": "100% ATK Burn, Overburn на 2 хода, Auto-Suggestion себе на 3 хода.",
         "en": "100% ATK Burn, Overburn for 2 turns, Auto-Suggestion on herself for 3 turns."
       },
-      "icon": "10820101"
+      "icon": "cecilia-targeted"
     },
     {
       "id": "area",
-      "name": "Soothing Words: Area",
+      "name": "Soothing Words - Area",
       "kind": "basic",
       "hit": "aoe",
       "text": {
         "ru": "70% ATK Burn в зоне 5x5, Overburn и Irritable на 2 хода, тайлы на 2 хода.",
         "en": "70% ATK Burn in a 5x5 area, Overburn and Irritable for 2 turns, tiles for 2 turns."
       },
-      "icon": "10820101"
+      "icon": "cecilia-area"
     },
     {
       "id": "ult",
-      "name": "Shake And Make Up",
+      "name": "Peacemaker",
       "kind": "ultimate",
       "hit": "targeted",
       "text": {
-        "ru": "130% ATK Burn и Extra Command. +25% к множителю за каждую предыдущую базовую атаку или Support Action. Перезарядка 2 хода. В некоторых гайдах: Peacemaker.",
-        "en": "130% ATK Burn and Extra Command. +25% to the multiplier for each previous basic attack or Support Action. 2-turn cooldown. Some guides call it Peacemaker."
+        "ru": "130% ATK Burn и Extra Command. +25% к множителю за каждую предыдущую базовую атаку или Support Action. Перезарядка 2 хода.",
+        "en": "130% ATK Burn and Extra Command. +25% to the multiplier for each previous basic attack or Support Action. 2-turn cooldown."
       },
       "icon": "10820401"
     },
@@ -231,5 +231,15 @@
     "gfl2help",
     "arca-cecilia"
   ],
-  "presets": []
+  "presets": [
+    {
+      "level": 0,
+      "code": "APC:AkQqjAANbgD2EyYMDhA+CPYTJgxuAA4QPgj2EyYMDhA+CG4A9hMmDAA=",
+      "note": {
+        "ru": "Ротация на 7 ходов",
+        "en": "7-turn rotation"
+      },
+      "untested": true
+    }
+  ]
 }

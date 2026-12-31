@@ -5,11 +5,10 @@ import GameLayout from '@/layouts/GameLayout.astro';
 import Evidence from '@/components/ui/Evidence.astro';
 import Toc from '@/components/ui/Toc.astro';
 import Note from '@/components/ui/Note.astro';
-import Presets from '@/components/guide/Presets.astro';
+import Builds from '@/components/guide/Builds.astro';
 import Rotation from '@/components/guide/Rotation.astro';
 import Squad from '@/components/guide/Squad.astro';
 import Terms from '@/components/guide/Terms.astro';
-import TeamKeys from '@/components/guide/TeamKeys.astro';
 
 export async function getStaticPaths() {
 	return inEveryLang((await getCollection('teams')).map((team) => {
@@ -26,6 +25,7 @@ const { Content, headings } = await render(guide);
 const toc = headings.filter((h) => h.depth === 2);
 ---
 <GameLayout game={game} title={guide.data.title} description={guide.data.description} section="teams">
+	<Terms game={game}>
 	<div class="masthead">
 		<h1>{team.data.name}</h1>
 		<p>{loc(team.data.summary)}</p>
@@ -34,8 +34,9 @@ const toc = headings.filter((h) => h.depth === 2);
 	<Squad team={team.id} />
 	<div class="columns">
 		<Toc items={toc.map((h) => ({ id: h.slug, label: h.text }))} />
-		<div class="prose"><Terms game={game}><Content components={{ Evidence, Note, Presets, Rotation, TeamKeys }} /></Terms></div>
+		<div class="prose"><Content components={{ Builds, Evidence, Note, Rotation }} /></div>
 	</div>
+	</Terms>
 </GameLayout>
 <style>
 	.masthead p { font-size: 1.15rem; color: var(--muted); max-inline-size: 44rem; margin-block-end: 0; }
