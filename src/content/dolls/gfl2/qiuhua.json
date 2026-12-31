@@ -1,0 +1,210 @@
+{
+  "name": "Qiuhua",
+  "gameId": 1048,
+  "element": "Burn",
+  "class": "Vanguard",
+  "weaponType": "SG",
+  "summary": {
+    "ru": "Копит Scorch Mark на цели. На V0 слабая, полностью раскрывается на V6.",
+    "en": "Builds Scorch Mark on the target. Weak at V0, reaches full strength at V6."
+  },
+  "tips": [
+    {
+      "ru": "Вкладывайся сразу до V6 или оставь на V0: промежуточные уровни слабые.",
+      "en": "Go straight to V6 or stay at V0: the levels in between are weak."
+    },
+    {
+      "ru": "В Burn-команде на V6 ходит последней, после Lewis.",
+      "en": "In a Burn team at V6 she acts last, after Lewis."
+    }
+  ],
+  "skills": [
+    {
+      "id": "trailblaze",
+      "name": "Trailblaze",
+      "kind": "basic",
+      "hit": "targeted",
+      "text": {
+        "ru": "80% ATK, Physical.",
+        "en": "80% ATK, Physical."
+      },
+      "icon": "10480101"
+    },
+    {
+      "id": "sizzle",
+      "name": "Searing Sizzle",
+      "kind": "active",
+      "hit": "targeted",
+      "text": {
+        "ru": "2 Confectance. 120% ATK Burn, сильнее в 4 тайлах от цели.",
+        "en": "2 Confectance. 120% ATK Burn, stronger within 4 tiles of the target."
+      },
+      "icon": "10480501"
+    },
+    {
+      "id": "leap",
+      "name": "Soaring Leap",
+      "kind": "active",
+      "hit": "targeted",
+      "text": {
+        "ru": "Прыжок до 6 тайлов, 30% ATK Burn, Extra Command. Сокращает перезарядку ульты на ход.",
+        "en": "Leap of up to 6 tiles, 30% ATK Burn, Extra Command. Shortens the ultimate's cooldown by a turn."
+      },
+      "icon": "10480701"
+    },
+    {
+      "id": "boil",
+      "name": "Boil and Reduce",
+      "kind": "ultimate",
+      "hit": "aoe",
+      "text": {
+        "ru": "90% ATK Burn в радиусе 3 тайлов, Scorch Mark на 3 хода. Тратит весь Confectance: +5% к множителю за единицу.",
+        "en": "90% ATK Burn within 3 tiles, Scorch Mark for 3 turns. Spends all Confectance: +5% to the multiplier per point."
+      },
+      "icon": "10480401"
+    },
+    {
+      "id": "zaojun",
+      "name": "Zao Jun's Rule",
+      "kind": "passive",
+      "hit": "none",
+      "text": {
+        "ru": "Раз в ход Emergency Support на 60% ATK Burn, когда враг получает Overburn. +30% Crit Rate по целям со Scorch Mark.",
+        "en": "Once per turn, Emergency Support for 60% ATK Burn when an enemy gains Overburn. +30% Crit Rate against targets with Scorch Mark."
+      },
+      "icon": "10480801"
+    }
+  ],
+  "vertebrae": [
+    {
+      "level": 1,
+      "text": {
+        "ru": "Ульта перезаряжается на ход быстрее и сразу запускает Scorch Mark.",
+        "en": "The ultimate recharges a turn faster and triggers Scorch Mark at once."
+      }
+    },
+    {
+      "level": 2,
+      "text": {
+        "ru": "Ещё один Emergency Support, +15% Burn-урона, избыток Crit Rate идёт в Crit DMG.",
+        "en": "One more Emergency Support, +15% Burn damage, excess Crit Rate goes into Crit DMG."
+      }
+    },
+    {
+      "level": 3,
+      "text": {
+        "ru": "Scorch Mark без предела стаков, +1% атаки за каждый стак выше 10.",
+        "en": "Scorch Mark has no stack limit, +1% attack for each stack above 10."
+      }
+    },
+    {
+      "level": 4,
+      "text": {
+        "ru": "Soaring Leap сильнее, даёт Phase Boost II и Stability Offensive II.",
+        "en": "Soaring Leap is stronger, gives Phase Boost II and Stability Offensive II."
+      }
+    },
+    {
+      "level": 5,
+      "text": {
+        "ru": "Searing Sizzle: +30% по целям со Scorch Mark, 6 тайлов движения после атаки.",
+        "en": "Searing Sizzle: +30% to targets with Scorch Mark, 6 tiles of movement after attacking."
+      }
+    },
+    {
+      "level": 6,
+      "text": {
+        "ru": "Burn-урон по цели со Scorch Mark даёт сразу 2 стака. Урон метки 10% ATK.",
+        "en": "Burn damage to a target with Scorch Mark gives 2 stacks at once. The mark deals 10% ATK."
+      }
+    }
+  ],
+  "keys": {
+    "fixed": [
+      {
+        "name": "Meal Prep",
+        "text": {
+          "ru": "3 Confectance на старте.",
+          "en": "3 Confectance at the start."
+        }
+      },
+      {
+        "name": "Roaring Stove",
+        "text": {
+          "ru": "Scorch Mark на врага с наибольшим HP в начале хода, раз в 2 хода.",
+          "en": "Scorch Mark on the enemy with the most HP at the start of the turn, once every 2 turns."
+        }
+      },
+      {
+        "name": "Fragrant Stir-Fry",
+        "text": {
+          "ru": "Overburn на 1 ход перед активной атакой.",
+          "en": "Overburn for 1 turn before an active attack."
+        }
+      }
+    ],
+    "alternatives": [
+      {
+        "name": "Slice and Dice",
+        "text": {
+          "ru": "Иммунитет к Burn-тайлам и Burn-дебаффам. В конце действия на Burn-тайле +10% HP и 2 Stability.",
+          "en": "Immune to Burn tiles and Burn debuffs. +10% HP and 2 Stability at the end of the action on a Burn tile."
+        }
+      },
+      {
+        "name": "Bloated Belly",
+        "text": {
+          "ru": "Снимает бафф с цели перед Emergency Support.",
+          "en": "Removes a buff from the target before Emergency Support."
+        }
+      }
+    ],
+    "common": {
+      "name": "Delicious Cooking",
+      "text": {
+        "ru": "+5% Crit Rate, +10% Burn-урона вне хода.",
+        "en": "+5% Crit Rate, +10% Burn damage outside her turn."
+      }
+    },
+    "expansion": {
+      "name": "Sizzling Stir-Fry",
+      "text": {
+        "ru": "Emergency Support +30% урона и игнорирует 15% защиты.",
+        "en": "Emergency Support deals +30% damage and ignores 15% of defense."
+      }
+    }
+  },
+  "weapons": [
+    {
+      "ru": "Trailblazer (сигнатурное)",
+      "en": "Trailblazer (signature)"
+    },
+    {
+      "ru": "Expeditionary Pigeon",
+      "en": "Expeditionary Pigeon"
+    },
+    {
+      "ru": "Heart Seeker",
+      "en": "Heart Seeker"
+    }
+  ],
+  "attachments": {
+    "ru": "Burn Boost",
+    "en": "Burn Boost"
+  },
+  "substats": {
+    "ru": "ATK% > ATK > Crit Rate > Crit DMG",
+    "en": "ATK% > ATK > Crit Rate > Crit DMG"
+  },
+  "sources": [
+    "gfl2help",
+    "signal"
+  ],
+  "presets": [
+    {
+      "level": 6,
+      "code": "APC:AfYoVgAgZBQ+CHwQlAwA",
+      "source": "ruliweb"
+    }
+  ]
+}

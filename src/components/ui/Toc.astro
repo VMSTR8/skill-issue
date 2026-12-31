@@ -1,0 +1,41 @@
+---
+/** Page contents: a sticky column on wide screens, a floating button with a pop-up on the rest. */
+import { i18n } from '@/i18n';
+interface Props { items: { id: string; label: string }[] }
+const { items } = Astro.props;
+const { t } = i18n(Astro.currentLocale);
+---
+<page-toc>
+	<button type="button" popovertarget="toc">{t.sections}</button>
+	<nav id="toc" popover aria-label={t.contents}>
+		{items.map((i) => <a href={`#${i.id}`}>{i.label}</a>)}
+	</nav>
+</page-toc>
+<style>
+	nav { inset: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; font-size: 0.92rem; line-height: 1.35; }
+	a { display: flex; align-items: center; min-block-size: 1.9rem; color: var(--muted); text-decoration: none; }
+	a:hover { color: var(--accent-text); }
+	@media (min-width: 70.01rem) {
+		page-toc { position: sticky; inset-block-start: 1.5rem; align-self: start; }
+		button { display: none; }
+		nav { display: grid; position: static; inline-size: auto; }
+	}
+	@media (max-width: 70rem) {
+		page-toc { display: contents; }
+		button, nav { position: fixed; inset-inline-end: max(1rem, env(safe-area-inset-right)); box-shadow: 0 0.4rem 1.4rem rgb(0 0 0 / 0.45); }
+		button { z-index: 2; inset-block-end: max(1rem, env(safe-area-inset-bottom)); min-block-size: 3rem; padding-inline: 1.2rem; border: 0; background: var(--accent); color: var(--on-accent); font: 700 1rem var(--font-display); cursor: pointer; }
+		nav { inset-block-end: calc(max(1rem, env(safe-area-inset-bottom)) + 3.5rem); max-block-size: calc(100dvh - 6rem); overflow-y: auto; min-inline-size: 15rem; padding: 0.5rem 1.1rem; background: var(--surface-2); border: 1px solid var(--line); border-block-start: 3px solid var(--accent); font-size: 1rem; }
+		nav a { min-block-size: var(--tap); color: var(--text); }
+	}
+</style>
+<script>
+	// A link inside a popover does not close it, so the list would cover the section it opened.
+	customElements.define('page-toc', class extends HTMLElement {
+		connectedCallback() {
+			const nav = this.querySelector('nav')!;
+			nav.addEventListener('click', (e) => {
+				if ((e.target as Element).closest('a') && nav.matches(':popover-open')) nav.hidePopover();
+			});
+		}
+	});
+</script>

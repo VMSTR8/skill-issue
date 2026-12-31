@@ -1,0 +1,234 @@
+{
+  "name": "Lewis",
+  "gameId": 1062,
+  "element": "Burn",
+  "class": "Sentinel",
+  "weaponType": "MG",
+  "summary": {
+    "ru": "Выдаёт двум ближайшим Burn-союзникам солдатиков. Они стреляют вслед за атаками носителей и копят ей Index.",
+    "en": "Gives tin soldiers to the two nearest Burn allies. They fire after their holders' attacks and build her Index."
+  },
+  "tips": [
+    {
+      "ru": "Перед боем поставь двух нужных носителей ближе всех к ней.",
+      "en": "Before the battle, place the two holders you want closest to her."
+    },
+    {
+      "ru": "Ходит после носителей: их атаки дают Index до её действия.",
+      "en": "Acts after the holders: their attacks give her Index before she moves."
+    },
+    {
+      "ru": "Без носителей, которые бьют Burn-атакой каждый ход, Toy Carnival опаздывает.",
+      "en": "Without holders that make a Burn attack every turn, Toy Carnival comes late."
+    }
+  ],
+  "skills": [
+    {
+      "id": "playtime",
+      "name": "Playtime",
+      "kind": "basic",
+      "hit": "targeted",
+      "text": {
+        "ru": "80% ATK, Physical.",
+        "en": "80% ATK, Physical."
+      },
+      "icon": "10620101"
+    },
+    {
+      "id": "cleanup",
+      "name": "Bad Guy Cleanup",
+      "kind": "active",
+      "hit": "aoe",
+      "text": {
+        "ru": "80% ATK Burn в зоне 3x5, Overburn на 2 хода.",
+        "en": "80% ATK Burn in a 3x5 area, Overburn for 2 turns."
+      },
+      "icon": "10620501"
+    },
+    {
+      "id": "funball",
+      "name": "Surprising Funball",
+      "kind": "active",
+      "hit": "targeted",
+      "text": {
+        "ru": "140% ATK Burn по цели и фиксированные 30% ATK в 3 тайлах. 2 стака Tin Soldier's Order.",
+        "en": "140% ATK Burn to the target and a fixed 30% ATK within 3 tiles. 2 stacks of Tin Soldier's Order."
+      },
+      "icon": "10620701"
+    },
+    {
+      "id": "carnival",
+      "name": "Toy Carnival",
+      "kind": "ultimate",
+      "hit": "targeted",
+      "text": {
+        "ru": "6 Confectance. 180% ATK Burn. За каждого солдатика: +15% урона и +5% Crit Rate, умноженные на его ранг.",
+        "en": "6 Confectance. 180% ATK Burn. For each tin soldier: +15% damage and +5% Crit Rate, multiplied by its rank."
+      },
+      "icon": "10620401"
+    },
+    {
+      "id": "parade",
+      "name": "Tin Soldiers on Parade",
+      "kind": "passive",
+      "hit": "none",
+      "text": {
+        "ru": "На старте тратит весь Confectance и выдаёт солдатиков двум ближайшим Burn-куклам. Базовая или активная Burn-атака носителя запускает Volley Fire раз в ход: +1 Confectance и +3 Searing Flame. 4 Merit в конце раунда повышают ранг.",
+        "en": "At the start spends all Confectance and gives tin soldiers to the two nearest Burn dolls. The holder's basic or active Burn attack triggers Volley Fire once per turn: +1 Confectance and +3 Searing Flame. 4 Merit at the end of the round raise the rank."
+      },
+      "icon": "10620801"
+    }
+  ],
+  "vertebrae": [
+    {
+      "level": 1,
+      "text": {
+        "ru": "Volley Fire: 120% ATK, запускает Overburn на цели.",
+        "en": "Volley Fire: 120% ATK, triggers Overburn on the target."
+      }
+    },
+    {
+      "level": 2,
+      "text": {
+        "ru": "Toy Carnival стоит 4 Confectance, бонусы за ранг солдатиков.",
+        "en": "Toy Carnival costs 4 Confectance, bonuses for tin soldier rank."
+      }
+    },
+    {
+      "level": 3,
+      "text": {
+        "ru": "Funball: 160%. Tin Soldier's Order держится 3 раунда, Volley Fire +50%.",
+        "en": "Funball: 160%. Tin Soldier's Order lasts 3 rounds, Volley Fire +50%."
+      }
+    },
+    {
+      "level": 4,
+      "text": {
+        "ru": "Cleanup: 120% и до +30% за Burn-дебаффы.",
+        "en": "Cleanup: 120% and up to +30% for Burn debuffs."
+      }
+    },
+    {
+      "level": 5,
+      "text": {
+        "ru": "Toy Carnival сильнее зависит от ранга солдатиков.",
+        "en": "Toy Carnival scales more with tin soldier rank."
+      }
+    },
+    {
+      "level": 6,
+      "text": {
+        "ru": "Солдатики стартуют со II ранга, на III стреляют ещё раз после хода Lewis.",
+        "en": "Tin soldiers start at rank II, at rank III they fire once more after Lewis's turn."
+      }
+    }
+  ],
+  "keys": {
+    "fixed": [
+      {
+        "name": "Idealistic Designer",
+        "text": {
+          "ru": "Volley Fire накладывает Overburn на 2 хода.",
+          "en": "Volley Fire applies Overburn for 2 turns."
+        }
+      },
+      {
+        "name": "Sunny Imagination",
+        "text": {
+          "ru": "+15% урона по целям с Overburn, Defense Down II на 2 хода.",
+          "en": "+15% damage to targets with Overburn, Defense Down II for 2 turns."
+        }
+      },
+      {
+        "name": "Guardian From The Cloud",
+        "text": {
+          "ru": "По 2 Merit каждому носителю после её хода.",
+          "en": "2 Merit for each holder after her turn."
+        }
+      }
+    ],
+    "alternatives": [
+      {
+        "name": "Protector of Innocence",
+        "text": {
+          "ru": "Снимает бафф с цели перед Funball или Toy Carnival.",
+          "en": "Removes a buff from the target before Funball or Toy Carnival."
+        }
+      },
+      {
+        "name": "Secret of Spreading Smiles",
+        "text": {
+          "ru": "Солдатики доступны куклам других элементов.",
+          "en": "Tin soldiers can be given to dolls of other elements."
+        }
+      },
+      {
+        "name": "Cuteness Is Justice",
+        "text": {
+          "ru": "+2 к дальности со II ранга.",
+          "en": "+2 range from rank II."
+        }
+      }
+    ],
+    "common": {
+      "name": "Mighty Miracle",
+      "text": {
+        "ru": "+5% ATK, +10% урона ульты.",
+        "en": "+5% ATK, +10% ultimate damage."
+      }
+    },
+    "expansion": {
+      "name": "Tin Soldier Mobilization",
+      "text": {
+        "ru": "При 4 и более Burn-куклах солдатики стартуют на ранг выше. На III ранге Merit даёт до 48% Burn-урона и Crit DMG.",
+        "en": "With 4 or more Burn dolls, tin soldiers start one rank higher. At rank III, Merit gives up to 48% Burn damage and Crit DMG."
+      }
+    }
+  },
+  "weapons": [
+    {
+      "ru": "Toysmith (сигнатурное)",
+      "en": "Toysmith (signature)"
+    },
+    {
+      "ru": "Njordr",
+      "en": "Njordr"
+    },
+    {
+      "ru": "Mjolnir",
+      "en": "Mjolnir"
+    },
+    {
+      "ru": "Optical Illusion",
+      "en": "Optical Illusion"
+    }
+  ],
+  "attachments": {
+    "ru": "Burn Boost",
+    "en": "Burn Boost"
+  },
+  "substats": {
+    "ru": "ATK% > ATK > Crit Rate > Crit DMG",
+    "en": "ATK% > ATK > Crit Rate > Crit DMG"
+  },
+  "sources": [
+    "kn-lewis",
+    "gfl2help"
+  ],
+  "presets": [
+    {
+      "level": 0,
+      "code": "APC:AXwpVAAhDhD2Ez4IDhD2Ez4I9hMA",
+      "source": "ruliweb",
+      "note": {
+        "ru": "Ротация на 7 ходов",
+        "en": "7-turn rotation"
+      }
+    },
+    {
+      "level": 6,
+      "code": "APC:AYIpVAAgZBSsCA4QJgwA",
+      "source": "ruliweb"
+    }
+  ]
+}

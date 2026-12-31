@@ -1,0 +1,72 @@
+---
+import { getCollection, getEntries } from 'astro:content';
+import GameLayout from '@/layouts/GameLayout.astro';
+import FactList from '@/components/guide/FactList.astro';
+import Terms from '@/components/guide/Terms.astro';
+import Presets from '@/components/guide/Presets.astro';
+import { art, slugify } from '@/lib/art';
+import { i18n, inEveryLang } from '@/i18n';
+
+export async function getStaticPaths() {
+	return inEveryLang((await getCollection('dolls')).map((doll) => {
+		const [game, slug] = doll.id.split('/');
+		return { params: { game, doll: slug }, props: { doll } };
+	}));
+}
+const { doll } = Astro.props;
+const { game, doll: slug } = Astro.params;
+const { t, teamHref, loc } = i18n(Astro.currentLocale);
+const d = loc(doll.data);
+const portrait = art(game, 'dolls', slug);
+const sources = await getEntries(doll.data.sources);
+const teams = (await getCollection('teams')).filter((t) => t.data.members.some((m) => m.doll.id === doll.id));
+
+const hits = { targeted: 'targeted', aoe: 'AoE', none: '' };
+const skills = d.skills.map((s) => ({ ...s, icon: art(game, 'skills', s.icon), tag: [t.kinds[s.kind], hits[s.hit]].filter(Boolean).join(', ') }));
+const keys = [
+	...d.keys.fixed.map((k) => ({ ...k, tag: 'Fixed' })),
+	{ ...d.keys.common, tag: 'Common' },
+	...(d.keys.expansion ? [{ ...d.keys.expansion, tag: 'Expansion' }] : []),
+].map((k) => ({ ...k, icon: art(game, 'keys', slugify(k.name)) }));
+const alternatives = d.keys.alternatives.map((k) => ({ ...k, icon: art(game, 'keys', slugify(k.name)) }));
+---
+<GameLayout game={game} title={d.name} description={t.dollLead(d.name)} section="dolls">
+	<div class="masthead">
+		<div>
+			<h1>{d.name}</h1>
+			<p class="meta">{d.element} / {d.class} / {d.weaponType}</p>
+			<p>{d.summary}</p>
+			{teams.length > 0 && <p>{t.teams}: {teams.map((e, i) => <>{i > 0 && ', '}<a href={teamHref(e.id)}>{e.data.name}</a></>)}</p>}
+		</div>
+		{portrait && <img src={portrait} alt={`${t.portrait}: ${d.name}`} width="256" height="256" />}
+	</div>
+	<div class="prose"><Terms game={game}>
+		<h2>{t.howToPlay}</h2>
+		<ul>{d.tips.map((tip) => <li>{tip}</li>)}</ul>
+		<h2>{t.keys}</h2>
+		<FactList items={keys} />
+		<details><summary>{t.otherKeys}</summary><FactList items={alternatives} /></details>
+		<h2>{t.gear}</h2>
+		<ul>
+			<li><strong>{t.weapons}:</strong> {d.weapons.join(', ')}</li>
+			<li><strong>{t.set}:</strong> {d.attachments}</li>
+			<li><strong>{t.stats}:</strong> {d.substats}</li>
+		</ul>
+		{d.presets.length > 0 && <><h2>{t.codes}</h2><Presets doll={doll.id} /></>}
+		<h2>{t.skills}</h2>
+		<FactList items={skills} />
+		<h2>{t.vLevels}</h2>
+		<FactList items={d.vertebrae.map((v) => ({ name: `V${v.level}`, text: v.text }))} icons={false} />
+		<h2>{t.sources}</h2>
+		<ul>{sources.map((s) => <li><a href={s.data.url}>{loc(s.data.title)}</a>{s.data.updated && `, ${s.data.updated}`}</li>)}</ul>
+	</Terms></div>
+</GameLayout>
+<style>
+	.masthead { display: flex; justify-content: space-between; align-items: end; gap: 2rem; }
+	.masthead p { margin-block: 0.4rem 0; max-inline-size: 40rem; }
+	.masthead img { inline-size: clamp(8rem, 26vw, 16rem); block-size: auto; margin-block-end: -1.3rem; }
+	.meta { color: var(--accent-text); font-family: var(--font-display); }
+	.prose { max-inline-size: 50rem; }
+	details { margin-block-start: 1rem; }
+	@media (max-width: 40rem) { .masthead { align-items: start; gap: 1rem; } .masthead img { inline-size: 7rem; } }
+</style>

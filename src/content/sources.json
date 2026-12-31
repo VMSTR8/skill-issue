@@ -1,0 +1,178 @@
+[
+  {
+    "id": "kn-cecilia",
+    "title": {
+      "ru": "KonNetwork: Cecilia",
+      "en": "KonNetwork: Cecilia"
+    },
+    "url": "https://thekonnetwork.com/cecilia-gfl2-guide/",
+    "updated": "2026-12-28",
+    "access": "full",
+    "note": "Навыки, V-уровни, ключи, состав Burn-ядра"
+  },
+  {
+    "id": "kn-lewis",
+    "title": {
+      "ru": "KonNetwork: Lewis",
+      "en": "KonNetwork: Lewis"
+    },
+    "url": "https://thekonnetwork.com/lewis-gfl2-guide-lewis-gun/",
+    "updated": "2026-11-24",
+    "access": "full",
+    "note": "Tin Soldiers, Volley Fire, ротация, ключи"
+  },
+  {
+    "id": "kn-loreley",
+    "title": {
+      "ru": "KonNetwork: Loreley",
+      "en": "KonNetwork: Loreley"
+    },
+    "url": "https://thekonnetwork.com/loreley-gfl2-guide-dsr-50/",
+    "updated": "2026-11-24",
+    "access": "full",
+    "note": "Glowing Embers, саммон, ротация, ключи"
+  },
+  {
+    "id": "kn-vector",
+    "title": {
+      "ru": "KonNetwork: Vector",
+      "en": "KonNetwork: Vector"
+    },
+    "url": "https://thekonnetwork.com/vector-gfl2-guide-vivi-burn/",
+    "updated": "2026-11-24",
+    "access": "full",
+    "note": "Порядок ходов, V-уровни, ключи"
+  },
+  {
+    "id": "kn-qiongjiu",
+    "title": {
+      "ru": "KonNetwork: Qiongjiu",
+      "en": "KonNetwork: Qiongjiu"
+    },
+    "url": "https://thekonnetwork.com/qiongjiu-gfl2-guide/",
+    "updated": "2026-11-24",
+    "access": "full",
+    "note": "Что запускает Support Actions, ротация ульты"
+  },
+  {
+    "id": "kn-ots14",
+    "title": {
+      "ru": "KonNetwork: OTs-14",
+      "en": "KonNetwork: OTs-14"
+    },
+    "url": "https://thekonnetwork.com/ots-14-gfl2-guide/",
+    "updated": "2026-11-24",
+    "access": "full",
+    "note": "Ротация на 7 ходов, Overload Pulse"
+  },
+  {
+    "id": "gfl2help",
+    "title": {
+      "ru": "GFL2 HELP: карточки кукол",
+      "en": "GFL2 HELP: doll cards"
+    },
+    "url": "https://gfl2.help/en/characters/Cecilia",
+    "updated": null,
+    "access": "full",
+    "note": "Числа навыков, V-уровни и последовательности навыков для всех семи кукол"
+  },
+  {
+    "id": "signal",
+    "title": {
+      "ru": "Signal Frontline: Team Comps",
+      "en": "Signal Frontline: Team Comps"
+    },
+    "url": "https://signalfrontline.gg/gfl2/teamcomps",
+    "updated": "2026-07-09",
+    "access": "full",
+    "note": "Burn-ядро и пороги вложений. До выхода Cecilia"
+  },
+  {
+    "id": "ruliweb",
+    "title": {
+      "ru": "Ruliweb: автобой Burn",
+      "en": "Ruliweb: Burn auto-battle"
+    },
+    "url": "https://m.ruliweb.com/best/board/184404/read/348920?page=236&best_tab=readcount&m=all&t=now",
+    "updated": "2026-06-29",
+    "access": "full",
+    "note": "Порядок ходов при Qiongjiu V6, Vector V2, Loreley V0, Lewis V0"
+  },
+  {
+    "id": "taptap-loreley",
+    "title": {
+      "ru": "TapTap: Loreley, Re Tempest",
+      "en": "TapTap: Loreley, Re Tempest"
+    },
+    "url": "https://www.taptap.cn/moment/745061592961385883",
+    "updated": "2025-12-02",
+    "access": "full",
+    "note": "Ценность V-уровней Loreley, приоритет навыков"
+  },
+  {
+    "id": "7723",
+    "title": {
+      "ru": "7723: схема для Gunsmoke, Re Tempest",
+      "en": "7723: Gunsmoke lineup, Re Tempest"
+    },
+    "url": "https://3g.7723.cn/strategy/468303.html",
+    "updated": "2025-12-06",
+    "access": "full",
+    "note": "Составы записаны в порядке действий"
+  },
+  {
+    "id": "cn-bbs",
+    "title": {
+      "ru": "Официальный китайский форум",
+      "en": "Official Chinese forum"
+    },
+    "url": "https://gf2-bbs.exiliumgf.com/",
+    "updated": null,
+    "access": "snippet",
+    "note": "Порядок Qiongjiu, Centaureissi, Vector, DSR (Loreley), 希丽雅 (по контексту Cecilia), остальные"
+  },
+  {
+    "id": "arca-cecilia",
+    "title": {
+      "ru": "Arca Live: перевод гайда Re Tempest по Cecilia",
+      "en": "Arca Live: translation of Re Tempest's Cecilia guide"
+    },
+    "url": "https://arca.live/b/gilrsfrontline2exili/181997826",
+    "updated": null,
+    "access": "snippet",
+    "note": "Около 30% потери урона без Centaureissi"
+  },
+  {
+    "id": "refitting-room",
+    "title": {
+      "ru": "Refitting Room: данные клиента",
+      "en": "Refitting Room: client data"
+    },
+    "url": "https://github.com/Infernal-Crack-LED/gfl2-team-builder",
+    "updated": "2026-10-02",
+    "access": "full",
+    "note": "ID кукол и навыков, официальные теги Targeted и AoE, перезарядки. Определения эффектов для глоссария"
+  },
+  {
+    "id": "ruliweb-circle",
+    "title": {
+      "ru": "Ruliweb: Burn без Sakura",
+      "en": "Ruliweb: Burn without Sakura"
+    },
+    "url": "https://bbs.ruliweb.com/family/4382/board/184404/read/348919",
+    "updated": "2026-06-29",
+    "access": "full",
+    "note": "Коды Qiongjiu V6, Vector V2, Loreley V0"
+  },
+  {
+    "id": "ruliweb-march",
+    "title": {
+      "ru": "Ruliweb: набор схем автобоя",
+      "en": "Ruliweb: auto-battle preset collection"
+    },
+    "url": "https://bbs.ruliweb.com/family/4382/board/184404/read/348427",
+    "updated": "2026-03-16",
+    "access": "full",
+    "note": "Код Vector V2 с ротацией на 7 ходов"
+  }
+]

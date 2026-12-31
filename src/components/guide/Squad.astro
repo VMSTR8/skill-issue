@@ -1,0 +1,61 @@
+---
+import { getEntry } from 'astro:content';
+import { art } from '@/lib/art';
+import { i18n } from '@/i18n';
+interface Props { team: string }
+const { dollHref, loc } = i18n(Astro.currentLocale);
+const team = await getEntry('teams', Astro.props.team);
+if (!team) throw new Error(`Unknown team: ${Astro.props.team}`);
+const members = await Promise.all(
+	team.data.members.map(async (m) => {
+		const doll = await getEntry(m.doll);
+		if (!doll) throw new Error(`Unknown doll: ${m.doll.id}`);
+		const [game, slug] = doll.id.split('/');
+		return { ...m, role: loc(m.role), why: loc(m.why), id: doll.id, data: doll.data, portrait: art(game, 'dolls', slug) };
+	}),
+);
+---
+<div class="squad"><ol>
+	{members.map((m, i) => (
+		<li>
+			<a href={dollHref(m.id)}>
+				<span class="n" aria-hidden="true">{i + 1}</span>
+				<span class="portrait" aria-hidden="true">
+					{m.portrait ? <img src={m.portrait} alt="" width="256" height="256" /> : <b>{m.data.name[0]}</b>}
+				</span>
+				<span class="name">{m.data.name}</span>
+				<span class="level">{m.investment}</span>
+				<span class="role">{m.role}</span>
+			</a>
+			<p><span class="who">{m.data.name}. {m.role}.</span> {m.why}</p>
+		</li>
+	))}
+</ol></div>
+<style>
+	.squad { container-type: inline-size; }
+	ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.6rem; }
+	li { display: grid; grid-row: span 2; grid-template-rows: subgrid; margin: 0; }
+	a { display: grid; grid-template-columns: 1fr auto; position: relative; color: inherit; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-block-end: 3px solid var(--accent); }
+	a:hover { border-color: var(--accent); }
+	.n { position: absolute; z-index: 1; inset: 0 auto auto 0; inline-size: 2rem; line-height: 2rem; text-align: center; background: var(--accent); color: var(--on-accent); font: 700 1.1rem / 2rem var(--font-display); }
+	.portrait { grid-column: 1 / -1; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; background: linear-gradient(var(--surface-2), var(--surface)); }
+	.portrait img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+	.portrait b { font: 700 4rem / 1 var(--font-display); color: var(--line); }
+	.name { padding: 0.5rem 0 0 0.75rem; font: 700 1.15rem / 1.2 var(--font-display); }
+	.level { padding: 0.5rem 0.75rem 0 0; font: 700 1.05rem / 1.2 var(--font-display); color: var(--accent-text); }
+	.role { grid-column: 1 / -1; padding: 0.15rem 0.75rem 0.6rem; font-size: 0.88rem; color: var(--muted); }
+	p { margin: 0; font-size: 0.88rem; line-height: 1.45; color: var(--muted); }
+	.who { display: none; }
+	/* Narrow: a strip of portraits, then one line of explanation per doll. */
+	@container (width < 38rem) {
+		ol { gap: 0.25rem; }
+		li { display: contents; }
+		a { grid-row: 1; grid-template-columns: minmax(0, 1fr); text-align: center; }
+		.n { inline-size: 1.35rem; font: 700 0.9rem / 1.35rem var(--font-display); }
+		.role { display: none; }
+		.name { padding: 0.35rem 0 0; font-size: 0.8125rem; letter-spacing: -0.03em; }
+		.level { padding: 0 0 0.35rem; font-size: 0.9rem; }
+		.who { display: inline; color: var(--text); font-weight: 600; }
+		p { grid-column: 1 / -1; margin-block: 0.3rem 0; font-size: 0.92rem; }
+	}
+</style>

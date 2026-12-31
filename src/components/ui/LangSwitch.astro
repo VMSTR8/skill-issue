@@ -1,0 +1,11 @@
+---
+/** Plain links to the same page in the other language. Look: .lang in base.css, redrawn by each game theme. */
+import { i18n, translations } from '@/i18n';
+const { lang, t } = i18n(Astro.currentLocale);
+const names = { ru: 'Русский', en: 'English' };
+---
+<nav class="lang" aria-label={t.language}>
+	{translations(Astro.url.pathname).map((l) => (
+		<a href={l.href} lang={l.lang} hreflang={l.lang} aria-label={names[l.lang]} aria-current={l.lang === lang ? 'true' : undefined}>{l.lang.toUpperCase()}</a>
+	))}
+</nav>

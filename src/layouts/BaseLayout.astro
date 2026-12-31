@@ -1,0 +1,26 @@
+---
+import { Font } from 'astro:assets';
+import '@/styles/base.css';
+import '@/games/gfl2/theme.css';
+import { defaultLang, i18n, translations } from '@/i18n';
+interface Props { title: string; description: string; game?: string }
+const { title, description, game } = Astro.props;
+const { lang } = i18n(Astro.currentLocale);
+const home = i18n(defaultLang).href();
+---
+<!doctype html>
+<html lang={lang} data-game={game}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		{Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+		{Astro.site && translations(Astro.url.pathname).map((l) => <link rel="alternate" hreflang={l.lang} href={new URL(l.href, Astro.site)} />)}
+		<link rel="icon" type="image/svg+xml" href={`${home}favicon${game ? `-${game}` : ''}.svg`} />
+		<Font cssVariable="--font-exo" preload />
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>

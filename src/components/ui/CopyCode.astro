@@ -1,0 +1,35 @@
+---
+import { i18n } from '@/i18n';
+interface Props { code: string; label: string }
+const { code, label } = Astro.props;
+const { t } = i18n(Astro.currentLocale);
+---
+<copy-code data-copied={t.copied} data-manual={t.copyManually}>
+	<code>{code}</code>
+	<button type="button" aria-label={`${t.copyCode}: ${label}`}>{t.copy}</button>
+</copy-code>
+<style>
+	copy-code { display: flex; min-inline-size: 0; }
+	code { flex: 1; min-inline-size: 0; overflow-x: auto; white-space: nowrap; padding: 0.55rem 0.75rem; background: var(--bg); border: 1px solid var(--line); font-size: 0.85rem; }
+	button { min-block-size: var(--tap); font: 700 0.85rem var(--font-display); inline-size: 8.5rem; flex: none; border: 0; background: var(--accent); color: var(--on-accent); cursor: pointer; }
+	button:hover { filter: brightness(1.12); }
+</style>
+<script>
+	customElements.define('copy-code', class extends HTMLElement {
+		connectedCallback() {
+			const button = this.querySelector('button')!;
+			const code = this.querySelector('code')!;
+			const label = button.textContent;
+			button.addEventListener('click', async () => {
+				try {
+					await navigator.clipboard.writeText(code.textContent!);
+					button.textContent = this.dataset.copied!;
+				} catch {
+					getSelection()?.selectAllChildren(code);
+					button.textContent = this.dataset.manual!;
+				}
+				setTimeout(() => (button.textContent = label), 2000);
+			});
+		}
+	});
+</script>

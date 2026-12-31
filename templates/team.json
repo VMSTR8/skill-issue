@@ -1,0 +1,36 @@
+{
+  "name": "Freeze",
+  "element": "Freeze",
+  "summary": {
+    "ru": "На чём держится команда, одно предложение.",
+    "en": "What the team is built on, one sentence."
+  },
+  "updated": "YYYY-MM-DD",
+  "members": [
+    {
+      "doll": "gfl2/doll-id",
+      "investment": "V0",
+      "role": {
+        "ru": "Главный урон",
+        "en": "Main damage"
+      },
+      "why": {
+        "ru": "Почему она в команде",
+        "en": "Why she is in the team"
+      }
+    }
+  ],
+  "rotations": [
+    {
+      "id": "main",
+      "evidence": "guide",
+      "turns": [
+        {
+          "gfl2/doll-id": [
+            "skill-id"
+          ]
+        }
+      ]
+    }
+  ]
+}

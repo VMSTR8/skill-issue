@@ -1,0 +1,228 @@
+{
+  "name": "Loreley",
+  "gameId": 1069,
+  "element": "Burn",
+  "class": "Support",
+  "weaponType": "RF",
+  "summary": {
+    "ru": "Усиливает Embers всей команды, ставит саммон и гасит отдельные попадания по союзникам.",
+    "en": "Strengthens Embers for the whole team, places a summon and blocks individual hits on allies."
+  },
+  "tips": [
+    {
+      "ru": "Для ульты в первый ход бери Hidden Passion: вместе со стартовым запасом выйдет 6 Confectance.",
+      "en": "For a turn 1 ultimate take Hidden Passion: together with the starting amount it gives 6 Confectance."
+    },
+    {
+      "ru": "Держи саммон не дальше 5 тайлов от босса.",
+      "en": "Keep the summon within 5 tiles of the boss."
+    },
+    {
+      "ru": "Searing Brand и Red-Bound Declaration чередуются. С Qiongjiu в команде начинай с Red-Bound Declaration.",
+      "en": "Alternate Searing Brand and Red-Bound Declaration. With Qiongjiu in the team, start with Red-Bound Declaration."
+    }
+  ],
+  "skills": [
+    {
+      "id": "prelude",
+      "name": "Punishment Prelude",
+      "kind": "basic",
+      "hit": "targeted",
+      "text": {
+        "ru": "80% ATK, Physical.",
+        "en": "80% ATK, Physical."
+      },
+      "icon": "10690101"
+    },
+    {
+      "id": "brand",
+      "name": "Searing Brand",
+      "kind": "active",
+      "hit": "targeted",
+      "text": {
+        "ru": "130% ATK Burn. Под Glowing Embers множитель удваивается, даёт Insight на 2 хода.",
+        "en": "130% ATK Burn. Under Glowing Embers the multiplier is doubled, gives Insight for 2 turns."
+      },
+      "icon": "10690501"
+    },
+    {
+      "id": "redbound",
+      "name": "Red-Bound Declaration",
+      "kind": "active",
+      "hit": "aoe",
+      "text": {
+        "ru": "120% ATK Burn, делится между врагами в 4 тайлах. Под Glowing Embers полный урон каждому и тайлы на 3 хода.",
+        "en": "120% ATK Burn, split between enemies within 4 tiles. Under Glowing Embers each takes full damage and tiles last 3 turns."
+      },
+      "icon": "10690701"
+    },
+    {
+      "id": "grace",
+      "name": "Dolorous Grace",
+      "kind": "ultimate",
+      "hit": "aoe",
+      "text": {
+        "ru": "6 Confectance. 90% ATK Burn, тайлы и саммон Ranger Mk.II. Повторное применение переставляет его.",
+        "en": "6 Confectance. 90% ATK Burn, tiles and the summon Ranger Mk.II. Casting it again moves the summon."
+      },
+      "icon": "10690401"
+    },
+    {
+      "id": "largesse",
+      "name": "Queen's Largesse",
+      "kind": "passive",
+      "hit": "none",
+      "text": {
+        "ru": "Embers становится Glowing Embers на 2 раунда. +2 Confectance в начале раунда. С саммоном на поле даёт Extra Command. Flawless Blaze гасит до 3 попаданий за ход.",
+        "en": "Embers become Glowing Embers for 2 rounds. +2 Confectance at the start of the round. With the summon on the field gives Extra Command. Flawless Blaze blocks up to 3 hits per turn."
+      },
+      "icon": "10690801"
+    }
+  ],
+  "vertebrae": [
+    {
+      "level": 1,
+      "text": {
+        "ru": "Дополнительный импульс саммона после базовой или активной атаки, быстрее набор Searing Flame. Спасение от смертельного урона.",
+        "en": "One more summon pulse after a basic or active attack, so Searing Flame builds faster. Saves from lethal damage."
+      }
+    },
+    {
+      "level": 2,
+      "text": {
+        "ru": "Glowing Embers: +45% любого урона. Extra Action вместо Extra Command. До 5 блоков за ход.",
+        "en": "Glowing Embers: +45% to all damage. Extra Action instead of Extra Command. Up to 5 blocks per turn."
+      }
+    },
+    {
+      "level": 3,
+      "text": {
+        "ru": "Импульсы саммона вдвое сильнее, каждый копит урон и Crit DMG.",
+        "en": "Summon pulses are twice as strong, each one builds up damage and Crit DMG."
+      }
+    },
+    {
+      "level": 4,
+      "text": {
+        "ru": "Red-Bound Declaration: +30% к множителю, +1 радиус, бонус за Burn-баффы.",
+        "en": "Red-Bound Declaration: +30% to the multiplier, +1 radius, bonus for Burn buffs."
+      }
+    },
+    {
+      "level": 5,
+      "text": {
+        "ru": "Searing Brand игнорирует 30% защиты, +60% на Burn-тайле.",
+        "en": "Searing Brand ignores 30% of defense, +60% on a Burn tile."
+      }
+    },
+    {
+      "level": 6,
+      "text": {
+        "ru": "+6% ATK за каждую Burn-куклу. Glowing Embers снижает получаемый урон на 30%.",
+        "en": "+6% ATK for each Burn doll. Glowing Embers reduce damage taken by 30%."
+      }
+    }
+  ],
+  "keys": {
+    "fixed": [
+      {
+        "name": "Hidden Passion",
+        "text": {
+          "ru": "+1 Confectance и 10 Searing Flame на старте.",
+          "en": "+1 Confectance and 10 Searing Flame at the start."
+        }
+      },
+      {
+        "name": "Enchanting Dream",
+        "text": {
+          "ru": "+7% Burn-урона команде, пока саммон на поле.",
+          "en": "+7% Burn damage for the team while the summon is on the field."
+        }
+      },
+      {
+        "name": "Pain Threshold",
+        "text": {
+          "ru": "Импульс саммона накладывает Overburn на 1 ход.",
+          "en": "The summon's pulse applies Overburn for 1 turn."
+        }
+      }
+    ],
+    "alternatives": [
+      {
+        "name": "Angel's Kindness",
+        "text": {
+          "ru": "Снимает 1 бафф с цели перед активной атакой.",
+          "en": "Removes 1 buff from the target before an active attack."
+        }
+      },
+      {
+        "name": "Devil's Tempo",
+        "text": {
+          "ru": "Movement Up III в первый ход.",
+          "en": "Movement Up III on the first turn."
+        }
+      },
+      {
+        "name": "Absolute Ruler",
+        "text": {
+          "ru": "Убивает обычных ELID рядом с саммоном.",
+          "en": "Kills regular ELID next to the summon."
+        }
+      }
+    ],
+    "common": {
+      "name": "Satisfied Sigh",
+      "text": {
+        "ru": "+5% ATK. +10% Crit Rate под Burn-баффом.",
+        "en": "+5% ATK. +10% Crit Rate under a Burn buff."
+      }
+    }
+  },
+  "weapons": [
+    {
+      "ru": "Nighttide Nocturne (сигнатурное)",
+      "en": "Nighttide Nocturne (signature)"
+    },
+    {
+      "ru": "Bittersweet Caramel",
+      "en": "Bittersweet Caramel"
+    },
+    {
+      "ru": "Samosek",
+      "en": "Samosek"
+    }
+  ],
+  "attachments": {
+    "ru": "Burn Boost",
+    "en": "Burn Boost"
+  },
+  "substats": {
+    "ru": "ATK% > ATK > Crit Rate > Crit DMG",
+    "en": "ATK% > ATK > Crit Rate > Crit DMG"
+  },
+  "sources": [
+    "kn-loreley",
+    "gfl2help",
+    "taptap-loreley"
+  ],
+  "presets": [
+    {
+      "level": 1,
+      "code": "APC:AcMpsAAhPgj2Ew4QJgz2EyYMPggOEPYTJgwOECYMPgj2EwA=",
+      "note": {
+        "ru": "Ротация на 7 ходов",
+        "en": "7-turn rotation"
+      },
+      "untested": true
+    },
+    {
+      "level": 0,
+      "code": "APC:AcIpsAAhPggOEPYTJgwOECYMPgj2Ew4QJgz2EyYMPggOEAA=",
+      "source": "ruliweb-circle",
+      "note": {
+        "ru": "Ротация на 7 ходов",
+        "en": "7-turn rotation"
+      }
+    }
+  ]
+}

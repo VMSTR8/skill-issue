@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import GameLayout from '@/layouts/GameLayout.astro';
+import { games } from '@/games';
+import { art } from '@/lib/art';
+import { i18n, inEveryLang } from '@/i18n';
+
+export const getStaticPaths = () => inEveryLang(games.map((game) => ({ params: { game: game.id }, props: { game } })));
+const { game } = Astro.props;
+const { t, dollHref, teamHref } = i18n(Astro.currentLocale);
+const own = (e: { id: string }) => e.id.startsWith(`${game.id}/`);
+const teams = (await getCollection('teams')).filter(own);
+const dolls = (await getCollection('dolls')).filter(own).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const name = (id: string) => dolls.find((d) => d.id === id)?.data.name;
+const portrait = (id: string) => art(game.id, 'dolls', id.split('/')[1]);
+---
+<GameLayout game={game.id} title={t.teamsAndDolls} description={t.gameLead(game.name)}>
+	<h1 class="unseen">{game.name}</h1>
+	<div class="prose">
+		<h2 id="teams">{t.teams}</h2>
+		{teams.map((team) => (
+			<a class="team" href={teamHref(team.id)}>
+				<span class="faces" aria-hidden="true">
+					{team.data.members.map((m) => portrait(m.doll.id) ? <img src={portrait(m.doll.id)} alt="" width="256" height="256" /> : <b>{name(m.doll.id)?.[0]}</b>)}
+				</span>
+				<strong>{team.data.name}</strong>
+				<span>{team.data.members.map((m) => name(m.doll.id)).join(', ')}</span>
+			</a>
+		))}
+		<h2 id="dolls">{t.dolls}</h2>
+		<ul>
+			{dolls.map((d) => (
+				<li><a href={dollHref(d.id)}>
+					<span class="face" aria-hidden="true">{portrait(d.id) ? <img src={portrait(d.id)} alt="" width="256" height="256" loading="lazy" /> : <b>{d.data.name[0]}</b>}</span>
+					{d.data.name}
+				</a></li>
+			))}
+		</ul>
+	</div>
+</GameLayout>
+<style>
+	#teams { margin-block-start: 0; }
+	.team { display: grid; grid-template-columns: 1fr; gap: 0.2rem; padding-block-end: 1rem; background: var(--surface); border: 1px solid var(--line); color: var(--text); text-decoration: none; }
+	.team:hover, li a:hover { border-color: var(--accent); }
+	.team > strong { font: 700 1.6rem var(--font-display); padding-inline: 1.25rem; }
+	.team > span:last-child { padding-inline: 1.25rem; color: var(--muted); }
+	.faces { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--surface-2); margin-block-end: 0.8rem; border-block-end: 3px solid var(--accent); }
+	.faces img { block-size: clamp(5rem, 16vw, 11rem); inline-size: 100%; object-fit: cover; object-position: 50% 10%; }
+	b { display: grid; place-items: center; min-block-size: 5rem; font: 700 2.5rem var(--font-display); color: var(--muted); }
+	ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: 0.6rem; }
+	li { margin: 0; }
+	li a { display: block; padding-block-end: 0.5rem; text-align: center; color: var(--text); text-decoration: none; background: var(--surface); border: 1px solid var(--line); font: 700 1rem var(--font-display); }
+	.face { display: block; background: var(--surface-2); margin-block-end: 0.5rem; }
+</style>

@@ -1,0 +1,633 @@
+{
+  "terms": [
+    {
+      "id": "v-level",
+      "group": {
+        "ru": "Основа",
+        "en": "Basics"
+      },
+      "title": {
+        "ru": "V-уровень",
+        "en": "V-level"
+      },
+      "match": {
+        "ru": [
+          "V-уровень",
+          "V-уровни",
+          "V-уровня",
+          "V-уровней",
+          "V-уровнях",
+          "V-уровнем"
+        ],
+        "en": [
+          "V-level",
+          "V-levels"
+        ]
+      },
+      "text": {
+        "ru": "Усиление куклы дубликатами, от V0 до V6. В клиенте раздел называется Fortification, в гайдах встречается Vertebrae. Запись V2R1 значит: кукла V2, сигнатурное оружие первого ранга.",
+        "en": "Upgrading a doll with duplicates, from V0 to V6. The client calls this Fortification, guides also say Vertebrae. V2R1 means a V2 doll with a rank 1 signature weapon."
+      }
+    },
+    {
+      "id": "confectance",
+      "group": {
+        "ru": "Основа",
+        "en": "Basics"
+      },
+      "title": {
+        "ru": "Confectance Index",
+        "en": "Confectance Index"
+      },
+      "match": {
+        "ru": [
+          "Confectance Index",
+          "Confectance",
+          "Index"
+        ],
+        "en": [
+          "Confectance Index",
+          "Confectance",
+          "Index"
+        ]
+      },
+      "text": {
+        "ru": "Ресурс для ульт и некоторых навыков. В этих гайдах полный Index равен 6.",
+        "en": "A resource for ultimates and some skills. In these guides full Index is 6."
+      }
+    },
+    {
+      "id": "keys",
+      "group": {
+        "ru": "Основа",
+        "en": "Basics"
+      },
+      "title": {
+        "ru": "Fixed, Common и Expansion Keys",
+        "en": "Fixed, Common and Expansion Keys"
+      },
+      "match": {
+        "ru": [
+          "Fixed Keys",
+          "Fixed Key",
+          "Common Keys",
+          "Common Key",
+          "Expansion Keys",
+          "Expansion Key"
+        ],
+        "en": [
+          "Fixed Keys",
+          "Fixed Key",
+          "Common Keys",
+          "Common Key",
+          "Expansion Keys",
+          "Expansion Key"
+        ]
+      },
+      "text": {
+        "ru": "Три Fixed Keys, один Common Key и отдельный слот Expansion Key, если он открыт у куклы. Лучшие наборы указаны на страницах кукол.",
+        "en": "Three Fixed Keys, one Common Key and a separate Expansion Key slot if the doll has it unlocked. The best sets are on the doll pages."
+      }
+    },
+    {
+      "id": "targeted",
+      "group": {
+        "ru": "Действия и атаки",
+        "en": "Actions and attacks"
+      },
+      "title": {
+        "ru": "Targeted",
+        "en": "Targeted"
+      },
+      "match": {
+        "ru": [
+          "targeted",
+          "Targeted-атака"
+        ],
+        "en": [
+          "targeted"
+        ]
+      },
+      "text": {
+        "ru": "Атака по одному выбранному врагу. Важна для кукол, которые отвечают на атаки союзников: Qiongjiu и Cecilia реагируют именно на targeted.",
+        "en": "An attack on one chosen enemy. Matters for dolls that answer allied attacks: Qiongjiu and Cecilia react to targeted attacks only."
+      }
+    },
+    {
+      "id": "aoe",
+      "group": {
+        "ru": "Действия и атаки",
+        "en": "Actions and attacks"
+      },
+      "title": {
+        "ru": "AoE",
+        "en": "AoE"
+      },
+      "match": {
+        "ru": [
+          "AoE"
+        ],
+        "en": [
+          "AoE"
+        ]
+      },
+      "text": {
+        "ru": "Атака по площади. Ответные атаки Qiongjiu и Cecilia она не запускает.",
+        "en": "An area attack. It does not trigger the answering attacks of Qiongjiu and Cecilia."
+      }
+    },
+    {
+      "id": "support-attack",
+      "group": {
+        "ru": "Действия и атаки",
+        "en": "Actions and attacks"
+      },
+      "title": {
+        "ru": "Support Attack",
+        "en": "Support Attack"
+      },
+      "match": {
+        "ru": [
+          "Burn Support Attacks",
+          "Burn Support Attack",
+          "Support Attacks",
+          "Support Attack"
+        ],
+        "en": [
+          "Burn Support Attacks",
+          "Burn Support Attack",
+          "Support Attacks",
+          "Support Attack"
+        ]
+      },
+      "text": {
+        "ru": "Общее название атак поддержки вне своего хода. Support Action тоже считается Support Attack.",
+        "en": "The general name for support attacks made outside a doll's own turn. A Support Action also counts as a Support Attack."
+      }
+    },
+    {
+      "id": "support-action",
+      "group": {
+        "ru": "Действия и атаки",
+        "en": "Actions and attacks"
+      },
+      "title": {
+        "ru": "Support Action",
+        "en": "Support Action"
+      },
+      "match": {
+        "ru": [
+          "Support Actions",
+          "Support Action"
+        ],
+        "en": [
+          "Support Actions",
+          "Support Action"
+        ]
+      },
+      "text": {
+        "ru": "Одна атака вне своего хода в ответ на действие союзника. Другая Support Attack её не запускает. У каждой куклы свой лимит за ход.",
+        "en": "One attack outside a doll's own turn in answer to an ally's action. Another Support Attack does not trigger it. Each doll has its own limit per turn."
+      }
+    },
+    {
+      "id": "emergency-support",
+      "group": {
+        "ru": "Действия и атаки",
+        "en": "Actions and attacks"
+      },
+      "title": {
+        "ru": "Emergency Support",
+        "en": "Emergency Support"
+      },
+      "match": {
+        "ru": [
+          "Emergency Support"
+        ],
+        "en": [
+          "Emergency Support"
+        ]
+      },
+      "text": {
+        "ru": "Эффект, который выполняет Support Attack. Условие запуска указано в навыке или ключе куклы.",
+        "en": "An effect that performs a Support Attack. The trigger is described in the doll's skill or key."
+      }
+    },
+    {
+      "id": "extra-command",
+      "group": {
+        "ru": "Действия и атаки",
+        "en": "Actions and attacks"
+      },
+      "title": {
+        "ru": "Extra Command",
+        "en": "Extra Command"
+      },
+      "match": {
+        "ru": [
+          "Extra Command"
+        ],
+        "en": [
+          "Extra Command"
+        ]
+      },
+      "text": {
+        "ru": "Ещё одно действие в тот же ход, кроме перемещения. Поэтому Vector после Searing Finale успевает применить Dead End Meltdown.",
+        "en": "One more action in the same turn, except movement. This is how Vector uses Dead End Meltdown right after Searing Finale."
+      }
+    },
+    {
+      "id": "extra-action",
+      "group": {
+        "ru": "Действия и атаки",
+        "en": "Actions and attacks"
+      },
+      "title": {
+        "ru": "Extra Action",
+        "en": "Extra Action"
+      },
+      "match": {
+        "ru": [
+          "Extra Action"
+        ],
+        "en": [
+          "Extra Action"
+        ]
+      },
+      "text": {
+        "ru": "Ещё одно действие в тот же ход. У части кукол включает и перемещение, дальность указана в навыке.",
+        "en": "One more action in the same turn. For some dolls it includes movement, the range is given in the skill."
+      }
+    },
+    {
+      "id": "overburn",
+      "group": {
+        "ru": "Burn-эффекты",
+        "en": "Burn effects"
+      },
+      "title": {
+        "ru": "Overburn",
+        "en": "Overburn"
+      },
+      "match": {
+        "ru": [
+          "Overburn"
+        ],
+        "en": [
+          "Overburn"
+        ]
+      },
+      "text": {
+        "ru": "Burn-дебафф. При наложении и в конце действия цель и её союзники в 1 тайле получают фиксированный урон: 10% ATK того, кто наложил. Включает бонусы многих Burn-навыков и ключей.",
+        "en": "A Burn debuff. When applied and at the end of the action, the target and its allies within 1 tile take fixed damage: 10% of the applier's ATK. Turns on the bonuses of many Burn skills and keys."
+      }
+    },
+    {
+      "id": "smolder",
+      "group": {
+        "ru": "Burn-эффекты",
+        "en": "Burn effects"
+      },
+      "title": {
+        "ru": "Smolder",
+        "en": "Smolder"
+      },
+      "match": {
+        "ru": [
+          "Smolder"
+        ],
+        "en": [
+          "Smolder"
+        ]
+      },
+      "text": {
+        "ru": "Burn-дебафф Vector. Когда цель получает Burn-урон, вокруг неё на 2 хода появляются тайлы в радиусе 3.",
+        "en": "Vector's Burn debuff. When the target takes Burn damage, tiles appear within 3 tiles of it for 2 turns."
+      }
+    },
+    {
+      "id": "overheat-combustion",
+      "group": {
+        "ru": "Burn-эффекты",
+        "en": "Burn effects"
+      },
+      "title": {
+        "ru": "Overheat Combustion",
+        "en": "Overheat Combustion"
+      },
+      "match": {
+        "ru": [
+          "Overheat Combustion"
+        ],
+        "en": [
+          "Overheat Combustion"
+        ]
+      },
+      "text": {
+        "ru": "Burn-дебафф Vector. При наложении и в начале действия цель и её союзники рядом получают фиксированный урон: 20% ATK того, кто наложил. С V1 Vector цель ещё получает на 30% больше Burn-урона.",
+        "en": "Vector's Burn debuff. When applied and at the start of the action, the target and nearby allies of it take fixed damage: 20% of the applier's ATK. With V1 Vector the target also takes 30% more Burn damage."
+      }
+    },
+    {
+      "id": "scorch-mark",
+      "group": {
+        "ru": "Burn-эффекты",
+        "en": "Burn effects"
+      },
+      "title": {
+        "ru": "Scorch Mark",
+        "en": "Scorch Mark"
+      },
+      "match": {
+        "ru": [
+          "Scorch Mark"
+        ],
+        "en": [
+          "Scorch Mark"
+        ]
+      },
+      "text": {
+        "ru": "Burn-дебафф, который копится от полученного Burn-урона. В конце действия наносит Burn-урон за каждый стак и сбрасывается. Снять его нельзя.",
+        "en": "A Burn debuff that builds up from Burn damage taken. At the end of the action it deals Burn damage for each stack and resets. Cannot be cleansed."
+      }
+    },
+    {
+      "id": "accelerant",
+      "group": {
+        "ru": "Burn-эффекты",
+        "en": "Burn effects"
+      },
+      "title": {
+        "ru": "Accelerant",
+        "en": "Accelerant"
+      },
+      "match": {
+        "ru": [
+          "Accelerant"
+        ],
+        "en": [
+          "Accelerant"
+        ]
+      },
+      "text": {
+        "ru": "Burn-бафф Vector: +10% урона при нанесении Burn-урона и дополнительный фиксированный удар на 20% ATK. С V2 прибавка 30%.",
+        "en": "Vector's Burn buff: +10% damage when dealing Burn damage and an extra fixed hit for 20% ATK. With V2 the bonus is 30%."
+      }
+    },
+    {
+      "id": "incineration",
+      "group": {
+        "ru": "Burn-эффекты",
+        "en": "Burn effects"
+      },
+      "title": {
+        "ru": "Incineration",
+        "en": "Incineration"
+      },
+      "match": {
+        "ru": [
+          "Incineration-тайлы",
+          "Incineration"
+        ],
+        "en": [
+          "Incineration tiles",
+          "Incineration"
+        ]
+      },
+      "text": {
+        "ru": "Burn-тайлы. Враги на них получают слабость к Burn.",
+        "en": "Burn tiles. Enemies on them become weak to Burn."
+      }
+    },
+    {
+      "id": "searing-flame",
+      "group": {
+        "ru": "Burn-эффекты",
+        "en": "Burn effects"
+      },
+      "title": {
+        "ru": "Searing Flame",
+        "en": "Searing Flame"
+      },
+      "match": {
+        "ru": [
+          "Searing Flame"
+        ],
+        "en": [
+          "Searing Flame"
+        ]
+      },
+      "text": {
+        "ru": "Общая шкала Burn-команды, механика Thermal Conduction. Каждые 35 единиц дают всей команде Embers на 2 хода.",
+        "en": "The Burn team's shared gauge, the Thermal Conduction mechanic. Every 35 points give the whole team Embers for 2 turns."
+      }
+    },
+    {
+      "id": "embers",
+      "group": {
+        "ru": "Burn-эффекты",
+        "en": "Burn effects"
+      },
+      "title": {
+        "ru": "Embers",
+        "en": "Embers"
+      },
+      "match": {
+        "ru": [
+          "Embers"
+        ],
+        "en": [
+          "Embers"
+        ]
+      },
+      "text": {
+        "ru": "Burn-бафф от Searing Flame: +30% Burn-урона на 2 хода и постоянные +5% Crit DMG. С Loreley на поле превращается в Glowing Embers.",
+        "en": "A Burn buff from Searing Flame: +30% Burn damage for 2 turns and a permanent +5% Crit DMG. With Loreley on the field it becomes Glowing Embers."
+      }
+    },
+    {
+      "id": "glowing-embers",
+      "group": {
+        "ru": "Burn-эффекты",
+        "en": "Burn effects"
+      },
+      "title": {
+        "ru": "Glowing Embers",
+        "en": "Glowing Embers"
+      },
+      "match": {
+        "ru": [
+          "Glowing Embers"
+        ],
+        "en": [
+          "Glowing Embers"
+        ]
+      },
+      "text": {
+        "ru": "Усиленные Embers от Loreley: +30% Burn-урона, +15% любого урона, получаемый урон ниже на 15%, постоянные +5% Crit DMG. С V2 Loreley +45% любого урона.",
+        "en": "Embers strengthened by Loreley: +30% Burn damage, +15% to all damage, 15% less damage taken, a permanent +5% Crit DMG. With V2 Loreley, +45% to all damage."
+      }
+    },
+    {
+      "id": "volley-fire",
+      "group": {
+        "ru": "Солдатики Lewis",
+        "en": "Lewis's tin soldiers"
+      },
+      "title": {
+        "ru": "Volley Fire",
+        "en": "Volley Fire"
+      },
+      "match": {
+        "ru": [
+          "Volley Fire"
+        ],
+        "en": [
+          "Volley Fire"
+        ]
+      },
+      "text": {
+        "ru": "Залп солдатика Lewis: targeted Burn-атака на 100% ATK, игнорирует укрытия. Запускается Burn-атакой носителя, раз в ход на солдатика. Даёт 3 Searing Flame и 1 Confectance для Lewis.",
+        "en": "A volley from Lewis's tin soldier: a targeted Burn attack for 100% ATK that ignores cover. Triggered by the holder's Burn attack, once per turn for each soldier. Gives 3 Searing Flame and 1 Confectance to Lewis."
+      }
+    },
+    {
+      "id": "merit",
+      "group": {
+        "ru": "Солдатики Lewis",
+        "en": "Lewis's tin soldiers"
+      },
+      "title": {
+        "ru": "Merit",
+        "en": "Merit"
+      },
+      "match": {
+        "ru": [
+          "Merit"
+        ],
+        "en": [
+          "Merit"
+        ]
+      },
+      "text": {
+        "ru": "Очки солдатика Lewis. 4 Merit повышают его ранг на 1.",
+        "en": "Points of Lewis's tin soldier. 4 Merit raise its rank by 1."
+      }
+    },
+    {
+      "id": "tin-soldiers-order",
+      "group": {
+        "ru": "Солдатики Lewis",
+        "en": "Lewis's tin soldiers"
+      },
+      "title": {
+        "ru": "Tin Soldier's Order",
+        "en": "Tin Soldier's Order"
+      },
+      "match": {
+        "ru": [
+          "Tin Soldier's Order"
+        ],
+        "en": [
+          "Tin Soldier's Order"
+        ]
+      },
+      "text": {
+        "ru": "Бафф Lewis, усиливает урон Volley Fire. На V0 каждый залп тратит стак и получает +30%, максимум 6 стаков.",
+        "en": "Lewis's buff that strengthens Volley Fire. At V0 each volley spends a stack and gains +30%, 6 stacks at most."
+      }
+    },
+    {
+      "id": "defense-down",
+      "group": {
+        "ru": "Баффы и дебаффы",
+        "en": "Buffs and debuffs"
+      },
+      "title": {
+        "ru": "Defense Down II",
+        "en": "Defense Down II"
+      },
+      "match": {
+        "ru": [
+          "Defense Down II"
+        ],
+        "en": [
+          "Defense Down II"
+        ]
+      },
+      "text": {
+        "ru": "Снижает защиту цели на 20% или 30%, зависит от куклы.",
+        "en": "Lowers the target's defense by 20% or 30%, depending on the doll."
+      }
+    },
+    {
+      "id": "attack-up",
+      "group": {
+        "ru": "Баффы и дебаффы",
+        "en": "Buffs and debuffs"
+      },
+      "title": {
+        "ru": "Attack Up II",
+        "en": "Attack Up II"
+      },
+      "match": {
+        "ru": [
+          "Attack Up II"
+        ],
+        "en": [
+          "Attack Up II"
+        ]
+      },
+      "text": {
+        "ru": "+15% ATK.",
+        "en": "+15% ATK."
+      }
+    },
+    {
+      "id": "blazing-assault",
+      "group": {
+        "ru": "Баффы и дебаффы",
+        "en": "Buffs and debuffs"
+      },
+      "title": {
+        "ru": "Blazing Assault II",
+        "en": "Blazing Assault II"
+      },
+      "match": {
+        "ru": [
+          "Blazing Assault II"
+        ],
+        "en": [
+          "Blazing Assault II"
+        ]
+      },
+      "text": {
+        "ru": "+15% ATK, считается Burn-баффом.",
+        "en": "+15% ATK, counts as a Burn buff."
+      }
+    },
+    {
+      "id": "testing",
+      "group": {
+        "ru": "Пометки",
+        "en": "Labels"
+      },
+      "title": {
+        "ru": "Тестируем",
+        "en": "Testing"
+      },
+      "match": {
+        "ru": [
+          "Тестируем"
+        ],
+        "en": [
+          "Testing"
+        ]
+      },
+      "text": {
+        "ru": "Следует из описаний навыков, но в бою ещё не подтверждено. Проверь на своей команде, прежде чем тратить ресурсы.",
+        "en": "Follows from the skill descriptions but is not confirmed in battle yet. Try it with your own team before spending resources."
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+---
+/** Game icon when local art exists, otherwise a neutral initial. Always decorative: the name sits next to it. */
+interface Props { src?: string; name: string; size?: number; kind?: string }
+const { src, name, size = 36, kind } = Astro.props;
+---
+<span class:list={['icon', kind]} style={`--size:${size}px`} aria-hidden="true">
+	{src ? <img src={src} alt="" width={size} height={size} loading="lazy" decoding="async" /> : name[0]}
+</span>
+<style>
+	.icon { inline-size: var(--size); block-size: var(--size); flex: none; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); font: 700 calc(var(--size) * 0.45) / 1 var(--font-display); overflow: hidden; }
+	.icon.ultimate { border-color: var(--accent); }
+	img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+</style>

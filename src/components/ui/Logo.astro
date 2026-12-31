@@ -1,0 +1,16 @@
+---
+/** Compact site logo for page headers, links to the main page of its game. Without art it is plain text. */
+import type { ImageMetadata } from 'astro';
+import { i18n } from '@/i18n';
+interface Props { image?: ImageMetadata; game: string }
+const { image, game } = Astro.props;
+const { t, href } = i18n(Astro.currentLocale);
+---
+<a class="logo" href={href(game)} aria-label={t.toHome}>
+	{image ? <img src={image.src} width={image.width} height={image.height} alt="" /> : 'Skill Issue'}
+</a>
+<style>
+	.logo { display: inline-flex; align-items: center; min-block-size: var(--tap); color: var(--text); font: 700 1.4rem var(--font-display); text-decoration: none; }
+	.logo:hover { color: var(--accent-text); }
+	img { inline-size: clamp(8.25rem, 5.5rem + 12vw, 11rem); block-size: auto; }
+</style>

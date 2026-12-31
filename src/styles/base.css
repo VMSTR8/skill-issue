@@ -1,0 +1,58 @@
+/* Order matters: a game theme overrides neutral tokens, never component rules. */
+@layer reset, tokens, base, theme;
+
+@layer reset {
+	*, ::before, ::after { box-sizing: border-box; }
+	body { margin: 0; }
+	img { display: block; max-inline-size: 100%; block-size: auto; }
+}
+
+@layer tokens {
+	:root {
+		color-scheme: light dark;
+		--bg: light-dark(#f7f7f5, #131416);
+		--surface: light-dark(#ffffff, #1b1d20);
+		--surface-2: light-dark(#ecece8, #25282c);
+		--line: light-dark(#d5d5cf, #34383d);
+		--text: light-dark(#1c1e21, #e6e7e8);
+		--muted: light-dark(#5c6167, #a0a6ad);
+		--accent: light-dark(#2c5d8f, #8ab8e6);
+		--accent-text: var(--accent);
+		--on-accent: light-dark(#ffffff, #10161d);
+		--good: light-dark(#1d7a45, #6fcf97);
+		--warn: light-dark(#8a5a00, #e8b84f);
+		--font-display: var(--font-exo), system-ui, sans-serif;
+		--font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+		--page: 76rem;
+		/* Minimum height of standalone controls. Grows for fingers. */
+		--tap: 2.25rem;
+	}
+	@media (max-width: 70rem), (pointer: coarse) { :root { --tap: 2.75rem; } }
+	/* Large monitors: everything sized in rem grows together, line length stays readable. */
+	@media (min-width: 120rem) { :root { font-size: 112.5%; --page: 84rem; } }
+}
+
+@layer base {
+	body { background: var(--bg); color: var(--text); font: 1rem / 1.65 var(--font-body); }
+	h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.15; text-wrap: balance; }
+	h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin: 0; }
+	h2 { font-size: 1.7rem; margin: 3rem 0 1rem; scroll-margin-top: 1.5rem; }
+	a { color: var(--accent-text); text-underline-offset: 0.2em; }
+	:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+	li { margin-block: 0.4rem; }
+	small { font-size: 0.8125rem; }
+	summary { cursor: pointer; min-block-size: var(--tap); padding: 0.7rem 1rem; background: var(--surface); border: 1px solid var(--line); font: 700 1rem var(--font-display); }
+	/* Language switch. Themes redraw it, so it lives in a layer and not in the component. */
+	.lang { display: inline-flex; border: 1px solid var(--line); }
+	.lang a { display: grid; place-items: center; min-inline-size: 2.75rem; min-block-size: var(--tap); padding-inline: 0.7rem; color: var(--muted); font: 700 0.9rem var(--font-display); text-decoration: none; }
+	.lang a:hover { color: var(--text); }
+	.lang a[aria-current] { background: var(--accent); color: var(--on-accent); }
+	/* No room for both: keep only the language you can switch to. */
+	@media (max-width: 22.4rem) { .lang a[aria-current] { display: none; } }
+	/* Page title for screen readers and search, where the page speaks for itself. */
+	.unseen { position: absolute; clip-path: inset(50%); pointer-events: none; }
+	.wrap { max-inline-size: var(--page); margin-inline: auto; padding-inline: max(clamp(1rem, 4vw, 2rem), env(safe-area-inset-left), env(safe-area-inset-right)); }
+	.prose table:not([class]) { border-collapse: collapse; }
+	.prose > table { inline-size: 100%; }
+	.prose > table :is(th, td) { text-align: start; vertical-align: top; padding: 0.7rem 0.75rem 0.7rem 0; border-block-end: 1px solid var(--line); }
+}

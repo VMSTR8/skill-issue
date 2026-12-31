@@ -1,0 +1,46 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import { i18n, inEveryLang } from '@/i18n';
+import GameLayout from '@/layouts/GameLayout.astro';
+import Evidence from '@/components/ui/Evidence.astro';
+import Toc from '@/components/ui/Toc.astro';
+import Note from '@/components/ui/Note.astro';
+import Presets from '@/components/guide/Presets.astro';
+import Rotation from '@/components/guide/Rotation.astro';
+import Squad from '@/components/guide/Squad.astro';
+import Terms from '@/components/guide/Terms.astro';
+import TeamKeys from '@/components/guide/TeamKeys.astro';
+
+export async function getStaticPaths() {
+	return inEveryLang((await getCollection('teams')).map((team) => {
+		const [game, slug] = team.id.split('/');
+		return { params: { game, team: slug }, props: { team } };
+	}));
+}
+const { team } = Astro.props;
+const { lang, t, loc } = i18n(Astro.currentLocale);
+const { game, team: slug } = Astro.params;
+const guide = await getEntry('guides', `${lang}/${game}/teams/${slug}`);
+if (!guide) throw new Error(`Missing guide: ${lang}/${game}/teams/${slug}`);
+const { Content, headings } = await render(guide);
+const toc = headings.filter((h) => h.depth === 2);
+---
+<GameLayout game={game} title={guide.data.title} description={guide.data.description} section="teams">
+	<div class="masthead">
+		<h1>{team.data.name}</h1>
+		<p>{loc(team.data.summary)}</p>
+	</div>
+	<h2 class="order">{t.turnOrder}</h2>
+	<Squad team={team.id} />
+	<div class="columns">
+		<Toc items={toc.map((h) => ({ id: h.slug, label: h.text }))} />
+		<div class="prose"><Terms game={game}><Content components={{ Evidence, Note, Presets, Rotation, TeamKeys }} /></Terms></div>
+	</div>
+</GameLayout>
+<style>
+	.masthead p { font-size: 1.15rem; color: var(--muted); max-inline-size: 44rem; margin-block-end: 0; }
+	.order { font-size: 1.2rem; margin: 1.5rem 0 0.75rem; }
+	.columns { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 3rem; margin-block-start: 3rem; }
+	.prose > :global(p), .prose > :global(ul), .prose > :global(ol) { max-inline-size: 46rem; }
+	@media (max-width: 70rem) { .columns { grid-template-columns: minmax(0, 1fr); margin-block-start: 2rem; } }
+</style>

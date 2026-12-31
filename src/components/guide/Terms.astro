@@ -1,0 +1,49 @@
+---
+/** Turns glossary terms in the slotted content into buttons with a pop-up. Native popovers, no script. */
+import { getEntry } from 'astro:content';
+import { i18n } from '@/i18n';
+import { linkTerms } from '@/lib/terms';
+interface Props { game: string }
+const { game } = Astro.props;
+const { t: labels, href, loc } = i18n(Astro.currentLocale);
+const glossary = await getEntry('glossary', game);
+if (!glossary) throw new Error(`Missing glossary: ${game}`);
+const { html, used } = linkTerms(await Astro.slots.render('default'), loc(glossary.data.terms));
+---
+<Fragment set:html={html} />
+{used.map((t) => (
+	<div class="pop" id={`term-${t.id}`} popover role="dialog" aria-labelledby={`term-${t.id}-title`}>
+		<strong id={`term-${t.id}-title`}>{t.title}</strong>
+		<button type="button" popovertarget={`term-${t.id}`} popovertargetaction="hide" aria-label={labels.close}>×</button>
+		<p>{t.text}</p>
+		<a href={`${href(`${game}/basics`)}#${t.id}`}>{labels.allTerms}</a>
+	</div>
+))}
+<style>
+	:global(.term) { all: unset; cursor: pointer; text-decoration: underline dotted var(--accent-text) 0.1em; text-underline-offset: 0.22em; }
+	:global(.term:hover) { color: var(--accent-text); text-decoration-style: solid; }
+	:global(.term:focus-visible) { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+	.pop {
+		inline-size: min(22rem, calc(100vw - 2rem));
+		padding: 0.9rem 1rem;
+		background: var(--surface-2);
+		color: var(--text);
+		border: 1px solid var(--line);
+		border-block-start: 3px solid var(--accent);
+		box-shadow: 0 0.6rem 1.8rem rgb(0 0 0 / 0.45);
+		font-size: 0.92rem;
+		line-height: 1.5;
+	}
+	/* The button that opened the pop-up is its implicit anchor. Without support it stays centred. */
+	@supports (position-area: block-end) {
+		.pop { margin-block: 0.4rem; position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, block-end, block-start; }
+	}
+	@media (max-width: 40rem) { .pop { margin-inline: 0.75rem; } }
+	.pop:popover-open { display: grid; grid-template-columns: 1fr auto; gap: 0.4rem 1rem; align-items: start; }
+	strong { font: 700 1.05rem / 1.3 var(--font-display); }
+	.pop button { all: unset; cursor: pointer; inline-size: var(--tap); line-height: var(--tap); margin: -0.6rem -0.7rem -0.6rem 0; text-align: center; font-size: 1.3rem; color: var(--muted); }
+	.pop button:hover { color: var(--text); }
+	.pop button:focus-visible { outline: 2px solid var(--accent-text); }
+	p, .pop a { grid-column: 1 / -1; margin: 0; }
+	.pop a { display: inline-flex; align-items: center; min-block-size: var(--tap); margin-block-end: -0.5rem; justify-self: start; font-size: 0.85rem; }
+</style>

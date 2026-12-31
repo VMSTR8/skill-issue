@@ -1,0 +1,179 @@
+schema: spec-driven
+
+context: |
+  Language
+  - This config is in English. Everything written in openspec/specs and openspec/changes is in
+    Russian: proposals, requirements, scenarios, designs, tasks.
+  - Keep in English what OpenSpec parses or defines: section headings from the templates
+    (Why, What Changes, Capabilities, Purpose, Requirements), "### Requirement:",
+    "#### Scenario:", ADDED/MODIFIED/REMOVED/RENAMED, SHALL, MUST, WHEN, THEN, AND.
+    The name after "Requirement:" and "Scenario:" is in Russian.
+  - Keep technical terms (API, HTML, CSS, build), file paths, code, change and capability names
+    in English. Skill, key, weapon and character names stay exactly as in the English game client.
+  - Write short, plain Russian sentences. Code and code comments are in English.
+
+  Project
+  Skill Issue is a static site with the owner's personal gacha guides. Girls' Frontline 2 (GFL2)
+  is the only game for now, others are out of scope until the user asks. The site has two
+  languages: Russian at the root, English under /en/.
+
+  This repository is the UI service only
+  - There is no backend, and the site does not need one. No server code, API routes, SSR,
+    databases, API clients or preparation for them.
+  - If a backend appears, it will be a separate microservice in its own repository, reached only
+    over a documented network contract. That starts with a separate change, on the user's request.
+  - Everything in the build is public. No secrets, no account data, no personal data.
+
+  Source of truth, read before planning or writing code
+  - AGENTS.md: architecture, data, languages, themes, accessibility, copyright, verification.
+    If this config and AGENTS.md disagree, AGENTS.md wins. Name the conflict and fix this file.
+  - src/content.config.ts: the contract for all data.
+  - docs/design.md: why the site is built this way. docs/open-questions.md: unconfirmed facts.
+  - openspec/specs: agreed behaviour of the site. An empty folder means it is not described yet,
+    not that the behaviour does not exist.
+
+  What needs a change
+  - Needs one: new page types or interactive features, a new game section, a data schema change,
+    a change of public URLs, a redesign, a new dependency, a change to build or deployment.
+  - Does not: a new team or doll that fits the current schema, text and translation fixes, new
+    sources, small style fixes. Follow the steps in AGENTS.md, section "Common tasks".
+  - Specs describe how the site behaves, not game facts. Rotations, numbers and codes live only
+    in src/content.
+
+  Stack
+  Astro (static output), MDX, content collections with Zod, strict TypeScript, plain CSS with
+  cascade layers. Exact versions are in package.json. npm. Hosting is GitHub Pages through
+  GitHub Actions. No UI framework, CSS framework or component kit.
+
+  Layers, imports go one way: pages > layouts > components > lib
+  - src/content: data and prose, no layout. It must survive a full redesign untouched.
+  - src/pages: routes under [...lang], built from content through getStaticPaths and inEveryLang().
+  - src/layouts: document shell, header, footer, choice of the game theme.
+  - src/components/guide: guide blocks, may read collections.
+  - src/components/ui: small parts with no game knowledge, do not read collections.
+  - src/lib: pure helpers, no imports from the layers above.
+  - src/i18n: interface strings, language-aware links, picking one language from data.
+  - src/games/<game>: theme.css and original decoration. A theme overrides tokens and redraws
+    the language switch, it does not restyle components.
+
+  Invariants of every change
+  - Both languages together. Every reader-facing sentence, aria-label and page title exists in
+    Russian and English. The build catches a missing side in JSON and ui.ts, but not an MDX
+    guide edited in one language only.
+  - HTML and CSS first. JavaScript only when the platform cannot do it, as a small custom
+    element, and the content stays readable without it.
+  - Comfortable from 320 px to 3440 px, with touch, mouse and keyboard. Contrast at least 4.5:1.
+  - Game art stays in the git-ignored art/ folder and is never published. Every page must look
+    finished without it.
+  - Internal links work under the repository base path (/<repo>/) and in both languages.
+  - The site shows only what helps the player act. Research notes stay in docs. An unconfirmed
+    claim gets the <Evidence> badge.
+  - No trackers, embeds or runtime requests to other sites.
+
+  Checks that exist
+  - npm run build: types, static build, internal links and anchors. Must exit with 0 and print
+    no [ERROR]. An unknown preset source prints [ERROR] with exit code 0.
+  - npm run check:layout <folder>: opens dist/ in Chrome at nine screen sizes, finds overflow,
+    tiny text and small touch targets, saves screenshots. It does not judge content or beauty.
+  - Public build: the same build in a separate copy without art/, with BASE_PATH and SITE_URL set.
+  - There are no unit tests, linter or formatter. Never plan or report them as if they existed.
+    Adding one is a separate change.
+  - No check may run longer than one minute, preparation included, without the user's approval.
+    First shorten it or run independent parts in parallel. Pass this rule on to subagents.
+
+  Tools. Available means used. If one is missing, say so once and go on without it.
+  - context7 (resolve-library-id, then query-docs): current docs for Astro and any other library,
+    CLI or browser API. Astro here may be newer than the model's training data.
+  - codegraph: code navigation, if the project has a .codegraph/ index. Otherwise use file tools.
+  - rtk: run CLI commands through it when it is installed.
+
+rules:
+  proposal:
+    - In Why, name the reader's problem first, then the solution. No technical detail there.
+    - Fill Capabilities from the existing folders in openspec/specs. New names are kebab-case and describe behaviour (language-switch, term-popover), not a component or a file.
+    - Say explicitly what is NOT included and where it goes, to a later change or nowhere.
+    - List changes to public URLs, data schemas and anchors as a separate item, with what breaks for existing links and content.
+    - State which games and languages are affected, and whether src/content changes. For a redesign the expected answer is that it does not.
+    - For a new dependency, say what it replaces, how many bytes it ships to the browser and why Astro or the platform is not enough. It needs the user's approval.
+    - Do not invent product decisions. Ask the user when the answer changes the result, otherwise choose a default and mark it as an assumption.
+  specs:
+    - Describe what the reader sees and can do. No component names, CSS classes or file paths, except for requirements about the build itself.
+    - Every requirement uses SHALL or MUST and has at least one scenario.
+    - Write scenarios so that each can be checked without guessing. Give the page, language, screen width, input type and the exact visible result.
+    - Avoid words that cannot be checked, such as "удобно", "красиво", "быстро". Use a number or an observable result.
+    - Where they apply, cover the narrow phone, the keyboard, the other language, missing art, JavaScript turned off and an unsupported browser feature.
+    - Write accepted limits and losses as requirements, not as notes. Otherwise they come back as defects.
+    - Do not put game facts (numbers, rotations, codes) into specs.
+  design:
+    - For every decision give the rejected alternatives and the reason. Always consider plain HTML and CSS before a script.
+    - Point to existing code as path:line instead of retelling it.
+    - Name the layer of each new file and check the import direction.
+    - For visual work, describe the layout at 320, 768, 1366 and 3440 px and include a text sketch. Say what belongs to the theme and what is shared by all games.
+    - For browser features, state support in current Chrome, Safari and Firefox and what the reader gets without them.
+    - For schema changes, list every file to update, including all entries, templates/ and AGENTS.md.
+    - For art, logos and fonts, state where they come from and whether they may be published.
+  tasks:
+    - Order the work as data contract, content in both languages, logic, components, theme, docs. Skip groups that do not apply.
+    - Each task names its files and how to check that it is done. A task fits into one sitting.
+    - Every scenario in the specs is covered by a task that checks it. Say how, by the build, check:layout, a browser script or by eye.
+    - Give a task that changes reader-facing text both languages at once. Never leave translation for later.
+    - Mark tasks only the user can do, such as checks inside the game, with "(пользователь)".
+    - The last group is delivery. It has npm run build without [ERROR], check:layout with 0 problems and screenshots looked at, the public build when art, links, layouts or the workflow changed, and updated docs.
+
+operations:
+  apply:
+    guidance:
+      - Judge the result by SoC, KISS, DRY, YAGNI and SRP. Prefer deleting code to adding options.
+      - |
+        Order of work.
+
+        1. Read AGENTS.md, the change and the files it touches. Take one similar existing part
+           as an example.
+        2. Before each slice, decide which scenario proves it and how. If an automatic check can
+           express it, make sure it fails first, then write the code. Do not write a check to fit
+           finished code.
+        3. Do all tasks in one go, without stopping for intermediate approval. Tick a task only
+           after its own check has passed. Stop and tell the user if there is a hard blocker, or
+           if the plan turns out to be wrong.
+        4. Run the delivery checks from tasks.md. Look at the screenshots, do not just count problems.
+        5. Start a review subagent with the prompt below, passed word for word, and add the
+           feature description from proposal.md and specs/.
+        6. Fix confirmed findings and repeat the review until there are no blockers. If a finding
+           is wrong, answer it with a reason instead of changing the code.
+        7. Report to the user in Russian: what was done, what was checked and how, what was not
+           checked and what is left for them.
+      - |
+        Prompt for the review subagent, passed word for word.
+
+        Review this change in detail. Read AGENTS.md first. If the project is a git repository,
+        compare with main. If not, review the files listed in the change. Do not edit anything.
+        Report blockers and serious problems with path:line and a way to reproduce them. Do not
+        report matters of taste. Run no check longer than one minute.
+
+        Check:
+        - does the site do what every scenario says
+        - are Russian and English equal in meaning, numbers, conditions and <Evidence> marks
+        - is there duplicated code, or data copied by hand instead of read from content
+        - do imports follow pages > layouts > components > lib, and is there no hard-coded text,
+          colour, game name or absolute link in components
+        - do public URLs and anchors still work, in both languages and under a base path
+        - does everything work by keyboard and touch, at 320 px, and without art/ or JavaScript
+        - is there needless JavaScript, a new dependency or a request to another site
+        - can game art, personal data or research notes get into the published site
+
+        # Feature (description below)
+      - Stay inside the change. Mention other problems you notice, do not fix them silently.
+      - If a decision changes during the work, update the design and specs first, then the code.
+      - Never invent game facts, sources or codes. Put what is unknown into docs/open-questions.md.
+      - Look up library APIs in context7 instead of relying on memory.
+      - The user often keeps a dev server on port 4321. Do not stop it. Use another port if you need your own.
+      - Update AGENTS.md, README.md with README_RUS.md, docs/development.md, docs/design.md and templates/ in the same change when they stop being true.
+      - Do not run git init, commit, push or publish until the user asks. A push to main publishes the site.
+      - Never say that something was tested in the game, in Safari or in Firefox unless it was.
+  archive:
+    guidance:
+      - Before archiving, compare the built site with every scenario and name the differences. Do not bend the spec to fit the code.
+      - Add decisions made during the work to design.md if they are missing there.
+      - Move lasting architecture decisions to docs/design.md and new hard rules to AGENTS.md.
+      - Do not archive with open tasks. Tasks waiting for the user are listed for them, and they decide.
+      - Check that merged specs are in Russian and that Purpose is filled in, not left as a placeholder.

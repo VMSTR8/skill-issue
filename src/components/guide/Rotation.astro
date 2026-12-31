@@ -1,0 +1,107 @@
+---
+import { getEntry } from 'astro:content';
+import Evidence from '@/components/ui/Evidence.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { i18n } from '@/i18n';
+import { art } from '@/lib/art';
+interface Props { team: string; variant: string }
+const { team: teamId, variant } = Astro.props;
+const { t } = i18n(Astro.currentLocale);
+const team = await getEntry('teams', teamId);
+const rotation = team?.data.rotations.find((r) => r.id === variant);
+if (!team || !rotation) throw new Error(`Unknown rotation: ${teamId}/${variant}`);
+
+const game = teamId.split('/')[0];
+const dolls = await Promise.all(
+	team.data.members.map(async ({ doll }) => {
+		const entry = await getEntry(doll);
+		if (!entry) throw new Error(`Unknown doll: ${doll.id}`);
+		return entry;
+	}),
+);
+const { counter } = team.data;
+const counterName = dolls.find((d) => d.id === counter?.doll.id)?.data.name;
+
+const rows = rotation.turns.map((turn, i) => {
+	const unknown = Object.keys(turn).filter((id) => !dolls.some((d) => d.id === id));
+	if (unknown.length) throw new Error(`Turn ${i + 1}: not in team: ${unknown.join(', ')}`);
+	const cells = dolls.map((doll) =>
+		(turn[doll.id] ?? []).map((skillId) => {
+			const skill = doll.data.skills.find((s) => s.id === skillId);
+			if (!skill) throw new Error(`Turn ${i + 1}: ${doll.id} has no skill "${skillId}"`);
+			return skill;
+		}),
+	);
+	const triggers = cells
+		.flatMap((c, j) => (dolls[j].id === counter?.doll.id ? [] : c))
+		.filter((s) => s.hit === 'targeted').length;
+	return { cells, triggers };
+});
+---
+<div class="rotation">
+<p class="legend"><Evidence kind={rotation.evidence} /> {counter && <span><i></i> {t.targetedTriggers(counterName!)}</span>}</p>
+<nav aria-label={t.turns}>{rows.map((_, i) => <a href={`#${variant}-${i + 1}`} aria-label={`${t.turn} ${i + 1}`}>{i + 1}</a>)}</nav>
+<table>
+	<thead>
+		<tr>
+			<th scope="col">{t.turn}</th>
+			{dolls.map((d) => <th scope="col">{d.data.name}</th>)}
+			{counter && <th scope="col">{t.triggersShort}</th>}
+		</tr>
+	</thead>
+	<tbody>
+		{rows.map(({ cells, triggers }, i) => (
+			<tr id={`${variant}-${i + 1}`}>
+				<th scope="row"><span>{t.turn} </span>{i + 1}<span> {t.of} {rows.length}</span></th>
+				{cells.map((skills, j) => (
+					<td data-doll={dolls[j].data.name}>
+						<ul>
+							{skills.map((s) => (
+								<li class:list={[s.hit]}>
+									<Icon src={art(game, 'skills', s.icon)} name={s.name} size={30} kind={s.kind} />
+									{s.name}
+								</li>
+							))}
+						</ul>
+					</td>
+				))}
+				{counter && <td data-doll={t.triggers} class:list={['count', { low: triggers < counter.min }]}>{triggers}</td>}
+			</tr>
+		))}
+	</tbody>
+</table>
+</div>
+<style>
+	.rotation { container-type: inline-size; }
+	nav { display: none; }
+	table { inline-size: 100%; border-collapse: collapse; font-size: 0.8125rem; line-height: 1.3; }
+	th, td { text-align: start; vertical-align: top; padding: 0.6rem 0.4rem; border-block-end: 1px solid var(--line); }
+	thead th { font: 700 0.95rem var(--font-display); }
+	tbody th { font: 700 1.5rem / 1.2 var(--font-display); color: var(--accent-text); }
+	tbody th span { display: none; }
+	ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+	li { display: flex; gap: 0.45rem; align-items: center; margin: 0; }
+	li.targeted { color: var(--accent-text); }
+	.count { font: 700 1.5rem / 1.2 var(--font-display); color: var(--good); }
+	.count.low { color: var(--warn); }
+	.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; font-size: 0.85rem; color: var(--muted); }
+	.legend i { display: inline-block; inline-size: 0.7rem; block-size: 0.7rem; background: var(--accent-text); }
+	/* Narrow: one card per turn, swiped sideways. The next card peeks in as a hint. */
+	@container (width < 50rem) {
+		nav { display: flex; gap: 0.25rem; margin-block-end: 0.6rem; }
+		nav a { flex: 1; max-inline-size: 4rem; display: grid; place-items: center; min-block-size: var(--tap); background: var(--surface-2); color: var(--text); text-decoration: none; font: 700 1.05rem var(--font-display); }
+		table, tr, td, tbody th { display: block; }
+		thead { display: none; }
+		tbody { display: flex; gap: 0.75rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-block-end: 0.6rem; }
+		tr { flex: 0 0 min(90%, 22rem); scroll-snap-align: start; scroll-margin-block-start: 8rem; border: 1px solid var(--line); background: var(--surface); }
+		tbody th { padding: 0.5rem 0.75rem; background: var(--surface-2); }
+		tbody th span { display: inline; }
+		tbody th span:last-child { font-size: 0.95rem; color: var(--muted); }
+		td { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; padding: 0.55rem 0.75rem; font-size: 0.95rem; }
+		td::before { content: attr(data-doll); font: 700 0.9rem / 1.9 var(--font-display); color: var(--muted); }
+		tr > :last-child { border: 0; }
+	}
+	/* Touch keeps :hover after a tap, which would look like a selected turn. */
+	@media (hover: hover) { nav a:hover { background: var(--accent); color: var(--on-accent); } }
+	@media (prefers-reduced-motion: no-preference) { tbody { scroll-behavior: smooth; } }
+</style>

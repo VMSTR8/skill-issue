@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import Icon from '@/components/ui/Icon.astro';
+import { art, slugify } from '@/lib/art';
+import { i18n } from '@/i18n';
+interface Props { team: string }
+const { dollHref, loc } = i18n(Astro.currentLocale);
+const team = await getEntry('teams', Astro.props.team);
+if (!team) throw new Error(`Unknown team: ${Astro.props.team}`);
+const game = team.id.split('/')[0];
+const dolls = (await Promise.all(team.data.members.map((m) => getEntry(m.doll)))).filter((d) => d !== undefined);
+---
+<div class="loadouts">
+	{dolls.map((d) => {
+		const { fixed, common, expansion } = d.data.keys;
+		const keys = [...fixed.map((k) => ({ ...k, slot: '' })), { ...common, slot: 'Common' }, ...(expansion ? [{ ...expansion, slot: 'Expansion' }] : [])];
+		return (
+			<section>
+				<h3><a href={dollHref(d.id)}>{d.data.name}</a></h3>
+				<ul>
+					{keys.map((k) => (
+						<li><Icon src={art(game, 'keys', slugify(k.name))} name={k.name} size={40} /><span>{k.name}{k.slot && <small>{k.slot}</small>}</span></li>
+					))}
+				</ul>
+				<p>{loc(d.data.attachments)}</p>
+			</section>
+		);
+	})}
+</div>
+<style>
+	.loadouts { container-type: inline-size; }
+	section { display: grid; grid-template-columns: 7rem 1fr 9rem; gap: 0.5rem 1rem; padding-block: 1rem; border-block-end: 1px solid var(--line); }
+	h3 { margin: 0; font-size: 1.1rem; }
+	ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.6rem; }
+	li { display: flex; gap: 0.6rem; align-items: center; margin: 0; font-size: 0.88rem; line-height: 1.25; }
+	small { display: block; color: var(--accent-text); }
+	p { margin: 0; font-size: 0.88rem; line-height: 1.4; color: var(--muted); }
+	@container (width < 48rem) { section { grid-template-columns: 1fr; } }
+</style>

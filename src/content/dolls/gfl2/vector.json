@@ -1,0 +1,239 @@
+{
+  "name": "Vector",
+  "gameId": 1044,
+  "element": "Burn",
+  "class": "Support",
+  "weaponType": "SMG",
+  "summary": {
+    "ru": "Ставит Burn-тайлы, вешает уязвимость и расширяет лимит Burn Support Attacks.",
+    "en": "Places Burn tiles, applies vulnerability and raises the limit of Burn Support Attacks."
+  },
+  "tips": [
+    {
+      "ru": "Действует до основных источников Burn-урона.",
+      "en": "Acts before the main sources of Burn damage."
+    },
+    {
+      "ru": "Ульта через ход держится на Expansion Key Depression Empathy. Без него перезарядка дольше.",
+      "en": "An ultimate every other turn relies on the Expansion Key Depression Empathy. Without it the cooldown is longer."
+    },
+    {
+      "ru": "V1 и V2 дают самый заметный прирост для команды.",
+      "en": "V1 and V2 give the biggest gains for the team."
+    }
+  ],
+  "skills": [
+    {
+      "id": "mentality",
+      "name": "Depressive Mentality",
+      "kind": "basic",
+      "hit": "targeted",
+      "text": {
+        "ru": "80% ATK, Physical.",
+        "en": "80% ATK, Physical."
+      },
+      "icon": "10440101"
+    },
+    {
+      "id": "meltdown",
+      "name": "Dead End Meltdown",
+      "kind": "active",
+      "hit": "targeted",
+      "text": {
+        "ru": "120% ATK Burn. Если на цели есть Burn-дебафф: фиксированные 50% ATK всем в 3 тайлах и Overburn на 2 хода. +2 Confectance.",
+        "en": "120% ATK Burn. If the target has a Burn debuff: a fixed 50% ATK to everyone within 3 tiles and Overburn for 2 turns. +2 Confectance."
+      },
+      "icon": "10440501"
+    },
+    {
+      "id": "portent",
+      "name": "Portent of Doom",
+      "kind": "active",
+      "hit": "targeted",
+      "text": {
+        "ru": "Smolder на 2 хода и 100% ATK Burn. +2 Confectance.",
+        "en": "Smolder for 2 turns and 100% ATK Burn. +2 Confectance."
+      },
+      "icon": "10440701"
+    },
+    {
+      "id": "finale",
+      "name": "Searing Finale",
+      "kind": "ultimate",
+      "hit": "aoe",
+      "text": {
+        "ru": "60% ATK Burn в радиусе 7 тайлов, Incineration-тайлы на 2 хода, Accelerant всем союзникам на 2 хода. Даёт Extra Command. Перезарядка 4 хода.",
+        "en": "60% ATK Burn within 7 tiles, Incineration tiles for 2 turns, Accelerant on all allies for 2 turns. Gives Extra Command. 4-turn cooldown."
+      },
+      "icon": "10440401"
+    },
+    {
+      "id": "block",
+      "name": "Perception Block",
+      "kind": "passive",
+      "hit": "none",
+      "text": {
+        "ru": "Цели с Overburn получают Overheat Combustion на 2 хода. На старте боя +1 Burn Support Attack.",
+        "en": "Targets with Overburn gain Overheat Combustion for 2 turns. +1 Burn Support Attack at the start of the battle."
+      },
+      "icon": "10440801"
+    }
+  ],
+  "vertebrae": [
+    {
+      "level": 1,
+      "text": {
+        "ru": "Overheat Combustion: +30% получаемого Burn-урона. Ещё +1 Burn Support Attack.",
+        "en": "Overheat Combustion: +30% Burn damage taken. One more Burn Support Attack."
+      }
+    },
+    {
+      "level": 2,
+      "text": {
+        "ru": "Accelerant: +20% Burn-урона. Blazing Assault II союзникам на 2 хода, снимает 2 дебаффа со всех.",
+        "en": "Accelerant: +20% Burn damage. Blazing Assault II on allies for 2 turns, removes 2 debuffs from everyone."
+      }
+    },
+    {
+      "level": 3,
+      "text": {
+        "ru": "Dead End Meltdown сильнее на 30% и больше не требует Burn-дебаффа.",
+        "en": "Dead End Meltdown is 30% stronger and no longer needs a Burn debuff."
+      }
+    },
+    {
+      "level": 4,
+      "text": {
+        "ru": "Smolder: +3% получаемого урона за каждый Burn-дебафф.",
+        "en": "Smolder: +3% damage taken for each Burn debuff."
+      }
+    },
+    {
+      "level": 5,
+      "text": {
+        "ru": "Тайлы вокруг себя в конце хода, до +20% ATK за избыток Confectance.",
+        "en": "Tiles around herself at the end of the turn, up to +20% ATK for excess Confectance."
+      }
+    },
+    {
+      "level": 6,
+      "text": {
+        "ru": "Accelerant: +15% Crit DMG и +5% урона за каждый Burn-бафф.",
+        "en": "Accelerant: +15% Crit DMG and +5% damage for each Burn buff."
+      }
+    }
+  ],
+  "keys": {
+    "fixed": [
+      {
+        "name": "Splattering Pessimism",
+        "text": {
+          "ru": "3 Confectance на старте.",
+          "en": "3 Confectance at the start."
+        }
+      },
+      {
+        "name": "Negative Motivation",
+        "text": {
+          "ru": "Раз в ход Emergency Support на 60% ATK Burn, когда враг в радиусе получает Overburn.",
+          "en": "Once per turn, Emergency Support for 60% ATK Burn when an enemy in range gains Overburn."
+        }
+      },
+      {
+        "name": "Proliferating Despair",
+        "text": {
+          "ru": "Дополнительный фиксированный урон по крупным целям.",
+          "en": "Extra fixed damage to large targets."
+        }
+      }
+    ],
+    "alternatives": [
+      {
+        "name": "Unfortunate Jinx",
+        "text": {
+          "ru": "-20% урона на Burn-тайле, лечение и Stability в конце хода. Если босс не крупный или не хватает живучести.",
+          "en": "-20% damage taken on a Burn tile, healing and Stability at the end of the turn. For bosses that are not large, or if survival is a problem."
+        }
+      },
+      {
+        "name": "Dispassionate Support",
+        "text": {
+          "ru": "Снимает 2 баффа с врага перед атакой.",
+          "en": "Removes 2 buffs from the enemy before attacking."
+        }
+      },
+      {
+        "name": "Hospice Care",
+        "text": {
+          "ru": "Тайлы после убийства через Dead End Meltdown.",
+          "en": "Tiles after a kill with Dead End Meltdown."
+        }
+      }
+    ],
+    "common": {
+      "name": "Death Knell",
+      "text": {
+        "ru": "+5% ATK. Ещё +8% ATK в начале хода, если на враге есть Burn-дебафф.",
+        "en": "+5% ATK. Another +8% ATK at the start of the turn if an enemy has a Burn debuff."
+      }
+    },
+    "expansion": {
+      "name": "Depression Empathy",
+      "text": {
+        "ru": "Активная атака сокращает перезарядку Searing Finale на ход. Burn Support Attacks союзников дают Confectance и лечат команду, до 4 раз за ход.",
+        "en": "An active attack shortens the Searing Finale cooldown by a turn. Allied Burn Support Attacks give Confectance and heal the team, up to 4 times per turn."
+      }
+    }
+  },
+  "weapons": [
+    {
+      "ru": "Banshee's Whisper (сигнатурное)",
+      "en": "Banshee's Whisper (signature)"
+    },
+    {
+      "ru": "Classified Manuscript",
+      "en": "Classified Manuscript"
+    },
+    {
+      "ru": "Svarog",
+      "en": "Svarog"
+    }
+  ],
+  "attachments": {
+    "ru": "Burn Boost",
+    "en": "Burn Boost"
+  },
+  "substats": {
+    "ru": "ATK% > ATK > Crit Rate > Crit DMG",
+    "en": "ATK% > ATK > Crit Rate > Crit DMG"
+  },
+  "sources": [
+    "kn-vector",
+    "gfl2help"
+  ],
+  "presets": [
+    {
+      "level": 0,
+      "code": "APC:AcgoVgAhPggOEPYTPggOEPYTPggOEPYTPggOEAA=",
+      "note": {
+        "ru": "Ротация на 7 ходов",
+        "en": "7-turn rotation"
+      },
+      "untested": true
+    },
+    {
+      "level": 2,
+      "code": "APC:AcooVgAMPghkFHwQJgwA",
+      "source": "ruliweb"
+    },
+    {
+      "level": 2,
+      "code": "APC:AcooVgANrAh8EGQUrAh8EGQUrAh8EGQUPggOEAA=",
+      "source": "ruliweb-march",
+      "note": {
+        "ru": "Ротация на 7 ходов",
+        "en": "7-turn rotation"
+      }
+    }
+  ]
+}

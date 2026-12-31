@@ -1,0 +1,233 @@
+{
+  "name": "Qiongjiu",
+  "gameId": 1027,
+  "element": "Burn",
+  "class": "Sentinel",
+  "weaponType": "AR",
+  "summary": {
+    "ru": "Стреляет вне своего хода: каждая targeted-атака союзника в её радиусе запускает Support Action.",
+    "en": "Shoots outside her turn: every allied targeted attack within her range triggers a Support Action."
+  },
+  "tips": [
+    {
+      "ru": "Ходи ей первой: ульта должна быть нажата до targeted-атак союзников.",
+      "en": "Move her first: the ultimate must be used before allied targeted attacks."
+    },
+    {
+      "ru": "AoE и чужие Support Attacks не запускают её Support Actions.",
+      "en": "AoE and other dolls' Support Attacks do not trigger her Support Actions."
+    },
+    {
+      "ru": "Чтобы ульта каждый ход была усиленной, верни Index до 6. После траты 3 хватает трёх Support Actions.",
+      "en": "To keep the ultimate enhanced every turn, bring Index back to 6. After spending 3, three Support Actions are enough."
+    },
+    {
+      "ru": "Неистраченные стаки Support Boost переносятся на следующий ход.",
+      "en": "Unused Support Boost stacks carry over to the next turn."
+    }
+  ],
+  "skills": [
+    {
+      "id": "fuse",
+      "name": "Fuse",
+      "kind": "basic",
+      "hit": "targeted",
+      "text": {
+        "ru": "80% ATK, Physical.",
+        "en": "80% ATK, Physical."
+      },
+      "icon": "10270101"
+    },
+    {
+      "id": "rail",
+      "name": "Common Rail",
+      "kind": "active",
+      "hit": "targeted",
+      "text": {
+        "ru": "150% ATK Burn. Даёт себе Support Boost I.",
+        "en": "150% ATK Burn. Gives herself Support Boost I."
+      },
+      "icon": "10270501"
+    },
+    {
+      "id": "guide",
+      "name": "Guide to Victory",
+      "kind": "active",
+      "hit": "aoe",
+      "text": {
+        "ru": "110% ATK Burn по направлению, Overburn на 2 хода.",
+        "en": "110% ATK Burn in a direction, Overburn for 2 turns."
+      },
+      "icon": "10270701"
+    },
+    {
+      "id": "momentum",
+      "name": "Pressing the Momentum",
+      "kind": "ultimate",
+      "hit": "none",
+      "text": {
+        "ru": "3 Confectance. Даёт 3 стака Support Boost II. При полном Index ещё один стак и +1 к лимиту Support Actions на этот ход.",
+        "en": "3 Confectance. Gives 3 stacks of Support Boost II. At full Index, one more stack and +1 to the Support Action limit for this turn."
+      },
+      "icon": "10270401"
+    },
+    {
+      "id": "steady",
+      "name": "Steady Plan",
+      "kind": "passive",
+      "hit": "none",
+      "text": {
+        "ru": "До 3 Support Actions за ход по 90% ATK. +1 Confectance за каждое нанесение урона. +10% урона по целям без укрытия.",
+        "en": "Up to 3 Support Actions per turn, 90% ATK each. +1 Confectance each time damage is dealt. +10% damage to targets out of cover."
+      },
+      "icon": "10270801"
+    }
+  ],
+  "vertebrae": [
+    {
+      "level": 1,
+      "text": {
+        "ru": "Бонус Support Boost I растёт до 30% после убийства через Common Rail.",
+        "en": "The Support Boost I bonus grows to 30% after a kill with Common Rail."
+      }
+    },
+    {
+      "level": 2,
+      "text": {
+        "ru": "Guide to Victory: +100% Crit Rate по целям с Overburn.",
+        "en": "Guide to Victory: +100% Crit Rate against targets with Overburn."
+      }
+    },
+    {
+      "level": 3,
+      "text": {
+        "ru": "Support Action накладывает Overburn на 2 хода и бьёт на 10% сильнее.",
+        "en": "Support Action applies Overburn for 2 turns and hits 10% harder."
+      }
+    },
+    {
+      "level": 4,
+      "text": {
+        "ru": "Vulnerable I на цели без укрытия, 1 ход.",
+        "en": "Vulnerable I on targets out of cover, 1 turn."
+      }
+    },
+    {
+      "level": 5,
+      "text": {
+        "ru": "Support Action даёт Damage Up II себе и атакующему союзнику до его удара.",
+        "en": "Support Action gives Damage Up II to herself and the attacking ally before the ally's hit."
+      }
+    },
+    {
+      "level": 6,
+      "text": {
+        "ru": "Ещё +10% урона по целям без укрытия.",
+        "en": "Another +10% damage to targets out of cover."
+      }
+    }
+  ],
+  "keys": {
+    "fixed": [
+      {
+        "name": "Targeted Training",
+        "text": {
+          "ru": "Defense Down II до атаки союзника.",
+          "en": "Defense Down II before the ally's attack."
+        }
+      },
+      {
+        "name": "Concentration",
+        "text": {
+          "ru": "3 Confectance на старте. Нужен для усиленной ульты в первый ход.",
+          "en": "3 Confectance at the start. Needed for an enhanced ultimate on turn 1."
+        }
+      },
+      {
+        "name": "Efficient Planning",
+        "text": {
+          "ru": "Снимает 1 бафф с цели перед Support Action.",
+          "en": "Removes 1 buff from the target before a Support Action."
+        }
+      }
+    ],
+    "alternatives": [
+      {
+        "name": "Point of Vulnerability",
+        "text": {
+          "ru": "Guide to Victory бьёт всех врагов на линии. Для боёв с толпой.",
+          "en": "Guide to Victory hits every enemy in the line. For fights with crowds."
+        }
+      },
+      {
+        "name": "Necessary Adjustments",
+        "text": {
+          "ru": "Blazing Assault II после попадания Common Rail в слабость. В ротации с ультой каждый ход не работает.",
+          "en": "Blazing Assault II after Common Rail hits a weakness. Does not work in a rotation with the ultimate every turn."
+        }
+      },
+      {
+        "name": "Steadiness",
+        "text": {
+          "ru": "Иммунитет к сдвигу под Support Boost.",
+          "en": "Immune to displacement under Support Boost."
+        }
+      }
+    ],
+    "common": {
+      "name": "Strategic Negotiation",
+      "text": {
+        "ru": "+5% Crit Rate, +7% урона вне своего хода.",
+        "en": "+5% Crit Rate, +7% damage outside her turn."
+      }
+    },
+    "expansion": {
+      "name": "Ruined Gem",
+      "text": {
+        "ru": "Support Actions наносят Burn-урон, +15% по целям с Burn-дебаффом. Без него урон Physical.",
+        "en": "Support Actions deal Burn damage, +15% to targets with a Burn debuff. Without it the damage is Physical."
+      }
+    }
+  },
+  "weapons": [
+    {
+      "ru": "Golden Melody (сигнатурное)",
+      "en": "Golden Melody (signature)"
+    },
+    {
+      "ru": "Planeta",
+      "en": "Planeta"
+    },
+    {
+      "ru": "Guerno",
+      "en": "Guerno"
+    },
+    {
+      "ru": "QBZ-191",
+      "en": "QBZ-191"
+    }
+  ],
+  "attachments": {
+    "ru": "Burn Boost вместе с Ruined Gem, иначе Phase Strike",
+    "en": "Burn Boost with Ruined Gem, otherwise Phase Strike"
+  },
+  "substats": {
+    "ru": "ATK% > ATK > Crit Rate > Crit DMG",
+    "en": "ATK% > ATK > Crit Rate > Crit DMG"
+  },
+  "sources": [
+    "kn-qiongjiu",
+    "gfl2help"
+  ],
+  "presets": [
+    {
+      "level": 6,
+      "code": "APC:ASQoqgAhPgg+CD4IPgg+CD4IPggA",
+      "source": "ruliweb-circle",
+      "note": {
+        "ru": "Pressing the Momentum каждый ход",
+        "en": "Pressing the Momentum every turn"
+      }
+    }
+  ]
+}

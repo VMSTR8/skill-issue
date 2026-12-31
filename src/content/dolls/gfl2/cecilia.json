@@ -1,0 +1,235 @@
+{
+  "name": "Cecilia",
+  "gameId": 1082,
+  "element": "Burn",
+  "class": "Sentinel",
+  "weaponType": "AR",
+  "summary": {
+    "ru": "Выбирает стойку на раунд, раздаёт щиты и отвечает Support Actions на targeted-атаки союзников.",
+    "en": "Picks one stance per round, hands out shields and answers allied targeted attacks with Support Actions."
+  },
+  "tips": [
+    {
+      "ru": "Сильнее всего вместе с Centaureissi: без неё урон ниже примерно на 30%.",
+      "en": "Strongest together with Centaureissi: without her, damage is roughly 30% lower."
+    },
+    {
+      "ru": "Support Actions работают только в стойке. За раунд доступна одна из двух.",
+      "en": "Support Actions only work in a stance. One of the two is available per round."
+    },
+    {
+      "ru": "Snotra возвращает 3 Confectance раз в раунд, это ещё одна Support Action.",
+      "en": "Snotra returns 3 Confectance once per round, which is one more Support Action."
+    }
+  ],
+  "skills": [
+    {
+      "id": "soothing",
+      "name": "Soothing Words",
+      "kind": "basic",
+      "hit": "targeted",
+      "text": {
+        "ru": "80% ATK, Physical. Без стойки.",
+        "en": "80% ATK, Physical. Used outside a stance."
+      },
+      "icon": "10820101"
+    },
+    {
+      "id": "desens",
+      "name": "Desensitization Tactics",
+      "kind": "active",
+      "hit": "none",
+      "text": {
+        "ru": "Стойка Targeted на 1 раунд, щиты союзникам, Extra Command.",
+        "en": "Targeted stance for 1 round, shields for allies, Extra Command."
+      },
+      "icon": "10820701"
+    },
+    {
+      "id": "positive",
+      "name": "Positive Response",
+      "kind": "active",
+      "hit": "none",
+      "text": {
+        "ru": "Стойка Area на 1 раунд, щиты союзникам, Extra Command. За раунд доступна только одна из стоек.",
+        "en": "Area stance for 1 round, shields for allies, Extra Command. Only one stance is available per round."
+      },
+      "icon": "10820501"
+    },
+    {
+      "id": "targeted",
+      "name": "Soothing Words: Targeted",
+      "kind": "basic",
+      "hit": "targeted",
+      "text": {
+        "ru": "100% ATK Burn, Overburn на 2 хода, Auto-Suggestion себе на 3 хода.",
+        "en": "100% ATK Burn, Overburn for 2 turns, Auto-Suggestion on herself for 3 turns."
+      },
+      "icon": "10820101"
+    },
+    {
+      "id": "area",
+      "name": "Soothing Words: Area",
+      "kind": "basic",
+      "hit": "aoe",
+      "text": {
+        "ru": "70% ATK Burn в зоне 5x5, Overburn и Irritable на 2 хода, тайлы на 2 хода.",
+        "en": "70% ATK Burn in a 5x5 area, Overburn and Irritable for 2 turns, tiles for 2 turns."
+      },
+      "icon": "10820101"
+    },
+    {
+      "id": "ult",
+      "name": "Shake And Make Up",
+      "kind": "ultimate",
+      "hit": "targeted",
+      "text": {
+        "ru": "130% ATK Burn и Extra Command. +25% к множителю за каждую предыдущую базовую атаку или Support Action. Перезарядка 2 хода. В некоторых гайдах: Peacemaker.",
+        "en": "130% ATK Burn and Extra Command. +25% to the multiplier for each previous basic attack or Support Action. 2-turn cooldown. Some guides call it Peacemaker."
+      },
+      "icon": "10820401"
+    },
+    {
+      "id": "safety",
+      "name": "Safety First Principle",
+      "kind": "passive",
+      "hit": "none",
+      "text": {
+        "ru": "В стойке отвечает на targeted-урон союзника: 3 Confectance за Support Action, до 3 за раунд. Каждая возвращает 3 Confectance в начале следующего раунда.",
+        "en": "In a stance, answers targeted damage dealt by an ally: 3 Confectance per Support Action, up to 3 per round. Each one returns 3 Confectance at the start of the next round."
+      },
+      "icon": "10820801"
+    }
+  ],
+  "vertebrae": [
+    {
+      "level": 1,
+      "text": {
+        "ru": "Area: множитель 100%. Irritable усиливает урон Cecilia до 60%.",
+        "en": "Area: 100% multiplier. Irritable raises Cecilia's damage by up to 60%."
+      }
+    },
+    {
+      "level": 2,
+      "text": {
+        "ru": "Targeted: множитель 130% и тайлы. Auto-Suggestion: 30% Burn-урона, 50% Crit Rate, 50% Crit DMG.",
+        "en": "Targeted: 130% multiplier and tiles. Auto-Suggestion: 30% Burn damage, 50% Crit Rate, 50% Crit DMG."
+      }
+    },
+    {
+      "level": 3,
+      "text": {
+        "ru": "Ульта: множитель 160%, бонус за атаки 50%, Fragile II, перезарядка короче на ход.",
+        "en": "Ultimate: 160% multiplier, 50% bonus per attack, Fragile II, cooldown shorter by a turn."
+      }
+    },
+    {
+      "level": 4,
+      "text": {
+        "ru": "Support Actions +40% урона. Mutual Harmony: +30% Burn-урона союзников вне хода.",
+        "en": "Support Actions deal +40% damage. Mutual Harmony: +30% Burn damage for allies outside their turn."
+      }
+    },
+    {
+      "level": 5,
+      "text": {
+        "ru": "После ульты базовая атака вдвое сильнее. Со Strengthened Psyche +100% Crit Rate и +50% Crit DMG.",
+        "en": "After the ultimate the basic attack is twice as strong. With Strengthened Psyche: +100% Crit Rate and +50% Crit DMG."
+      }
+    },
+    {
+      "level": 6,
+      "text": {
+        "ru": "Devoted Dedication до 10 стаков, избыток Crit Rate переходит в множитель.",
+        "en": "Devoted Dedication up to 10 stacks, excess Crit Rate is converted into multiplier."
+      }
+    }
+  ],
+  "keys": {
+    "fixed": [
+      {
+        "name": "Emotional Stability",
+        "text": {
+          "ru": "3 Confectance на старте.",
+          "en": "3 Confectance at the start."
+        }
+      },
+      {
+        "name": "Fatal Insight",
+        "text": {
+          "ru": "+15% Burn-урона вне хода под Strengthened Psyche.",
+          "en": "+15% Burn damage outside her turn under Strengthened Psyche."
+        }
+      },
+      {
+        "name": "Self-Motivation",
+        "text": {
+          "ru": "Coverage Boost II перед AoE или Targeted Attack Boost II перед targeted-атакой.",
+          "en": "Coverage Boost II before an AoE attack or Targeted Attack Boost II before a targeted attack."
+        }
+      }
+    ],
+    "alternatives": [
+      {
+        "name": "Approachable Charm",
+        "text": {
+          "ru": "Снимает бафф с врага перед базовой атакой.",
+          "en": "Removes a buff from the enemy before the basic attack."
+        }
+      },
+      {
+        "name": "Graceful Pivot",
+        "text": {
+          "ru": "4 тайла движения после атаки, снимает дебафф.",
+          "en": "4 tiles of movement after attacking, removes a debuff."
+        }
+      },
+      {
+        "name": "Harmless Disguise",
+        "text": {
+          "ru": "Щит в конце хода.",
+          "en": "Shield at the end of the turn."
+        }
+      }
+    ],
+    "common": {
+      "name": "More Than Understanding",
+      "text": {
+        "ru": "+5% ATK, +10% Burn-урона под щитом.",
+        "en": "+5% ATK, +10% Burn damage while shielded."
+      }
+    }
+  },
+  "weapons": [
+    {
+      "ru": "Snotra (сигнатурное)",
+      "en": "Snotra (signature)"
+    },
+    {
+      "ru": "Capitoline",
+      "en": "Capitoline"
+    },
+    {
+      "ru": "Planeta",
+      "en": "Planeta"
+    },
+    {
+      "ru": "Golden Melody",
+      "en": "Golden Melody"
+    }
+  ],
+  "attachments": {
+    "ru": "Burn Boost",
+    "en": "Burn Boost"
+  },
+  "substats": {
+    "ru": "ATK% > ATK > Crit Rate > Crit DMG",
+    "en": "ATK% > ATK > Crit Rate > Crit DMG"
+  },
+  "sources": [
+    "kn-cecilia",
+    "gfl2help",
+    "arca-cecilia"
+  ],
+  "presets": []
+}

@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { games } from '@/games';
+import { logoMark } from '@/lib/art';
+import Logo from '@/components/ui/Logo.astro';
+import LangSwitch from '@/components/ui/LangSwitch.astro';
+import { i18n, inEveryLang } from '@/i18n';
+export const getStaticPaths = () => inEveryLang([{ params: {} }]);
+const { t, loc } = i18n(Astro.currentLocale);
+const sources = await getCollection('sources');
+---
+<BaseLayout title={`${t.sources} | Skill Issue`} description={t.sourcesLead}>
+	<header class="wrap"><Logo image={logoMark(games[0].id)} game={games[0].id} /><LangSwitch /></header>
+	<main class="wrap">
+		<h1>{t.sources}</h1>
+		<ul class="list">
+			{sources.map(({ data }) => (
+				<li><a href={data.url}>{loc(data.title)}</a> <small>{data.updated}</small></li>
+			))}
+		</ul>
+	</main>
+</BaseLayout>
+<style>
+	header { display: flex; justify-content: space-between; align-items: center; max-inline-size: 52rem; padding-block: 1rem 0; }
+	main { max-inline-size: 52rem; padding-block: 2rem 5rem; }
+	.list { list-style: none; padding: 0; }
+	.list li { padding-block: 0.8rem; margin: 0; border-block-end: 1px solid var(--line); }
+	.list p { margin: 0; }
+	small { color: var(--muted); }
+</style>

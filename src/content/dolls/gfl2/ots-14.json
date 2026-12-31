@@ -1,0 +1,223 @@
+{
+  "name": "OTs-14",
+  "gameId": 1074,
+  "element": "Resonance",
+  "class": "Sentinel",
+  "weaponType": "AR",
+  "summary": {
+    "ru": "Записывает урон команды и выпускает его залпами на 4-й и 7-й ходы.",
+    "en": "Records the team's damage and releases it in volleys on turns 4 and 7."
+  },
+  "tips": [
+    {
+      "ru": "Обычно ходит последней, чтобы записать урон всей команды.",
+      "en": "Usually acts last to record the whole team's damage."
+    },
+    {
+      "ru": "На 4-й ход: сначала слабая атака саппорта, затем её залп, потом основные дамагеры.",
+      "en": "On turn 4: a weak support attack first, then her volley, then the main damage dealers."
+    },
+    {
+      "ru": "V0, ходы 1-7: Total Suppression, Shooting Instinct, Total Suppression, залп, Shooting Instinct, Total Suppression, залп.",
+      "en": "V0, turns 1-7: Total Suppression, Shooting Instinct, Total Suppression, volley, Shooting Instinct, Total Suppression, volley."
+    }
+  ],
+  "skills": [
+    {
+      "id": "instinct",
+      "name": "Shooting Instinct",
+      "kind": "basic",
+      "hit": "targeted",
+      "text": {
+        "ru": "90% ATK Resonance.",
+        "en": "90% ATK Resonance."
+      },
+      "icon": "10740101"
+    },
+    {
+      "id": "suppression",
+      "name": "Total Suppression",
+      "kind": "active",
+      "hit": "aoe",
+      "text": {
+        "ru": "120% ATK в зоне 3x3. Усиливает записанный урон или собственный, зависит от режима.",
+        "en": "120% ATK in a 3x3 area. Boosts either the recorded damage or her own, depending on the mode."
+      },
+      "icon": "10740501"
+    },
+    {
+      "id": "adaptation",
+      "name": "Perfect Adaptation",
+      "kind": "active",
+      "hit": "none",
+      "text": {
+        "ru": "Переключает Cover Order и Demolition Order, даёт Extra Command. До 3 раз за ход.",
+        "en": "Switches between Cover Order and Demolition Order, gives Extra Command. Up to 3 times per turn."
+      },
+      "icon": "10740701"
+    },
+    {
+      "id": "demolition",
+      "name": "Sundering Demolition",
+      "kind": "ultimate",
+      "hit": "none",
+      "text": {
+        "ru": "Превращает записанный урон в Overload Pulse и открывает Critical Blast.",
+        "en": "Turns the recorded damage into Overload Pulse and unlocks Critical Blast."
+      },
+      "icon": "10740401"
+    },
+    {
+      "id": "blast",
+      "name": "Critical Blast",
+      "kind": "basic",
+      "hit": "aoe",
+      "text": {
+        "ru": "150% ATK в радиусе 3 тайлов. Тратит Pulse и добавляет 10% записанного в нём урона как фиксированный.",
+        "en": "150% ATK within 3 tiles. Spends Pulse and adds 10% of the damage recorded in it as fixed damage."
+      },
+      "icon": "10740101"
+    },
+    {
+      "id": "boojum",
+      "name": "Boojum Effect",
+      "kind": "passive",
+      "hit": "none",
+      "text": {
+        "ru": "Раз в раунд запись становится Overload Pulse, максимум 3. После своего хода возвращается в Cover Order.",
+        "en": "Once per round the record becomes Overload Pulse, 3 at most. Returns to Cover Order after her turn."
+      },
+      "icon": "10740801"
+    }
+  ],
+  "vertebrae": [
+    {
+      "level": 1,
+      "text": {
+        "ru": "Cover Order даёт союзникам Crit DMG, Demolition Order сильнее поднимает её ATK.",
+        "en": "Cover Order gives allies Crit DMG, Demolition Order raises her ATK more."
+      }
+    },
+    {
+      "level": 2,
+      "text": {
+        "ru": "Total Suppression: 150%, зона 5x5, доступен каждый ход.",
+        "en": "Total Suppression: 150%, 5x5 area, available every turn."
+      }
+    },
+    {
+      "level": 3,
+      "text": {
+        "ru": "Critical Blast: 200% и шире на 2 тайла.",
+        "en": "Critical Blast: 200% and 2 tiles wider."
+      }
+    },
+    {
+      "level": 4,
+      "text": {
+        "ru": "Залп подряд усиливает каждый следующий, фиксированная доля растёт с 10% до 20%.",
+        "en": "Consecutive volleys strengthen each next one, the fixed share grows from 10% to 20%."
+      }
+    },
+    {
+      "level": 5,
+      "text": {
+        "ru": "Усиливает обе стороны Total Suppression.",
+        "en": "Strengthens both sides of Total Suppression."
+      }
+    },
+    {
+      "level": 6,
+      "text": {
+        "ru": "Эффекты Reconfiguration для каждого элемента становятся сильнее.",
+        "en": "Reconfiguration effects become stronger for every element."
+      }
+    }
+  ],
+  "keys": {
+    "fixed": [
+      {
+        "name": "Single-Minded Obsession",
+        "text": {
+          "ru": "+20% урона активной атаки по одной цели.",
+          "en": "+20% damage of an active attack against a single target."
+        }
+      },
+      {
+        "name": "Perfect Plan",
+        "text": {
+          "ru": "Снимает бафф с врага перед Total Suppression.",
+          "en": "Removes a buff from the enemy before Total Suppression."
+        }
+      },
+      {
+        "name": "Destructive Desire",
+        "text": {
+          "ru": "Всегда Reconfiguration - Zero. Подходит до V6.",
+          "en": "Always Reconfiguration - Zero. Good until V6."
+        }
+      }
+    ],
+    "alternatives": [
+      {
+        "name": "Plunderer's Pace",
+        "text": {
+          "ru": "6 тайлов движения после Total Suppression или Perfect Adaptation.",
+          "en": "6 tiles of movement after Total Suppression or Perfect Adaptation."
+        }
+      },
+      {
+        "name": "At All Costs",
+        "text": {
+          "ru": "-20% получаемого урона в Cover Order.",
+          "en": "-20% damage taken in Cover Order."
+        }
+      },
+      {
+        "name": "Self-Recognition",
+        "text": {
+          "ru": "Снимает дебаффы при Reverse Assimilation.",
+          "en": "Removes debuffs on Reverse Assimilation."
+        }
+      }
+    ],
+    "common": {
+      "name": "Source of Pride",
+      "text": {
+        "ru": "+5% Crit Rate, +10% фиксированного урона.",
+        "en": "+5% Crit Rate, +10% fixed damage."
+      }
+    }
+  },
+  "weapons": [
+    {
+      "ru": "Capitoline (сигнатурное)",
+      "en": "Capitoline (signature)"
+    },
+    {
+      "ru": "Planeta",
+      "en": "Planeta"
+    },
+    {
+      "ru": "Golden Melody",
+      "en": "Golden Melody"
+    },
+    {
+      "ru": "Groza-3",
+      "en": "Groza-3"
+    }
+  ],
+  "attachments": {
+    "ru": "Phase Boost любого элемента, в Burn-команде Burn Boost",
+    "en": "Phase Boost of any element, Burn Boost in a Burn team"
+  },
+  "substats": {
+    "ru": "ATK% > Crit DMG > ATK > Crit Rate",
+    "en": "ATK% > Crit DMG > ATK > Crit Rate"
+  },
+  "sources": [
+    "kn-ots14",
+    "gfl2help"
+  ],
+  "presets": []
+}
