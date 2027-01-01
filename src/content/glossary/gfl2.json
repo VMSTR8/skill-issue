@@ -2,10 +2,6 @@
   "terms": [
     {
       "id": "v-level",
-      "group": {
-        "ru": "Основа",
-        "en": "Basics"
-      },
       "title": {
         "ru": "V-уровень",
         "en": "V-level"
@@ -45,10 +41,6 @@
     },
     {
       "id": "confectance",
-      "group": {
-        "ru": "Основа",
-        "en": "Basics"
-      },
       "title": {
         "ru": "Confectance Index",
         "en": "Confectance Index"
@@ -72,10 +64,6 @@
     },
     {
       "id": "keys",
-      "group": {
-        "ru": "Основа",
-        "en": "Basics"
-      },
       "title": {
         "ru": "Fixed, Common и Expansion Keys",
         "en": "Fixed, Common and Expansion Keys"
@@ -105,10 +93,6 @@
     },
     {
       "id": "signature-weapon",
-      "group": {
-        "ru": "Основа",
-        "en": "Basics"
-      },
       "title": {
         "ru": "Сигнатурное оружие",
         "en": "Signature weapon"
@@ -133,10 +117,6 @@
     },
     {
       "id": "presets",
-      "group": {
-        "ru": "Основа",
-        "en": "Basics"
-      },
       "title": {
         "ru": "Коды автобоя",
         "en": "Auto-battle codes"
@@ -158,10 +138,6 @@
     },
     {
       "id": "targeted",
-      "group": {
-        "ru": "Действия и атаки",
-        "en": "Actions and attacks"
-      },
       "title": {
         "ru": "Targeted",
         "en": "Targeted"
@@ -182,10 +158,6 @@
     },
     {
       "id": "aoe",
-      "group": {
-        "ru": "Действия и атаки",
-        "en": "Actions and attacks"
-      },
       "title": {
         "ru": "AoE",
         "en": "AoE"
@@ -205,10 +177,6 @@
     },
     {
       "id": "support-attack",
-      "group": {
-        "ru": "Действия и атаки",
-        "en": "Actions and attacks"
-      },
       "title": {
         "ru": "Support Attack",
         "en": "Support Attack"
@@ -234,10 +202,6 @@
     },
     {
       "id": "support-action",
-      "group": {
-        "ru": "Действия и атаки",
-        "en": "Actions and attacks"
-      },
       "title": {
         "ru": "Support Action",
         "en": "Support Action"
@@ -259,10 +223,6 @@
     },
     {
       "id": "trigger",
-      "group": {
-        "ru": "Действия и атаки",
-        "en": "Actions and attacks"
-      },
       "title": {
         "ru": "Триггер",
         "en": "Trigger"
@@ -288,10 +248,6 @@
     },
     {
       "id": "emergency-support",
-      "group": {
-        "ru": "Действия и атаки",
-        "en": "Actions and attacks"
-      },
       "title": {
         "ru": "Emergency Support",
         "en": "Emergency Support"
@@ -311,10 +267,6 @@
     },
     {
       "id": "extra-command",
-      "group": {
-        "ru": "Действия и атаки",
-        "en": "Actions and attacks"
-      },
       "title": {
         "ru": "Extra Command",
         "en": "Extra Command"
@@ -334,10 +286,6 @@
     },
     {
       "id": "extra-action",
-      "group": {
-        "ru": "Действия и атаки",
-        "en": "Actions and attacks"
-      },
       "title": {
         "ru": "Extra Action",
         "en": "Extra Action"
@@ -357,10 +305,6 @@
     },
     {
       "id": "stance",
-      "group": {
-        "ru": "Действия и атаки",
-        "en": "Actions and attacks"
-      },
       "title": {
         "ru": "Стойка",
         "en": "Stance"
@@ -388,10 +332,6 @@
     },
     {
       "id": "summon",
-      "group": {
-        "ru": "Действия и атаки",
-        "en": "Actions and attacks"
-      },
       "title": {
         "ru": "Саммон",
         "en": "Summon"
@@ -415,10 +355,6 @@
     },
     {
       "id": "overburn",
-      "group": {
-        "ru": "Burn-эффекты",
-        "en": "Burn effects"
-      },
       "title": {
         "ru": "Overburn",
         "en": "Overburn"
@@ -438,10 +374,6 @@
     },
     {
       "id": "flammable",
-      "group": {
-        "ru": "Burn-эффекты",
-        "en": "Burn effects"
-      },
       "title": {
         "ru": "Flammable",
         "en": "Flammable"
@@ -461,10 +393,6 @@
     },
     {
       "id": "smolder",
-      "group": {
-        "ru": "Burn-эффекты",
-        "en": "Burn effects"
-      },
       "title": {
         "ru": "Smolder",
         "en": "Smolder"
@@ -484,10 +412,6 @@
     },
     {
       "id": "overheat-combustion",
-      "group": {
-        "ru": "Burn-эффекты",
-        "en": "Burn effects"
-      },
       "title": {
         "ru": "Overheat Combustion",
         "en": "Overheat Combustion"
@@ -507,10 +431,6 @@
     },
     {
       "id": "scorch-mark",
-      "group": {
-        "ru": "Burn-эффекты",
-        "en": "Burn effects"
-      },
       "title": {
         "ru": "Scorch Mark",
         "en": "Scorch Mark"
@@ -530,10 +450,6 @@
     },
     {
       "id": "sakura-mark",
-      "group": {
-        "ru": "Burn-эффекты",
-        "en": "Burn effects"
-      },
       "title": {
         "ru": "Sakura Mark",
         "en": "Sakura Mark"
@@ -553,10 +469,6 @@
     },
     {
       "id": "accelerant",
-      "group": {
-        "ru": "Burn-эффекты",
-        "en": "Burn effects"
-      },
       "title": {
         "ru": "Accelerant",
         "en": "Accelerant"
@@ -576,10 +488,6 @@
     },
     {
       "id": "incineration",
-      "group": {
-        "ru": "Burn-эффекты",
-        "en": "Burn effects"
-      },
       "title": {
         "ru": "Incineration",
         "en": "Incineration"
@@ -606,10 +514,6 @@
     },
     {
       "id": "searing-flame",
-      "group": {
-        "ru": "Burn-эффекты",
-        "en": "Burn effects"
-      },
       "title": {
         "ru": "Searing Flame",
         "en": "Searing Flame"
@@ -629,10 +533,6 @@
     },
     {
       "id": "embers",
-      "group": {
-        "ru": "Burn-эффекты",
-        "en": "Burn effects"
-      },
       "title": {
         "ru": "Embers",
         "en": "Embers"
@@ -652,10 +552,6 @@
     },
     {
       "id": "glowing-embers",
-      "group": {
-        "ru": "Burn-эффекты",
-        "en": "Burn effects"
-      },
       "title": {
         "ru": "Glowing Embers",
         "en": "Glowing Embers"
@@ -675,10 +571,6 @@
     },
     {
       "id": "tin-soldier",
-      "group": {
-        "ru": "Солдатики Lewis",
-        "en": "Lewis's tin soldiers"
-      },
       "title": {
         "ru": "Солдатик",
         "en": "Tin soldier"
@@ -708,10 +600,6 @@
     },
     {
       "id": "volley-fire",
-      "group": {
-        "ru": "Солдатики Lewis",
-        "en": "Lewis's tin soldiers"
-      },
       "title": {
         "ru": "Volley Fire",
         "en": "Volley Fire"
@@ -731,10 +619,6 @@
     },
     {
       "id": "merit",
-      "group": {
-        "ru": "Солдатики Lewis",
-        "en": "Lewis's tin soldiers"
-      },
       "title": {
         "ru": "Merit",
         "en": "Merit"
@@ -754,10 +638,6 @@
     },
     {
       "id": "tin-soldiers-order",
-      "group": {
-        "ru": "Солдатики Lewis",
-        "en": "Lewis's tin soldiers"
-      },
       "title": {
         "ru": "Tin Soldier's Order",
         "en": "Tin Soldier's Order"
@@ -777,10 +657,6 @@
     },
     {
       "id": "defense-down",
-      "group": {
-        "ru": "Баффы и дебаффы",
-        "en": "Buffs and debuffs"
-      },
       "title": {
         "ru": "Defense Down II",
         "en": "Defense Down II"
@@ -800,10 +676,6 @@
     },
     {
       "id": "attack-up",
-      "group": {
-        "ru": "Баффы и дебаффы",
-        "en": "Buffs and debuffs"
-      },
       "title": {
         "ru": "Attack Up II",
         "en": "Attack Up II"
@@ -823,10 +695,6 @@
     },
     {
       "id": "blazing-assault",
-      "group": {
-        "ru": "Баффы и дебаффы",
-        "en": "Buffs and debuffs"
-      },
       "title": {
         "ru": "Blazing Assault II",
         "en": "Blazing Assault II"
@@ -846,10 +714,6 @@
     },
     {
       "id": "hot-investment",
-      "group": {
-        "ru": "Баффы и дебаффы",
-        "en": "Buffs and debuffs"
-      },
       "title": {
         "ru": "Hot Investment",
         "en": "Hot Investment"
@@ -869,10 +733,6 @@
     },
     {
       "id": "zoom-in",
-      "group": {
-        "ru": "Баффы и дебаффы",
-        "en": "Buffs and debuffs"
-      },
       "title": {
         "ru": "Zoom In",
         "en": "Zoom In"
@@ -892,10 +752,6 @@
     },
     {
       "id": "heat-recovery",
-      "group": {
-        "ru": "Баффы и дебаффы",
-        "en": "Buffs and debuffs"
-      },
       "title": {
         "ru": "Heat Recovery",
         "en": "Heat Recovery"
@@ -915,10 +771,6 @@
     },
     {
       "id": "testing",
-      "group": {
-        "ru": "Пометки",
-        "en": "Labels"
-      },
       "title": {
         "ru": "Не проверено",
         "en": "Untested"

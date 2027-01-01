@@ -105,14 +105,13 @@ const guides = defineCollection({
 	schema: z.object({ title: z.string(), description: z.string() }),
 });
 
-/** One file per game. Feeds the pop-ups on terms and the list on the basics page. */
+/** One file per game. Feeds the pop-ups on terms. */
 const glossary = defineCollection({
 	loader: glob({ pattern: '*.json', base: './src/content/glossary' }),
 	schema: z.object({
 		terms: z.array(
 			z.object({
 				id: z.string().regex(/^[a-z0-9-]+$/),
-				group: text,
 				title: text,
 				/** Exact spellings to turn into links, case-sensitive. */
 				match: z.object({ ru: z.array(z.string()).min(1), en: z.array(z.string()).min(1) }),

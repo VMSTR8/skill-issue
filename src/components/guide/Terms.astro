@@ -6,10 +6,10 @@ import { slugify } from '@/lib/art';
 import { linkTerms, type Term } from '@/lib/terms';
 interface Props { game: string }
 const { game } = Astro.props;
-const { t: labels, href, dollHref, loc } = i18n(Astro.currentLocale);
+const { t: labels, dollHref, loc } = i18n(Astro.currentLocale);
 const glossary = await getEntry('glossary', game);
 if (!glossary) throw new Error(`Missing glossary: ${game}`);
-const terms: Term[] = loc(glossary.data.terms).map((term) => ({ ...term, href: `${href(`${game}/basics`)}#${term.id}`, link: labels.allTerms }));
+const terms: Term[] = loc(glossary.data.terms);
 // Skills and keys are explained by the doll data itself, nothing is written twice.
 const known = new Set(terms.flatMap((term) => term.match));
 for (const doll of (await getCollection('dolls')).filter((d) => d.id.startsWith(`${game}/`))) {
