@@ -37,6 +37,8 @@ const dolls = defineCollection({
 				hit: z.enum(['targeted', 'aoe', 'none']),
 				text,
 				icon: z.string(),
+				/** Slot in preset codes, only when it differs from the usual one. See scripts/check-presets.mjs. */
+				slot: z.number().int().optional(),
 			}),
 		),
 		vertebrae: z.array(z.object({ level: z.number().int().min(1).max(6), text })),
@@ -61,6 +63,8 @@ const teams = defineCollection({
 	schema: z.object({
 		name: z.string(),
 		element: z.string(),
+		/** Battle the guide is for, such as a boss fight. */
+		mode: text,
 		summary: text,
 		updated: z.string(),
 		/** Listed in action order. */

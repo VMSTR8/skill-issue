@@ -213,17 +213,18 @@
   },
   "sources": [
     "kn-lewis",
-    "gfl2help"
+    "gfl2help",
+    "7723-lewis"
   ],
   "presets": [
     {
       "level": 0,
-      "code": "APC:AXwpVAAhDhD2Ez4IDhD2Ez4I9hMA",
-      "source": "ruliweb",
+      "code": "APC:AXwpVAAh9hMOED4I9hMOED4I9hMA",
       "note": {
         "ru": "Ротация на 7 ходов",
         "en": "7-turn rotation"
-      }
+      },
+      "untested": true
     },
     {
       "level": 6,

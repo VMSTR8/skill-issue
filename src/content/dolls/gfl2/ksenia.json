@@ -1,0 +1,196 @@
+{
+  "name": "Ksenia",
+  "gameId": 1036,
+  "element": "Burn",
+  "class": "Support",
+  "weaponType": "HG",
+  "summary": {
+    "ru": "Лечит одного союзника и усиливает его атаку через Blazing Assault II.",
+    "en": "Heals one ally and raises their attack with Blazing Assault II."
+  },
+  "tips": [
+    {
+      "ru": "Лечи до полного HP: только тогда Comprehensive Rescue даёт Blazing Assault II.",
+      "en": "Heal to full HP: only then does Comprehensive Rescue grant Blazing Assault II."
+    },
+    {
+      "ru": "Держи на ней Burn-баффы: каждый даёт Confectance в конце действия.",
+      "en": "Keep Burn buffs on her: each one gives Confectance at the end of her action."
+    }
+  ],
+  "skills": [
+    {
+      "id": "discount",
+      "name": "Special Discount",
+      "kind": "basic",
+      "hit": "targeted",
+      "text": {
+        "ru": "80% ATK, Physical.",
+        "en": "80% ATK, Physical."
+      },
+      "icon": "10360101"
+    },
+    {
+      "id": "cycle",
+      "name": "Favorable Cycle",
+      "kind": "active",
+      "hit": "targeted",
+      "text": {
+        "ru": "2 Confectance. 75% ATK Physical и 2 Flammable. Если на ней 2 Burn-баффа, второй удар на 75% ATK Burn.",
+        "en": "2 Confectance. 75% ATK Physical and 2 Flammable. With 2 Burn buffs on her, a second hit for 75% ATK Burn."
+      },
+      "icon": "10360501"
+    },
+    {
+      "id": "rescue",
+      "name": "Comprehensive Rescue",
+      "kind": "active",
+      "hit": "none",
+      "text": {
+        "ru": "2 Confectance. Лечит союзника на 130% ATK, возвращает 2 Stability, даёт Heat Recovery. При полном HP ещё Blazing Assault II на 2 хода.",
+        "en": "2 Confectance. Heals an ally for 130% ATK, restores 2 Stability, grants Heat Recovery. At full HP also Blazing Assault II for 2 turns."
+      },
+      "icon": "10360701"
+    },
+    {
+      "id": "secret",
+      "name": "The Secret to Making Money",
+      "kind": "ultimate",
+      "hit": "targeted",
+      "text": {
+        "ru": "Даёт себе Heat Recovery и Blazing Assault II на 2 хода, затем 160% ATK Burn.",
+        "en": "Grants herself Heat Recovery and Blazing Assault II for 2 turns, then 160% ATK Burn."
+      },
+      "icon": "10360401"
+    },
+    {
+      "id": "shopping",
+      "name": "Passion for Shopping",
+      "kind": "passive",
+      "hit": "none",
+      "text": {
+        "ru": "Раз в ход отвечает Support Action на targeted-атаку союзника: 80% ATK Physical, союзнику Blazing Assault II на 2 хода. В конце действия Confectance за каждый Burn-бафф.",
+        "en": "Once per turn answers an allied targeted attack with Support Action: 80% ATK Physical, Blazing Assault II to the ally for 2 turns. Confectance for each Burn buff at the end of her action."
+      },
+      "icon": "10360801"
+    }
+  ],
+  "vertebrae": [
+    {
+      "level": 1,
+      "text": {
+        "ru": "Favorable Cycle вешает Overburn на ход после первого удара.",
+        "en": "Favorable Cycle applies Overburn for a turn after the first hit."
+      }
+    },
+    {
+      "level": 2,
+      "text": {
+        "ru": "С Blazing Assault на 1 больше урона по Stability.",
+        "en": "1 more Stability damage with Blazing Assault."
+      }
+    },
+    {
+      "level": 3,
+      "text": {
+        "ru": "Ульта: +20% урона по слабости.",
+        "en": "Ultimate: +20% damage when exploiting a weakness."
+      }
+    },
+    {
+      "level": 4,
+      "text": {
+        "ru": "Support Action до 2 раз за ход.",
+        "en": "Support Action up to 2 times per turn."
+      }
+    },
+    {
+      "level": 5,
+      "text": {
+        "ru": "Comprehensive Rescue возвращает ещё 2 Stability, если вылечила союзника до полного HP.",
+        "en": "Comprehensive Rescue restores 2 more Stability if it healed the ally to full HP."
+      }
+    },
+    {
+      "level": 6,
+      "text": {
+        "ru": "Ульта: +100% Crit Rate по целям с Overburn.",
+        "en": "Ultimate: +100% Crit Rate against targets with Overburn."
+      }
+    }
+  ],
+  "keys": {
+    "fixed": [
+      {
+        "name": "Win-Win Partnership",
+        "text": {
+          "ru": "Лечение союзника даёт случайный бафф ему и ей.",
+          "en": "Healing an ally gives a random buff to them and to her."
+        }
+      },
+      {
+        "name": "Mutual Benefit",
+        "text": {
+          "ru": "Comprehensive Rescue даёт те же баффы и ей.",
+          "en": "Comprehensive Rescue gives her the same buffs."
+        }
+      },
+      {
+        "name": "Discount Guide",
+        "text": {
+          "ru": "1 Confectance, если в конце действия на ней Heat Recovery.",
+          "en": "1 Confectance if she has Heat Recovery at the end of her action."
+        }
+      }
+    ],
+    "alternatives": [],
+    "common": {
+      "name": "Blazing Inferno",
+      "text": {
+        "ru": "+3% HP. Burn-бафф с шансом 50% приносит цели ещё один бафф на ход.",
+        "en": "+3% HP. A Burn buff has a 50% chance to bring the target one more buff for a turn."
+      }
+    },
+    "expansion": {
+      "name": "Goodwill Over Gold",
+      "text": {
+        "ru": "В конце действия 2 Stability союзнику с наименьшей.",
+        "en": "2 Stability to the ally with the least at the end of her action."
+      }
+    }
+  },
+  "weapons": [
+    {
+      "ru": "Papa-Figo",
+      "en": "Papa-Figo"
+    },
+    {
+      "ru": "Hestia",
+      "en": "Hestia"
+    },
+    {
+      "ru": "Stechkin",
+      "en": "Stechkin"
+    },
+    {
+      "ru": ".380 Curva",
+      "en": ".380 Curva"
+    },
+    {
+      "ru": "Nagant M1895",
+      "en": "Nagant M1895"
+    }
+  ],
+  "attachments": {
+    "ru": "Emergency Repair",
+    "en": "Emergency Repair"
+  },
+  "substats": {
+    "ru": "ATK% > ATK > HP% > DEF%",
+    "en": "ATK% > ATK > HP% > DEF%"
+  },
+  "sources": [
+    "gfl2help"
+  ],
+  "presets": []
+}

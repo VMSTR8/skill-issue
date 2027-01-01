@@ -1,0 +1,200 @@
+{
+  "name": "Cheeta",
+  "gameId": 1024,
+  "element": "Burn",
+  "class": "Support",
+  "weaponType": "SMG",
+  "summary": {
+    "ru": "Ульта усиливает атаку всего отряда, а её атаки лечат самого раненого.",
+    "en": "Her ultimate raises the whole team's attack, her own attacks heal whoever is hurt most."
+  },
+  "tips": [
+    {
+      "ru": "Собери союзников в 6 тайлах перед ультой: каждый получит бафф и даст ей Confectance.",
+      "en": "Gather allies within 6 tiles before the ultimate: each gets the buff and gives her Confectance."
+    },
+    {
+      "ru": "Ставь её до тех, кто наносит урон, чтобы они били уже под Blazing Assault II.",
+      "en": "Have her act before your damage dealers so they attack under Blazing Assault II."
+    }
+  ],
+  "skills": [
+    {
+      "id": "welcome",
+      "name": "Welcome Gift",
+      "kind": "basic",
+      "hit": "targeted",
+      "text": {
+        "ru": "80% ATK, Physical.",
+        "en": "80% ATK, Physical."
+      },
+      "icon": "10240101"
+    },
+    {
+      "id": "candy",
+      "name": "Spicy Candy",
+      "kind": "active",
+      "hit": "targeted",
+      "text": {
+        "ru": "2 Confectance. 130% ATK Burn, с Blazing Assault +20% урона.",
+        "en": "2 Confectance. 130% ATK Burn, +20% damage with Blazing Assault."
+      },
+      "icon": "10240501"
+    },
+    {
+      "id": "fireworks",
+      "name": "Fireworks Festival",
+      "kind": "active",
+      "hit": "aoe",
+      "text": {
+        "ru": "3 Confectance. 80% ATK Physical в радиусе 2 тайлов. Если попала в одного врага, на ход запрещает ему активные навыки.",
+        "en": "3 Confectance. 80% ATK Physical within 2 tiles. If it hits only one enemy, blocks their active skills for a turn."
+      },
+      "icon": "10240701"
+    },
+    {
+      "id": "surprise",
+      "name": "Surprise Box",
+      "kind": "ultimate",
+      "hit": "none",
+      "text": {
+        "ru": "Союзникам в 6 тайлах Blazing Assault II и 2 случайных баффа на 2 хода. Confectance за каждого. 2 хода отвечает Support Action на targeted-атаки, до 2 раз за ход.",
+        "en": "Allies within 6 tiles get Blazing Assault II and 2 random buffs for 2 turns. Confectance for each of them. For 2 turns she answers targeted attacks with Support Action, up to 2 times per turn."
+      },
+      "icon": "10240401"
+    },
+    {
+      "id": "invention",
+      "name": "Invention of the Century",
+      "kind": "passive",
+      "hit": "none",
+      "text": {
+        "ru": "Если на ней есть бафф, атака лечит самого раненого союзника в 7 тайлах на 45% ATK. +5% за каждый бафф, максимум 15%.",
+        "en": "With a buff on her, an attack heals the most hurt ally within 7 tiles for 45% ATK. +5% for each buff, up to 15%."
+      },
+      "icon": "10240801"
+    }
+  ],
+  "vertebrae": [
+    {
+      "level": 1,
+      "text": {
+        "ru": "Ульта даёт на 1 случайный бафф больше.",
+        "en": "The ultimate gives 1 more random buff."
+      }
+    },
+    {
+      "level": 2,
+      "text": {
+        "ru": "Множитель Spicy Candy +10%.",
+        "en": "+10% to the Spicy Candy multiplier."
+      }
+    },
+    {
+      "level": 3,
+      "text": {
+        "ru": "Fireworks Festival дешевле на 1 Confectance.",
+        "en": "Fireworks Festival costs 1 Confectance less."
+      }
+    },
+    {
+      "level": 4,
+      "text": {
+        "ru": "Лечение растёт на 10% за каждый бафф, максимум 30%.",
+        "en": "Healing rises by 10% for each buff, up to 30%."
+      }
+    },
+    {
+      "level": 5,
+      "text": {
+        "ru": "Множитель лечения +15%.",
+        "en": "+15% to the healing multiplier."
+      }
+    },
+    {
+      "level": 6,
+      "text": {
+        "ru": "Ульта даёт на 1 Confectance больше.",
+        "en": "The ultimate gives 1 more Confectance."
+      }
+    }
+  ],
+  "keys": {
+    "fixed": [
+      {
+        "name": "Legitimate Research Expenses",
+        "text": {
+          "ru": "3 Confectance на старте.",
+          "en": "3 Confectance at the start."
+        }
+      },
+      {
+        "name": "Goldfinger",
+        "text": {
+          "ru": "Spicy Candy с Blazing Assault лечит ближайшего союзника на 100% ATK.",
+          "en": "Spicy Candy with Blazing Assault heals the nearest ally for 100% ATK."
+        }
+      },
+      {
+        "name": "Big Prank",
+        "text": {
+          "ru": "+3% атаки за каждый бафф на ней, максимум 15%.",
+          "en": "+3% attack for each buff on her, up to 15%."
+        }
+      }
+    ],
+    "alternatives": [
+      {
+        "name": "Genius Support Plan",
+        "text": {
+          "ru": "Fireworks Festival не бьёт, а лечит союзников на 90% ATK и снимает 1 дебафф.",
+          "en": "Fireworks Festival no longer deals damage: it heals allies for 90% ATK and removes 1 debuff."
+        }
+      }
+    ],
+    "common": {
+      "name": "Overengineered Invention",
+      "text": {
+        "ru": "+3% атаки. Активное лечение с шансом 50% даёт случайный бафф на ход.",
+        "en": "+3% attack. Active healing has a 50% chance to give a random buff for a turn."
+      }
+    },
+    "expansion": {
+      "name": "The Genius' Great Invention",
+      "text": {
+        "ru": "Активная атака сокращает перезарядку ульты на 2 хода.",
+        "en": "An active attack shortens the ultimate's cooldown by 2 turns."
+      }
+    }
+  },
+  "weapons": [
+    {
+      "ru": "Banshee's Whisper",
+      "en": "Banshee's Whisper"
+    },
+    {
+      "ru": "Classified Manuscript",
+      "en": "Classified Manuscript"
+    },
+    {
+      "ru": "Svarog",
+      "en": "Svarog"
+    },
+    {
+      "ru": "MP7H1",
+      "en": "MP7H1"
+    }
+  ],
+  "attachments": {
+    "ru": "Close Assault или Emergency Repair",
+    "en": "Close Assault or Emergency Repair"
+  },
+  "substats": {
+    "ru": "ATK% > ATK > HP% > DEF%",
+    "en": "ATK% > ATK > HP% > DEF%"
+  },
+  "sources": [
+    "gfl2help"
+  ],
+  "presets": []
+}

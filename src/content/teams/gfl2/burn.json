@@ -1,6 +1,10 @@
 {
-  "name": "Burn",
+  "name": "Burn: Qiongjiu + Cecilia",
   "element": "Burn",
+  "mode": {
+    "ru": "Босс, 7 ходов",
+    "en": "Boss, 7 turns"
+  },
   "summary": {
     "ru": "Qiongjiu стреляет после каждой targeted-атаки союзника, остальные дают ей поводы и усиливают Burn-урон.",
     "en": "Qiongjiu shoots after every allied targeted attack, the others set her up and boost Burn damage."

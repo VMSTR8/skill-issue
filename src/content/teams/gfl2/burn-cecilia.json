@@ -1,0 +1,246 @@
+{
+  "name": "Burn: Cecilia + Centaureissi",
+  "element": "Burn",
+  "mode": {
+    "ru": "Босс, 7 ходов",
+    "en": "Boss, 7 turns"
+  },
+  "summary": {
+    "ru": "Centaureissi лечит отряд и усиливает Cecilia, а та бьёт каждый ход и прикрывает всех щитами.",
+    "en": "Centaureissi heals the team and strengthens Cecilia, who attacks every turn and shields everyone."
+  },
+  "updated": "2027-01-01",
+  "members": [
+    {
+      "doll": "gfl2/loreley",
+      "investment": "V0",
+      "role": {
+        "ru": "Бафф, защита",
+        "en": "Buffs, defense"
+      },
+      "why": {
+        "ru": "До основного урона: ставит саммон и блокирует попадания",
+        "en": "Before the main damage: places a summon and blocks hits"
+      },
+      "tips": [
+        {
+          "ru": "Hidden Passion нужен для ульты в первый ход.",
+          "en": "Hidden Passion is needed for a turn 1 ultimate."
+        }
+      ]
+    },
+    {
+      "doll": "gfl2/centaureissi",
+      "investment": "V0",
+      "role": {
+        "ru": "Лечение, бафф",
+        "en": "Healing, buffs"
+      },
+      "why": {
+        "ru": "До Cecilia: снимает дебаффы и раздаёт Heat Recovery",
+        "en": "Before Cecilia: removes debuffs and hands out Heat Recovery"
+      },
+      "evidence": "inference",
+      "tips": [
+        {
+          "ru": "Expansion Key Will To Protect обязателен: он даёт Cecilia ещё одну Support Action.",
+          "en": "The Expansion Key Will To Protect is a must: it gives Cecilia one more Support Action."
+        }
+      ]
+    },
+    {
+      "doll": "gfl2/cecilia",
+      "investment": "V0",
+      "role": {
+        "ru": "Главный урон, щиты",
+        "en": "Main damage, shields"
+      },
+      "why": {
+        "ru": "После баффов и до Lewis: успевает запустить Volley Fire",
+        "en": "After the buffs and before Lewis: sets off Volley Fire in time"
+      },
+      "evidence": "inference"
+    },
+    {
+      "doll": "gfl2/lewis",
+      "investment": "V0",
+      "role": {
+        "ru": "Второй урон",
+        "en": "Second damage"
+      },
+      "why": {
+        "ru": "После Cecilia и Loreley: их атаки копят ей Index",
+        "en": "After Cecilia and Loreley: their attacks build up her Index"
+      }
+    },
+    {
+      "doll": "gfl2/ots-14",
+      "investment": "V0",
+      "role": {
+        "ru": "Залпы на 4-м и 7-м ходу",
+        "en": "Salvos on turns 4 and 7"
+      },
+      "why": {
+        "ru": "Последняя, кроме 4-го хода: записывает урон всех, кто ходил до неё",
+        "en": "Last, except on turn 4: records the damage of everyone who acted before her"
+      }
+    }
+  ],
+  "rotations": [
+    {
+      "id": "main",
+      "evidence": "guide",
+      "turns": [
+        {
+          "gfl2/loreley": [
+            "grace",
+            "brand"
+          ],
+          "gfl2/centaureissi": [
+            "hospitality"
+          ],
+          "gfl2/cecilia": [
+            "ult",
+            "desens",
+            "targeted"
+          ],
+          "gfl2/lewis": [
+            "funball"
+          ],
+          "gfl2/ots-14": [
+            "adaptation",
+            "suppression"
+          ]
+        },
+        {
+          "gfl2/loreley": [
+            "redbound",
+            "prelude"
+          ],
+          "gfl2/centaureissi": [
+            "tea"
+          ],
+          "gfl2/cecilia": [
+            "positive",
+            "area"
+          ],
+          "gfl2/lewis": [
+            "cleanup"
+          ],
+          "gfl2/ots-14": [
+            "adaptation",
+            "instinct"
+          ]
+        },
+        {
+          "gfl2/loreley": [
+            "brand",
+            "prelude"
+          ],
+          "gfl2/centaureissi": [
+            "cleaning"
+          ],
+          "gfl2/cecilia": [
+            "desens",
+            "targeted"
+          ],
+          "gfl2/lewis": [
+            "carnival"
+          ],
+          "gfl2/ots-14": [
+            "adaptation",
+            "suppression"
+          ]
+        },
+        {
+          "gfl2/loreley": [
+            "grace",
+            "redbound"
+          ],
+          "gfl2/centaureissi": [
+            "hospitality"
+          ],
+          "gfl2/cecilia": [
+            "ult",
+            "positive",
+            "area"
+          ],
+          "gfl2/lewis": [
+            "funball"
+          ],
+          "gfl2/ots-14": [
+            "adaptation",
+            "demolition",
+            "blast",
+            "blast",
+            "blast"
+          ]
+        },
+        {
+          "gfl2/loreley": [
+            "brand",
+            "prelude"
+          ],
+          "gfl2/centaureissi": [
+            "tea"
+          ],
+          "gfl2/cecilia": [
+            "desens",
+            "targeted"
+          ],
+          "gfl2/lewis": [
+            "cleanup"
+          ],
+          "gfl2/ots-14": [
+            "adaptation",
+            "instinct"
+          ]
+        },
+        {
+          "gfl2/loreley": [
+            "redbound",
+            "prelude"
+          ],
+          "gfl2/centaureissi": [
+            "hospitality"
+          ],
+          "gfl2/cecilia": [
+            "positive",
+            "area"
+          ],
+          "gfl2/lewis": [
+            "carnival"
+          ],
+          "gfl2/ots-14": [
+            "adaptation",
+            "suppression"
+          ]
+        },
+        {
+          "gfl2/loreley": [
+            "grace",
+            "brand"
+          ],
+          "gfl2/centaureissi": [
+            "tea"
+          ],
+          "gfl2/cecilia": [
+            "ult",
+            "desens",
+            "targeted"
+          ],
+          "gfl2/lewis": [
+            "funball"
+          ],
+          "gfl2/ots-14": [
+            "adaptation",
+            "demolition",
+            "blast",
+            "blast",
+            "blast"
+          ]
+        }
+      ]
+    }
+  ]
+}

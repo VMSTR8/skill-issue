@@ -20,6 +20,10 @@
 		--tape: repeating-linear-gradient(-55deg, var(--accent) 0 0.7rem, transparent 0.7rem 1.4rem);
 	}
 
+	/* Colour of a phase. A phase without a line here uses the accent. */
+	[data-game='gfl2'] [data-element='Burn'] { --element: #ff7a2e; }
+	[data-game='gfl2'] [data-element='Resonance'] { --element: #ef5f86; }
+
 	html[data-game='gfl2'] { background: var(--bg); }
 	[data-game='gfl2'] body { background: none; }
 	/* Low sun through dust over the map. Fixed, so long guides do not repaint it. */

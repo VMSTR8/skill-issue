@@ -1,0 +1,200 @@
+{
+  "name": "Sharkry",
+  "gameId": 1022,
+  "element": "Burn",
+  "class": "Sentinel",
+  "weaponType": "AR",
+  "summary": {
+    "ru": "Бьёт одну цель и отвечает на каждый Overburn.",
+    "en": "Hits a single target and answers every Overburn."
+  },
+  "tips": [
+    {
+      "ru": "Бери в отряд кукол с Overburn: они дают ей Confectance и Emergency Support.",
+      "en": "Pair her with dolls who apply Overburn: they give her Confectance and Emergency Support."
+    },
+    {
+      "ru": "Используй Perfect Rising Tone по цели с Overburn: только тогда урон станет Burn.",
+      "en": "Use Perfect Rising Tone on a target with Overburn: only then does it deal Burn damage."
+    }
+  ],
+  "skills": [
+    {
+      "id": "shot",
+      "name": "Love Shot",
+      "kind": "basic",
+      "hit": "targeted",
+      "text": {
+        "ru": "80% ATK, Physical.",
+        "en": "80% ATK, Physical."
+      },
+      "icon": "10220101"
+    },
+    {
+      "id": "soundwaves",
+      "name": "Boiling Soundwaves",
+      "kind": "active",
+      "hit": "targeted",
+      "text": {
+        "ru": "Overburn на ход, затем 140% ATK Burn.",
+        "en": "Overburn for a turn, then 140% ATK Burn."
+      },
+      "icon": "10220501"
+    },
+    {
+      "id": "tone",
+      "name": "Perfect Rising Tone",
+      "kind": "active",
+      "hit": "targeted",
+      "text": {
+        "ru": "150% ATK Physical, даёт Zoom In. Если на цели Overburn, сначала вешает 2 Flammable и бьёт Burn.",
+        "en": "150% ATK Physical, grants Zoom In. If the target has Overburn, first applies 2 Flammable and deals Burn."
+      },
+      "icon": "10220701"
+    },
+    {
+      "id": "highlight",
+      "name": "Highlight Moment",
+      "kind": "ultimate",
+      "hit": "none",
+      "text": {
+        "ru": "3 Confectance. Zoom In и Extra Command.",
+        "en": "3 Confectance. Zoom In and Extra Command."
+      },
+      "icon": "10220401"
+    },
+    {
+      "id": "makeup",
+      "name": "Makeup Organization",
+      "kind": "passive",
+      "hit": "none",
+      "text": {
+        "ru": "1 Confectance в начале действия и за каждый Overburn на враге. +20% Crit Rate по целям с Overburn.",
+        "en": "1 Confectance at the start of her action and for each Overburn on an enemy. +20% Crit Rate against targets with Overburn."
+      },
+      "icon": "10220801"
+    }
+  ],
+  "vertebrae": [
+    {
+      "level": 1,
+      "text": {
+        "ru": "Overburn от Boiling Soundwaves держится на ход дольше.",
+        "en": "Overburn from Boiling Soundwaves lasts a turn longer."
+      }
+    },
+    {
+      "level": 2,
+      "text": {
+        "ru": "Ульта даёт +10% урона на ход.",
+        "en": "The ultimate gives +10% damage for a turn."
+      }
+    },
+    {
+      "level": 3,
+      "text": {
+        "ru": "Perfect Rising Tone за убийство даёт ещё один Zoom In.",
+        "en": "Perfect Rising Tone gives one more Zoom In for a kill."
+      }
+    },
+    {
+      "level": 4,
+      "text": {
+        "ru": "Ещё +10% Crit Rate по целям с Overburn. +3% Crit DMG за каждый бафф, максимум 15%.",
+        "en": "+10% more Crit Rate against targets with Overburn. +3% Crit DMG for each buff, up to 15%."
+      }
+    },
+    {
+      "level": 5,
+      "text": {
+        "ru": "Zoom In даёт ещё +5% урона.",
+        "en": "Zoom In gives +5% more damage."
+      }
+    },
+    {
+      "level": 6,
+      "text": {
+        "ru": "Zoom In в начале каждого действия.",
+        "en": "Zoom In at the start of every action."
+      }
+    }
+  ],
+  "keys": {
+    "fixed": [
+      {
+        "name": "Devilish Whisper",
+        "text": {
+          "ru": "3 Confectance на старте.",
+          "en": "3 Confectance at the start."
+        }
+      },
+      {
+        "name": "Thermal Feedback",
+        "text": {
+          "ru": "Emergency Support на 80% ATK Physical, когда враг получает Overburn. До 3 раз за ход.",
+          "en": "Emergency Support for 80% ATK Physical when an enemy gets Overburn. Up to 3 times per turn."
+        }
+      },
+      {
+        "name": "Deadly Allure",
+        "text": {
+          "ru": "Blazing Assault II на ход, если в начале действия на поле есть враг с Overburn.",
+          "en": "Blazing Assault II for a turn if an enemy has Overburn at the start of her action."
+        }
+      }
+    ],
+    "alternatives": [
+      {
+        "name": "Idol Training Day",
+        "text": {
+          "ru": "Perfect Rising Tone по цели с Overburn даёт Blazing Assault II на 2 хода.",
+          "en": "Perfect Rising Tone on a target with Overburn gives Blazing Assault II for 2 turns."
+        }
+      }
+    ],
+    "common": {
+      "name": "Opening Fireworks",
+      "text": {
+        "ru": "+3% Crit Rate. +7% урона, если на ней больше одного баффа.",
+        "en": "+3% Crit Rate. +7% damage if she has more than one buff."
+      }
+    },
+    "expansion": {
+      "name": "Passionate Tempo",
+      "text": {
+        "ru": "Emergency Support наносит Burn-урон.",
+        "en": "Emergency Support deals Burn damage."
+      }
+    }
+  },
+  "weapons": [
+    {
+      "ru": "Planeta",
+      "en": "Planeta"
+    },
+    {
+      "ru": "Golden Melody",
+      "en": "Golden Melody"
+    },
+    {
+      "ru": "Guerno",
+      "en": "Guerno"
+    },
+    {
+      "ru": "QBZ-191",
+      "en": "QBZ-191"
+    }
+  ],
+  "attachments": {
+    "ru": "Burn Boost или Close Assault",
+    "en": "Burn Boost or Close Assault"
+  },
+  "substats": {
+    "ru": "ATK% > ATK > Crit Rate > Crit DMG",
+    "en": "ATK% > ATK > Crit Rate > Crit DMG"
+  },
+  "sources": [
+    "gfl2help"
+  ],
+  "presets": []
+}

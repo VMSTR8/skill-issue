@@ -25,16 +25,19 @@ const counterName = dolls.find((d) => d.id === counter?.doll.id)?.data.name;
 const rows = rotation.turns.map((turn, i) => {
 	const unknown = Object.keys(turn).filter((id) => !dolls.some((d) => d.id === id));
 	if (unknown.length) throw new Error(`Turn ${i + 1}: not in team: ${unknown.join(', ')}`);
-	const cells = dolls.map((doll) =>
-		(turn[doll.id] ?? []).map((skillId) => {
+	const cells = dolls.map((doll) => {
+		const cast = turn[doll.id] ?? [];
+		// The same skill several times in a row is one line with a count.
+		return cast.filter((id, k) => id !== cast[k - 1]).map((skillId) => {
 			const skill = doll.data.skills.find((s) => s.id === skillId);
 			if (!skill) throw new Error(`Turn ${i + 1}: ${doll.id} has no skill "${skillId}"`);
-			return skill;
-		}),
-	);
+			return { ...skill, times: cast.filter((id) => id === skillId).length };
+		});
+	});
 	const triggers = cells
 		.flatMap((c, j) => (dolls[j].id === counter?.doll.id ? [] : c))
-		.filter((s) => s.hit === 'targeted').length;
+		.filter((s) => s.hit === 'targeted')
+		.reduce((sum, s) => sum + s.times, 0);
 	return { cells, triggers };
 });
 ---
@@ -59,7 +62,7 @@ const rows = rotation.turns.map((turn, i) => {
 							{skills.map((s) => (
 								<li class:list={[s.hit]} data-terms>
 									<Icon src={art(game, 'skills', s.icon)} name={s.name} size={30} kind={s.kind} />
-									{s.name}
+									<span>{s.name}{s.times > 1 && ` ×${s.times}`}</span>
 								</li>
 							))}
 						</ul>

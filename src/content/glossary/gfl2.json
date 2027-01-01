@@ -437,6 +437,29 @@
       }
     },
     {
+      "id": "flammable",
+      "group": {
+        "ru": "Burn-эффекты",
+        "en": "Burn effects"
+      },
+      "title": {
+        "ru": "Flammable",
+        "en": "Flammable"
+      },
+      "match": {
+        "ru": [
+          "Flammable"
+        ],
+        "en": [
+          "Flammable"
+        ]
+      },
+      "text": {
+        "ru": "Дебафф Burn, до 2 стаков. Burn-атака по цели наносит на 2 больше урона по Stability, возвращает атакующему 2 Stability и тратит стак.",
+        "en": "A Burn debuff, up to 2 stacks. A Burn attack on the target deals 2 more Stability damage, restores 2 Stability to the attacker and spends a stack."
+      }
+    },
+    {
       "id": "smolder",
       "group": {
         "ru": "Burn-эффекты",
@@ -503,6 +526,29 @@
       "text": {
         "ru": "Burn-дебафф, который копится от полученного Burn-урона. В конце действия наносит Burn-урон за каждый стак и сбрасывается. Снять его нельзя.",
         "en": "A Burn debuff that builds up from Burn damage taken. At the end of the action it deals Burn damage for each stack and resets. Cannot be cleansed."
+      }
+    },
+    {
+      "id": "sakura-mark",
+      "group": {
+        "ru": "Burn-эффекты",
+        "en": "Burn effects"
+      },
+      "title": {
+        "ru": "Sakura Mark",
+        "en": "Sakura Mark"
+      },
+      "match": {
+        "ru": [
+          "Sakura Mark"
+        ],
+        "en": [
+          "Sakura Mark"
+        ]
+      },
+      "text": {
+        "ru": "Метка Sakura на враге. Когда он получает Burn-урон, один стак тратится, и Sakura наносит 60% ATK Burn ему и всем врагам в 2 тайлах.",
+        "en": "Sakura's mark on an enemy. When they take Burn damage, one stack is spent and Sakura deals 60% ATK Burn to them and every enemy within 2 tiles."
       }
     },
     {
@@ -796,6 +842,75 @@
       "text": {
         "ru": "+15% ATK, считается Burn-баффом.",
         "en": "+15% ATK, counts as a Burn buff."
+      }
+    },
+    {
+      "id": "hot-investment",
+      "group": {
+        "ru": "Баффы и дебаффы",
+        "en": "Buffs and debuffs"
+      },
+      "title": {
+        "ru": "Hot Investment",
+        "en": "Hot Investment"
+      },
+      "match": {
+        "ru": [
+          "Hot Investment"
+        ],
+        "en": [
+          "Hot Investment"
+        ]
+      },
+      "text": {
+        "ru": "Ресурс Peri, до 6 стаков. Каждый снижает получаемый урон и лечение на 10%. В начале её действия остаётся половина.",
+        "en": "Peri's resource, up to 6 stacks. Each one cuts damage taken and healing received by 10%. Half remain at the start of her action."
+      }
+    },
+    {
+      "id": "zoom-in",
+      "group": {
+        "ru": "Баффы и дебаффы",
+        "en": "Buffs and debuffs"
+      },
+      "title": {
+        "ru": "Zoom In",
+        "en": "Zoom In"
+      },
+      "match": {
+        "ru": [
+          "Zoom In"
+        ],
+        "en": [
+          "Zoom In"
+        ]
+      },
+      "text": {
+        "ru": "Бафф Sharkry на одну атаку: +15% урона и на 2 больше урона по Stability. До 2 стаков.",
+        "en": "Sharkry's buff for one attack: +15% damage and 2 more Stability damage. Up to 2 stacks."
+      }
+    },
+    {
+      "id": "heat-recovery",
+      "group": {
+        "ru": "Баффы и дебаффы",
+        "en": "Buffs and debuffs"
+      },
+      "title": {
+        "ru": "Heat Recovery",
+        "en": "Heat Recovery"
+      },
+      "match": {
+        "ru": [
+          "Heat Recovery"
+        ],
+        "en": [
+          "Heat Recovery"
+        ]
+      },
+      "text": {
+        "ru": "Бафф Burn. Перед ударом по владельцу лечит его на 30% ATK, возвращает 2 Stability и снимает бафф с атакующего. Срабатывает один раз.",
+        "en": "A Burn buff. Before its holder is hit, heals them for 30% ATK, restores 2 Stability and removes a buff from the attacker. Works once."
       }
     },
     {

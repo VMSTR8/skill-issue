@@ -1,0 +1,202 @@
+{
+  "name": "Centaureissi",
+  "gameId": 1028,
+  "element": "Burn",
+  "class": "Support",
+  "weaponType": "AR",
+  "summary": {
+    "ru": "Лечит отряд и отвечает на targeted-атаки союзников.",
+    "en": "Heals the team and answers allied targeted attacks."
+  },
+  "tips": [
+    {
+      "ru": "Следи, чтобы на ней был Heat Recovery: от него зависят её урон и лечение.",
+      "en": "Keep Heat Recovery on her: her damage and healing depend on it."
+    },
+    {
+      "ru": "Ставь врага в радиус 7 тайлов от неё, иначе Support Action не сработает.",
+      "en": "Keep the enemy within 7 tiles of her, or Support Action will not trigger."
+    }
+  ],
+  "skills": [
+    {
+      "id": "cleaning",
+      "name": "Cleaning Time",
+      "kind": "basic",
+      "hit": "targeted",
+      "text": {
+        "ru": "80% ATK, Physical.",
+        "en": "80% ATK, Physical."
+      },
+      "icon": "10280101"
+    },
+    {
+      "id": "hospitality",
+      "name": "Careful Hospitality",
+      "kind": "active",
+      "hit": "targeted",
+      "text": {
+        "ru": "130% ATK Burn. Лечит ближайшего союзника на 100% ATK и даёт Heat Recovery. Если на цели Overburn, лечит ещё одного.",
+        "en": "130% ATK Burn. Heals the nearest ally for 100% ATK and grants Heat Recovery. If the target has Overburn, heals one more."
+      },
+      "icon": "10280501"
+    },
+    {
+      "id": "drink",
+      "name": "Zucchero's Special Drink",
+      "kind": "active",
+      "hit": "aoe",
+      "text": {
+        "ru": "Делит лечение на 150% ATK между союзниками в 3 тайлах от цели, врагам там же 50% ATK Physical. С врагов с Overburn снимает 2 баффа.",
+        "en": "Splits healing of 150% ATK among allies within 3 tiles of the target and deals 50% ATK Physical to enemies there. Removes 2 buffs from enemies with Overburn."
+      },
+      "icon": "10280701"
+    },
+    {
+      "id": "tea",
+      "name": "Afternoon Tea Break",
+      "kind": "ultimate",
+      "hit": "none",
+      "text": {
+        "ru": "6 Confectance. Лечит всех на 100% ATK, снимает 2 дебаффа, Fear и Stun. Союзнику с наименьшей Stability возвращает до 7. Даёт Heat Recovery.",
+        "en": "6 Confectance. Heals everyone for 100% ATK, removes 2 debuffs, Fear and Stun. Restores up to 7 Stability to the ally with the least. Grants Heat Recovery."
+      },
+      "icon": "10280401"
+    },
+    {
+      "id": "duty",
+      "name": "Maid's Duty",
+      "kind": "passive",
+      "hit": "none",
+      "text": {
+        "ru": "До 2 раз за ход отвечает Support Action на targeted-атаку союзника: 80% ATK Physical, Heat Recovery союзнику, 1 Confectance себе. С Heat Recovery её урон +20%, а активные атаки вешают Overburn на 2 хода.",
+        "en": "Up to twice per turn answers an allied targeted attack with Support Action: 80% ATK Physical, Heat Recovery to the ally, 1 Confectance to herself. With Heat Recovery she deals +20% damage and her active attacks apply Overburn for 2 turns."
+      },
+      "icon": "10280801"
+    }
+  ],
+  "vertebrae": [
+    {
+      "level": 1,
+      "text": {
+        "ru": "Support Action даёт союзнику Blazing Assault II и +20% урона на ход.",
+        "en": "Support Action gives the ally Blazing Assault II and +20% damage for a turn."
+      }
+    },
+    {
+      "level": 2,
+      "text": {
+        "ru": "С Heat Recovery: лечение +20%, урон +40%. По союзнику с Heat Recovery лечение +50%, по цели с Overburn урон +50%.",
+        "en": "With Heat Recovery: +20% healing, +40% damage. Healing rises to +50% on an ally with Heat Recovery, damage to +50% on a target with Overburn."
+      }
+    },
+    {
+      "level": 3,
+      "text": {
+        "ru": "Careful Hospitality при Heat Recovery даёт Thermal Cycling: потраченный Heat Recovery один раз возвращается.",
+        "en": "Careful Hospitality with Heat Recovery grants Thermal Cycling: a spent Heat Recovery comes back once."
+      }
+    },
+    {
+      "level": 4,
+      "text": {
+        "ru": "Ульта снимает на 1 дебафф больше, а также Taunt и Infatuated.",
+        "en": "The ultimate removes 1 more debuff, plus Taunt and Infatuated."
+      }
+    },
+    {
+      "level": 5,
+      "text": {
+        "ru": "Zucchero's Special Drink лечит каждого минимум на 75% ATK.",
+        "en": "Zucchero's Special Drink heals each ally for at least 75% ATK."
+      }
+    },
+    {
+      "level": 6,
+      "text": {
+        "ru": "Ульта возвращает Stability двум союзникам и на 1 больше.",
+        "en": "The ultimate restores Stability to two allies, 1 point more."
+      }
+    }
+  ],
+  "keys": {
+    "fixed": [
+      {
+        "name": "Efficient Processing",
+        "text": {
+          "ru": "Heat Recovery при срабатывании снимает бафф с атакующего и 2 дебаффа с владельца.",
+          "en": "When Heat Recovery triggers, it removes a buff from the attacker and 2 debuffs from its holder."
+        }
+      },
+      {
+        "name": "Thorough Preparation",
+        "text": {
+          "ru": "Лечение активным навыком снимает 1 дебафф, при Heat Recovery ещё один.",
+          "en": "Healing with an active skill removes 1 debuff, one more if the ally has Heat Recovery."
+        }
+      },
+      {
+        "name": "Lucky Menu",
+        "text": {
+          "ru": "Лечение активным навыком даёт союзнику с Heat Recovery случайный сильный бафф на ход.",
+          "en": "Healing with an active skill gives an ally with Heat Recovery a random strong buff for a turn."
+        }
+      }
+    ],
+    "alternatives": [],
+    "common": {
+      "name": "Essential Hot Beverages",
+      "text": {
+        "ru": "+5% HP. В конце действия даёт Heat Recovery ближайшему союзнику без него, раз в 2 хода.",
+        "en": "+5% HP. At the end of her action gives Heat Recovery to the nearest ally without it, once every 2 turns."
+      }
+    },
+    "expansion": {
+      "name": "Will To Protect",
+      "text": {
+        "ru": "На старте и после ульты на 2 хода: Burn-урон союзников +15%, Crit DMG этого урона +10%. Zucchero's Special Drink даёт отряду защиту от одной атаки.",
+        "en": "At the start and after the ultimate, for 2 turns: allies deal +15% Burn damage with +10% Crit DMG. Zucchero's Special Drink makes the team immune to one attack."
+      }
+    }
+  },
+  "weapons": [
+    {
+      "ru": "Maid's Rules (сигнатурное)",
+      "en": "Maid's Rules (signature)"
+    },
+    {
+      "ru": "Capitoline",
+      "en": "Capitoline"
+    },
+    {
+      "ru": "Snotra",
+      "en": "Snotra"
+    },
+    {
+      "ru": "Golden Melody",
+      "en": "Golden Melody"
+    }
+  ],
+  "attachments": {
+    "ru": "Burn Boost или Close Assault",
+    "en": "Burn Boost or Close Assault"
+  },
+  "substats": {
+    "ru": "ATK% > ATK > HP% > DEF%",
+    "en": "ATK% > ATK > HP% > DEF%"
+  },
+  "sources": [
+    "gfl2help"
+  ],
+  "presets": [
+    {
+      "level": 0,
+      "code": "APC:ASgoTgAhDhA+CCYMchA+CHIQPggA",
+      "source": "ruliweb-centaureissi",
+      "note": {
+        "ru": "Ротация на 7 ходов",
+        "en": "7-turn rotation"
+      }
+    }
+  ]
+}

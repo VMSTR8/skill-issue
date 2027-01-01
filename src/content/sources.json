@@ -174,5 +174,93 @@
     "updated": "2026-03-16",
     "access": "full",
     "note": "Код Vector V2 с ротацией на 7 ходов"
+  },
+  {
+    "id": "ruliweb-centaureissi",
+    "title": {
+      "ru": "Ruliweb: автобой с Centaureissi",
+      "en": "Ruliweb: auto-battle with Centaureissi"
+    },
+    "url": "https://bbs.ruliweb.com/family/4382/board/184404/read/348275",
+    "updated": null,
+    "access": "full",
+    "note": "Код Centaureissi V0 в Burn-отряде с Lewis."
+  },
+  {
+    "id": "ruliweb-31",
+    "title": {
+      "ru": "Ruliweb: Burn с OTs-14 и Sakura",
+      "en": "Ruliweb: Burn with OTs-14 and Sakura"
+    },
+    "url": "https://bbs.ruliweb.com/family/4382/board/184404/read/349070",
+    "updated": "2026-09-20",
+    "access": "full",
+    "note": "Образцы кодов Sakura и Qiuhua, по ним сверены номера навыков."
+  },
+  {
+    "id": "ruliweb-sakura",
+    "title": {
+      "ru": "Ruliweb: автобой Burn с Sakura",
+      "en": "Ruliweb: Burn auto-battle with Sakura"
+    },
+    "url": "https://bbs.ruliweb.com/best/board/184404/read/348809",
+    "updated": "2026-05-17",
+    "access": "full",
+    "note": "Код Sakura для V1 и ниже: тот же порядок навыков, что у нас. Автор пишет, что с Sakura V0 босс убит."
+  },
+  {
+    "id": "inven-qiuhua",
+    "title": {
+      "ru": "Inven: Qiuhua",
+      "en": "Inven: Qiuhua"
+    },
+    "url": "https://www.inven.co.kr/board/party/6302/178",
+    "updated": "2025-07-17",
+    "access": "full",
+    "note": "V0: ульта необязательна, основа Leap + Sizzle, затем Sizzle"
+  },
+  {
+    "id": "7723-sakura",
+    "title": {
+      "ru": "7723: Sakura",
+      "en": "7723: Sakura"
+    },
+    "url": "https://3g.7723.cn/strategy/466416.html",
+    "updated": "2025-11-12",
+    "access": "full",
+    "note": "Цикл навыков V0 на 6 ходов"
+  },
+  {
+    "id": "7723-lewis",
+    "title": {
+      "ru": "7723: Lewis",
+      "en": "7723: Lewis"
+    },
+    "url": "https://3g.7723.cn/strategy/463731.html",
+    "updated": "2025-09-28",
+    "access": "full",
+    "note": "Ульта раз в 3 хода до V2"
+  },
+  {
+    "id": "kn-sakura",
+    "title": {
+      "ru": "KonNetwork: Sakura",
+      "en": "KonNetwork: Sakura"
+    },
+    "url": "https://thekonnetwork.com/sakura-gfl2-guide/",
+    "updated": "2026-11-24",
+    "access": "full",
+    "note": "Порядок навыков V0"
+  },
+  {
+    "id": "kn-peri",
+    "title": {
+      "ru": "KonNetwork: Peri",
+      "en": "KonNetwork: Peri"
+    },
+    "url": "https://thekonnetwork.com/peri-gfl2-guide/",
+    "updated": "2026-11-24",
+    "access": "full",
+    "note": "Цикл навыков"
   }
 ]

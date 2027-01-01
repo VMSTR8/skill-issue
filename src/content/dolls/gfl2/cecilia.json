@@ -43,7 +43,8 @@
         "ru": "Стойка Targeted на 1 раунд, щиты союзникам, Extra Command.",
         "en": "Targeted stance for 1 round, shields for allies, Extra Command."
       },
-      "icon": "10820701"
+      "icon": "10820701",
+      "slot": 5
     },
     {
       "id": "positive",
@@ -54,7 +55,8 @@
         "ru": "Стойка Area на 1 раунд, щиты союзникам, Extra Command. За раунд доступна только одна из стоек.",
         "en": "Area stance for 1 round, shields for allies, Extra Command. Only one stance is available per round."
       },
-      "icon": "10820501"
+      "icon": "10820501",
+      "slot": 4
     },
     {
       "id": "targeted",
@@ -65,7 +67,8 @@
         "ru": "100% ATK Burn, Overburn на 2 хода, Auto-Suggestion себе на 3 хода.",
         "en": "100% ATK Burn, Overburn for 2 turns, Auto-Suggestion on herself for 3 turns."
       },
-      "icon": "cecilia-targeted"
+      "icon": "cecilia-targeted",
+      "slot": 3
     },
     {
       "id": "area",
@@ -76,7 +79,8 @@
         "ru": "70% ATK Burn в зоне 5x5, Overburn и Irritable на 2 хода, тайлы на 2 хода.",
         "en": "70% ATK Burn in a 5x5 area, Overburn and Irritable for 2 turns, tiles for 2 turns."
       },
-      "icon": "cecilia-area"
+      "icon": "cecilia-area",
+      "slot": 2
     },
     {
       "id": "ult",
@@ -87,7 +91,8 @@
         "ru": "130% ATK Burn и Extra Command. +25% к множителю за каждую предыдущую базовую атаку или Support Action. Перезарядка 2 хода.",
         "en": "130% ATK Burn and Extra Command. +25% to the multiplier for each previous basic attack or Support Action. 2-turn cooldown."
       },
-      "icon": "10820401"
+      "icon": "10820401",
+      "slot": 0
     },
     {
       "id": "safety",

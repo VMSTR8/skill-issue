@@ -3,52 +3,104 @@ import { getCollection } from 'astro:content';
 import GameLayout from '@/layouts/GameLayout.astro';
 import { games } from '@/games';
 import { art } from '@/lib/art';
+import { breakable } from '@/lib/names';
 import { i18n, inEveryLang } from '@/i18n';
 
 export const getStaticPaths = () => inEveryLang(games.map((game) => ({ params: { game: game.id }, props: { game } })));
 const { game } = Astro.props;
-const { t, dollHref, teamHref } = i18n(Astro.currentLocale);
+const { t, loc, dollHref, teamHref } = i18n(Astro.currentLocale);
 const own = (e: { id: string }) => e.id.startsWith(`${game.id}/`);
 const teams = (await getCollection('teams')).filter(own);
 const dolls = (await getCollection('dolls')).filter(own).sort((a, b) => a.data.name.localeCompare(b.data.name));
-const name = (id: string) => dolls.find((d) => d.id === id)?.data.name;
+const name = (id: string) => dolls.find((d) => d.id === id)?.data.name ?? '';
 const portrait = (id: string) => art(game.id, 'dolls', id.split('/')[1]);
+/** Groups in alphabetical order, so a game with one element shows one open group. */
+const byElement = <T extends { data: { element: string } }>(items: T[]) =>
+	[...new Set(items.map((e) => e.data.element))].sort().map((element) => ({ element, items: items.filter((e) => e.data.element === element) }));
+const levels = (members: { investment: string }[]) => {
+	const all = members.map((m) => m.investment).sort();
+	return [...new Set([all[0], all[all.length - 1]])].join('–');
+};
+/** Faces in the header of a closed group: a hint of what is inside. */
+const preview = (ids: string[]) => [...new Set(ids)].map(portrait).filter((src) => src !== undefined).slice(0, 6);
 ---
 <GameLayout game={game.id} title={t.teamsAndDolls} description={t.gameLead(game.name)}>
 	<h1 class="unseen">{game.name}</h1>
 	<div class="prose">
 		<h2 id="teams">{t.teams}</h2>
-		{teams.map((team) => (
-			<a class="team" href={teamHref(team.id)}>
-				<span class="faces" aria-hidden="true">
-					{team.data.members.map((m) => portrait(m.doll.id) ? <img src={portrait(m.doll.id)} alt="" width="256" height="256" /> : <b>{name(m.doll.id)?.[0]}</b>)}
-				</span>
-				<strong>{team.data.name}</strong>
-				<span>{team.data.members.map((m) => name(m.doll.id)).join(', ')}</span>
-			</a>
+		{byElement(teams).map(({ element, items }, i) => (
+			<details open={i === 0} data-element={element}>
+				<summary><h3>{element}</h3><span class="count">{items.length}</span>
+					<span class="preview" aria-hidden="true">{preview(items.flatMap((e) => e.data.members.map((m) => m.doll.id))).map((src) => <img src={src} alt="" width="256" height="256" loading="lazy" />)}</span>
+				</summary>
+				<ul class="teams">
+					{items.map((team) => (
+						<li><a class="team" href={teamHref(team.id)}>
+							<strong>{team.data.name.replace(`${element}: `, '')}</strong>
+							<span class="mode">{loc(team.data.mode)}</span>
+							<span class="faces">
+								{team.data.members.map((m) => (
+									<span>
+										{portrait(m.doll.id) ? <img src={portrait(m.doll.id)} alt="" width="256" height="256" /> : <b aria-hidden="true">{name(m.doll.id)[0]}</b>}
+										<span class="who">{breakable(name(m.doll.id))}</span>
+									</span>
+								))}
+							</span>
+							<span class="level">{levels(team.data.members)}</span>
+						</a></li>
+					))}
+				</ul>
+			</details>
 		))}
 		<h2 id="dolls">{t.dolls}</h2>
-		<ul>
-			{dolls.map((d) => (
-				<li><a href={dollHref(d.id)}>
-					<span class="face" aria-hidden="true">{portrait(d.id) ? <img src={portrait(d.id)} alt="" width="256" height="256" loading="lazy" /> : <b>{d.data.name[0]}</b>}</span>
-					{d.data.name}
-				</a></li>
-			))}
-		</ul>
+		{byElement(dolls).map(({ element, items }, i) => (
+			<details open={i === 0} data-element={element}>
+				<summary><h3>{element}</h3><span class="count">{items.length}</span>
+					<span class="preview" aria-hidden="true">{preview(items.map((d) => d.id)).map((src) => <img src={src} alt="" width="256" height="256" loading="lazy" />)}</span>
+				</summary>
+				<ul class="dolls">
+					{items.map((d) => (
+						<li><a href={dollHref(d.id)}>
+							<span class="face" aria-hidden="true">{portrait(d.id) ? <img src={portrait(d.id)} alt="" width="256" height="256" loading="lazy" /> : <b>{d.data.name[0]}</b>}</span>
+							{d.data.name}
+						</a></li>
+					))}
+				</ul>
+			</details>
+		))}
 	</div>
 </GameLayout>
 <style>
 	#teams { margin-block-start: 0; }
-	.team { display: grid; grid-template-columns: 1fr; gap: 0.2rem; padding-block-end: 1rem; background: var(--surface); border: 1px solid var(--line); color: var(--text); text-decoration: none; }
-	.team:hover, li a:hover { border-color: var(--accent); }
-	.team > strong { font: 700 1.6rem var(--font-display); padding-inline: 1.25rem; }
-	.team > span:last-child { padding-inline: 1.25rem; color: var(--muted); }
-	.faces { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--surface-2); margin-block-end: 0.8rem; border-block-end: 3px solid var(--accent); }
-	.faces img { block-size: clamp(5rem, 16vw, 11rem); inline-size: 100%; object-fit: cover; object-position: 50% 10%; }
-	b { display: grid; place-items: center; min-block-size: 5rem; font: 700 2.5rem var(--font-display); color: var(--muted); }
-	ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: 0.6rem; }
+	details { margin-block-end: 0.9rem; border: 1px solid var(--line); border-inline-start: 0.3rem solid var(--element); background: var(--surface); }
+	summary { position: relative; display: flex; align-items: center; gap: 0.8rem; min-block-size: 4.25rem; padding-inline: 1.1rem; overflow: hidden; background: linear-gradient(90deg, color-mix(in srgb, var(--element) 30%, var(--surface)), var(--surface) 65%); cursor: pointer; list-style: none; }
+	summary::-webkit-details-marker { display: none; }
+	summary::before { content: ''; flex: none; inline-size: 0.6rem; block-size: 0.6rem; border: solid var(--element); border-width: 0 0.15rem 0.15rem 0; rotate: -45deg; }
+	details[open] > summary::before { rotate: 45deg; }
+	summary h3 { margin: 0; font-size: 1.6rem; }
+	.count { min-inline-size: 1.9rem; padding-inline: 0.45rem; text-align: center; background: var(--element); color: var(--on-accent); font: 700 1rem / 1.6rem var(--font-display); }
+	.preview { position: absolute; inset-block: 0; inset-inline-end: 0; display: flex; mask: linear-gradient(90deg, transparent, #000 45%); }
+	.preview img { block-size: 100%; inline-size: 4.25rem; background: none; }
+	details[open] .preview { display: none; }
+
+	ul { list-style: none; margin: 0; padding: 0.75rem; }
 	li { margin: 0; }
-	li a { display: block; padding-block-end: 0.5rem; text-align: center; color: var(--text); text-decoration: none; background: var(--surface); border: 1px solid var(--line); font: 700 1rem var(--font-display); }
-	.face { display: block; background: var(--surface-2); margin-block-end: 0.5rem; }
+	a { color: var(--text); text-decoration: none; background: var(--bg); border: 1px solid var(--line); }
+	a:hover { border-color: var(--element); }
+	img { block-size: auto; inline-size: 100%; aspect-ratio: 1; object-fit: cover; background: var(--surface-2); }
+	b { display: grid; place-items: center; aspect-ratio: 1; font: 700 1.8rem var(--font-display); color: var(--muted); background: var(--surface-2); }
+
+	.teams { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 0.75rem; }
+	.team { display: grid; grid-template: 'name level' auto 'mode mode' auto 'faces faces' auto / minmax(0, 1fr) auto; column-gap: 0.75rem; block-size: 100%; padding: 0.85rem 0.6rem 0.7rem; }
+	.team > strong { grid-area: name; font: 700 1.3rem / 1.2 var(--font-display); }
+	.mode { grid-area: mode; margin-block: 0.2rem 0.7rem; color: var(--muted); font-size: 0.9rem; }
+	.level { grid-area: level; color: var(--accent-text); font: 700 1.1rem / 1.4 var(--font-display); }
+	.faces { grid-area: faces; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.2rem; text-align: center; }
+	.faces img, .faces b { border-block-end: 2px solid var(--element); }
+	.who { display: block; margin-block-start: 0.3rem; font-size: 0.8125rem; line-height: 1.2; letter-spacing: -0.03em; }
+
+	.dolls { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 0.6rem; }
+	.dolls a { display: block; padding-block-end: 0.5rem; text-align: center; font: 700 1rem var(--font-display); }
+	.face { display: block; margin-block-end: 0.5rem; }
+	@media (width < 30rem) { ul { padding: 0.4rem; } .dolls { grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); } }
 </style>

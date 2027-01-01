@@ -1,0 +1,220 @@
+{
+  "name": "Sakura",
+  "gameId": 1068,
+  "element": "Burn",
+  "class": "Vanguard",
+  "weaponType": "SMG",
+  "summary": {
+    "ru": "Вешает Sakura Mark на врагов: метки взрываются от Burn-урона всего отряда.",
+    "en": "Puts Sakura Mark on enemies: the marks explode when anyone on the team deals Burn damage."
+  },
+  "tips": [
+    {
+      "ru": "Ставь в отряд побольше Burn-атак: каждая тратит метку и наносит урон Sakura.",
+      "en": "Bring many Burn attacks: each one spends a mark and deals Sakura's damage."
+    },
+    {
+      "ru": "Используй Falling Blossom перед другим навыком: он даёт Extra Command.",
+      "en": "Use Falling Blossom before another skill: it grants Extra Command."
+    }
+  ],
+  "skills": [
+    {
+      "id": "chime",
+      "name": "Sakura Chime",
+      "kind": "basic",
+      "hit": "targeted",
+      "text": {
+        "ru": "80% ATK, Physical.",
+        "en": "80% ATK, Physical."
+      },
+      "icon": "10680101"
+    },
+    {
+      "id": "blossom",
+      "name": "Falling Blossom",
+      "kind": "active",
+      "hit": "aoe",
+      "text": {
+        "ru": "3 Confectance. Прыжок к союзнику или врагу с Sakura Mark, 60% ATK Burn в радиусе 2 тайлов, Extra Command.",
+        "en": "3 Confectance. Jumps next to an ally or an enemy with Sakura Mark, 60% ATK Burn within 2 tiles, Extra Command."
+      },
+      "icon": "10680501"
+    },
+    {
+      "id": "misfortune",
+      "name": "Misfortune Delivery",
+      "kind": "active",
+      "hit": "targeted",
+      "text": {
+        "ru": "2 Confectance. 130% ATK Burn и 2 Sakura Mark. Перед ударом Bad Luck на 3 хода: урон меток по цели +10%.",
+        "en": "2 Confectance. 130% ATK Burn and 2 Sakura Marks. Bad Luck for 3 turns before the hit: marks deal +10% to the target."
+      },
+      "icon": "10680701"
+    },
+    {
+      "id": "isekai",
+      "name": "Grand Isekai Adventure",
+      "kind": "ultimate",
+      "hit": "aoe",
+      "text": {
+        "ru": "90% ATK Burn в полосе 3x10 и 3 Sakura Mark, затем взрывает все метки. Даёт 2 Confectance и Good Luck на 2 хода: +50% урона по целям с дебаффами.",
+        "en": "90% ATK Burn in a 3x10 strip and 3 Sakura Marks, then sets off every mark. Grants 2 Confectance and Good Luck for 2 turns: +50% damage to targets with debuffs."
+      },
+      "icon": "10680401"
+    },
+    {
+      "id": "prayer",
+      "name": "Felicitous Prayer",
+      "kind": "passive",
+      "hit": "none",
+      "text": {
+        "ru": "В начале хода 2 Confectance и по 2 Sakura Mark на 3 случайных врагов. Каждый взрыв метки вне ульты даёт 2 Searing Flame. С Good Luck урон +20%.",
+        "en": "At the start of the turn, 2 Confectance and 2 Sakura Marks on each of 3 random enemies. Each mark set off outside the ultimate gives 2 Searing Flame. +20% damage with Good Luck."
+      },
+      "icon": "10680801"
+    }
+  ],
+  "vertebrae": [
+    {
+      "level": 1,
+      "text": {
+        "ru": "Метки получают 5 врагов. Урон метки 90% ATK, радиус +1 тайл, по врагу на Burn-тайле +30%.",
+        "en": "5 enemies get marks. A mark deals 90% ATK, +1 tile of radius, +30% to an enemy on a Burn tile."
+      }
+    },
+    {
+      "level": 2,
+      "text": {
+        "ru": "Falling Blossom дешевле на 1 Confectance, радиус и дальность +1 тайл, множитель +15%.",
+        "en": "Falling Blossom costs 1 Confectance less, +1 tile of radius and range, +15% to the multiplier."
+      }
+    },
+    {
+      "level": 3,
+      "text": {
+        "ru": "С Good Luck урон +50% и Crit DMG +25%. Метка создаёт Burn-тайлы на 3 хода и игнорирует 15% защиты.",
+        "en": "With Good Luck +50% damage and +25% Crit DMG. A mark creates Burn tiles for 3 turns and ignores 15% of defense."
+      }
+    },
+    {
+      "level": 4,
+      "text": {
+        "ru": "Misfortune Delivery даёт 3 метки, бонус Bad Luck растёт до 30%.",
+        "en": "Misfortune Delivery applies 3 marks, the Bad Luck bonus rises to 30%."
+      }
+    },
+    {
+      "level": 5,
+      "text": {
+        "ru": "Ульта: множитель +30%, полоса 5x10, метки на врагах сразу до максимума.",
+        "en": "Ultimate: +30% to the multiplier, a 5x10 strip, marks on enemies go straight to the maximum."
+      }
+    },
+    {
+      "level": 6,
+      "text": {
+        "ru": "С Good Luck атаки союзников вешают метку на цель, до 3 раз за ход.",
+        "en": "With Good Luck allied attacks put a mark on the target, up to 3 times per turn."
+      }
+    }
+  ],
+  "keys": {
+    "fixed": [
+      {
+        "name": "Hard Work and Guts",
+        "text": {
+          "ru": "На старте боя по 1 Sakura Mark на 3 случайных врагов.",
+          "en": "1 Sakura Mark on each of 3 random enemies at the start of the battle."
+        }
+      },
+      {
+        "name": "Just in Time Logistics",
+        "text": {
+          "ru": "Метка, полученная не от ульты, вешает Overburn на ход.",
+          "en": "A mark applied outside the ultimate also applies Overburn for a turn."
+        }
+      },
+      {
+        "name": "Jinxed by Nature",
+        "text": {
+          "ru": "На старте боя Bad Luck на 3 хода врагу с наибольшим HP.",
+          "en": "Bad Luck for 3 turns on the enemy with the most HP at the start of the battle."
+        }
+      }
+    ],
+    "alternatives": [
+      {
+        "name": "Apologize From the Heart",
+        "text": {
+          "ru": "Bad Luck снимает с цели бафф.",
+          "en": "Bad Luck removes a buff from the target."
+        }
+      },
+      {
+        "name": "Improving Every Day",
+        "text": {
+          "ru": "+4% атаки за смерть каждого врага с меткой, максимум 20%.",
+          "en": "+4% attack for each marked enemy that dies, up to 20%."
+        }
+      }
+    ],
+    "common": {
+      "name": "Ace Courier",
+      "text": {
+        "ru": "+5% Crit Rate, +10% AoE-урона по целям с дебаффами.",
+        "en": "+5% Crit Rate, +10% AoE damage to targets with debuffs."
+      }
+    },
+    "expansion": {
+      "name": "Fireblossom Dance",
+      "text": {
+        "ru": "После Falling Blossom можно пройти 6 тайлов. Множитель меток +15%, каждые 3 взрыва дают Confectance, до 4 за ход. Каждый запуск Embers навсегда даёт +15% урона и +15% Crit DMG, максимум 75%.",
+        "en": "6 tiles of movement after Falling Blossom. +15% to the mark multiplier, every 3 explosions give Confectance, up to 4 per turn. Each time Embers starts, she permanently gains +15% damage and +15% Crit DMG, up to 75%."
+      }
+    }
+  },
+  "weapons": [
+    {
+      "ru": "Crimson Covenant (сигнатурное)",
+      "en": "Crimson Covenant (signature)"
+    },
+    {
+      "ru": "Svarog",
+      "en": "Svarog"
+    },
+    {
+      "ru": "Classified Manuscript",
+      "en": "Classified Manuscript"
+    },
+    {
+      "ru": "Model 100",
+      "en": "Model 100"
+    }
+  ],
+  "attachments": {
+    "ru": "Burn Boost",
+    "en": "Burn Boost"
+  },
+  "substats": {
+    "ru": "ATK% > ATK > Crit Rate > Crit DMG",
+    "en": "ATK% > ATK > Crit Rate > Crit DMG"
+  },
+  "sources": [
+    "gfl2help",
+    "7723-sakura",
+    "kn-sakura",
+    "ruliweb-sakura"
+  ],
+  "presets": [
+    {
+      "level": 0,
+      "code": "APC:Abgp0AAhDhA+CPYTDhD2Ez4IDhD2E/YTDhA+CAA=",
+      "note": {
+        "ru": "Ротация на 7 ходов",
+        "en": "7-turn rotation"
+      },
+      "untested": true
+    }
+  ]
+}

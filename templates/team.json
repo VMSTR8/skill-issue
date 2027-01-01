@@ -1,6 +1,10 @@
 {
   "name": "Freeze",
   "element": "Freeze",
+  "mode": {
+    "ru": "Босс, 7 ходов",
+    "en": "Boss, 7 turns"
+  },
   "summary": {
     "ru": "На чём держится команда, одно предложение.",
     "en": "What the team is built on, one sentence."

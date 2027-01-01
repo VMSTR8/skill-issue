@@ -19,6 +19,7 @@
 		--accent: light-dark(#2c5d8f, #8ab8e6);
 		--accent-text: var(--accent);
 		--on-accent: light-dark(#ffffff, #10161d);
+		--element: var(--accent);
 		--good: light-dark(#1d7a45, #6fcf97);
 		--warn: light-dark(#8a5a00, #e8b84f);
 		--font-display: var(--font-exo), system-ui, sans-serif;

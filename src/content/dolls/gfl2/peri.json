@@ -1,0 +1,205 @@
+{
+  "name": "Peri",
+  "gameId": 1053,
+  "element": "Burn",
+  "class": "Bulwark",
+  "weaponType": "SMG",
+  "summary": {
+    "ru": "Танк, который бьёт обычными атаками: тратит своё HP и превращает его в урон.",
+    "en": "A tank who fights with basic attacks: spends her own HP and turns it into damage."
+  },
+  "tips": [
+    {
+      "ru": "Собирай HP, а не атаку: урон усиленных атак считается от её максимального HP.",
+      "en": "Build HP, not attack: her empowered attacks scale with her max HP."
+    },
+    {
+      "ru": "Начинай с ульты: она сразу даёт 6 Hot Investment.",
+      "en": "Open with the ultimate: it gives 6 Hot Investment at once."
+    }
+  ],
+  "skills": [
+    {
+      "id": "gift",
+      "name": "Passionate Gift",
+      "kind": "basic",
+      "hit": "targeted",
+      "text": {
+        "ru": "80% ATK, Physical. После активного навыка бьёт Burn: 12% максимального HP за каждый Hot Investment.",
+        "en": "80% ATK, Physical. After an active skill it deals Burn: 12% of max HP for each Hot Investment."
+      },
+      "icon": "10530101"
+    },
+    {
+      "id": "venture",
+      "name": "Venture Capital",
+      "kind": "active",
+      "hit": "targeted",
+      "text": {
+        "ru": "Тратит 30% HP, даёт 2 Hot Investment. 120% ATK Burn.",
+        "en": "Spends 30% HP, gives 2 Hot Investment. 120% ATK Burn."
+      },
+      "icon": "10530501"
+    },
+    {
+      "id": "excess",
+      "name": "Excess Order",
+      "kind": "active",
+      "hit": "aoe",
+      "text": {
+        "ru": "Тратит 40% HP, даёт 3 Hot Investment. 100% ATK Burn в радиусе 2 тайлов и Overburn на 2 хода.",
+        "en": "Spends 40% HP, gives 3 Hot Investment. 100% ATK Burn within 2 tiles and Overburn for 2 turns."
+      },
+      "icon": "10530701"
+    },
+    {
+      "id": "bid",
+      "name": "Final Bid",
+      "kind": "ultimate",
+      "hit": "none",
+      "text": {
+        "ru": "6 Confectance. 6 Hot Investment. На 3 хода +30% урона, +100% Crit Rate обычных атак и щит на 50% HP, который провоцирует врагов рядом.",
+        "en": "6 Confectance. 6 Hot Investment. For 3 turns +30% damage, +100% Crit Rate for basic attacks and a shield of 50% HP that taunts nearby enemies."
+      },
+      "icon": "10530401"
+    },
+    {
+      "id": "profit",
+      "name": "Profit Maximization",
+      "kind": "passive",
+      "hit": "none",
+      "text": {
+        "ru": "После активного навыка обычная атака за каждые 3 Hot Investment. 1 Confectance в конце действия и ещё 1 за Burn Support Action союзника, раз в ход.",
+        "en": "After an active skill, one basic attack for every 3 Hot Investment. 1 Confectance at the end of her action and 1 more for an allied Burn Support Action, once per turn."
+      },
+      "icon": "10530801"
+    }
+  ],
+  "vertebrae": [
+    {
+      "level": 1,
+      "text": {
+        "ru": "Обычная атака за каждые 2 Hot Investment вместо 3.",
+        "en": "One basic attack for every 2 Hot Investment instead of 3."
+      }
+    },
+    {
+      "level": 2,
+      "text": {
+        "ru": "Ульта даёт ещё +30% урона, а в конце эффекта возвращает всю Stability.",
+        "en": "The ultimate gives +30% more damage and restores all Stability when it ends."
+      }
+    },
+    {
+      "level": 3,
+      "text": {
+        "ru": "+6 к максимуму Stability. Каждый Hot Investment даёт +8% Burn-урона.",
+        "en": "+6 max Stability. Each Hot Investment gives +8% Burn damage."
+      }
+    },
+    {
+      "level": 4,
+      "text": {
+        "ru": "Excess Order тратит на 10% HP меньше, радиус +1 тайл, +5% к множителю за Hot Investment.",
+        "en": "Excess Order spends 10% less HP, +1 tile of radius, +5% to the multiplier per Hot Investment."
+      }
+    },
+    {
+      "level": 5,
+      "text": {
+        "ru": "Venture Capital тратит на 10% HP меньше, +10% к множителю за Hot Investment, снимает бафф с цели.",
+        "en": "Venture Capital spends 10% less HP, +10% to the multiplier per Hot Investment, removes a buff from the target."
+      }
+    },
+    {
+      "level": 6,
+      "text": {
+        "ru": "С ультой Crit DMG обычных атак +50%, у атакующих её врагов атака −30%.",
+        "en": "With the ultimate, +50% Crit DMG for basic attacks and −30% attack for enemies who hit her."
+      }
+    }
+  ],
+  "keys": {
+    "fixed": [
+      {
+        "name": "Basis of Trade",
+        "text": {
+          "ru": "3 Confectance на старте.",
+          "en": "3 Confectance at the start."
+        }
+      },
+      {
+        "name": "Cool and Reliable",
+        "text": {
+          "ru": "+5% защиты за каждый Hot Investment.",
+          "en": "+5% defense for each Hot Investment."
+        }
+      },
+      {
+        "name": "Social Engineering",
+        "text": {
+          "ru": "+10% урона по целям с Burn-дебаффами.",
+          "en": "+10% damage to targets with Burn debuffs."
+        }
+      }
+    ],
+    "alternatives": [
+      {
+        "name": "Mature Adult",
+        "text": {
+          "ru": "Снимает Stun, Taunt и Paralysis, даёт к ним иммунитет на ход и лечит 20% HP. Раз в 3 хода.",
+          "en": "Removes Stun, Taunt and Paralysis, grants immunity to them for a turn and heals 20% HP. Once every 3 turns."
+        }
+      }
+    ],
+    "common": {
+      "name": "Still Growing",
+      "text": {
+        "ru": "+5% HP. При повторных атаках по одной цели +10% стихийного урона.",
+        "en": "+5% HP. +10% phase damage when attacking the same target repeatedly."
+      }
+    },
+    "expansion": {
+      "name": "Broker's Scheme",
+      "text": {
+        "ru": "Обычная атака бьёт дважды. Каждый Hot Investment снижает урон по союзникам на 5%. Confectance даёт любой Burn-урон союзников.",
+        "en": "The basic attack hits twice. Each Hot Investment cuts damage taken by allies by 5%. Any allied Burn damage gives Confectance."
+      }
+    }
+  },
+  "weapons": [
+    {
+      "ru": "Amanita (сигнатурное)",
+      "en": "Amanita (signature)"
+    },
+    {
+      "ru": "Banshee's Whisper",
+      "en": "Banshee's Whisper"
+    },
+    {
+      "ru": "Classified Manuscript",
+      "en": "Classified Manuscript"
+    },
+    {
+      "ru": "Svarog",
+      "en": "Svarog"
+    },
+    {
+      "ru": "MP5",
+      "en": "MP5"
+    }
+  ],
+  "attachments": {
+    "ru": "Burn Boost",
+    "en": "Burn Boost"
+  },
+  "substats": {
+    "ru": "HP% > HP > ATK% > Crit DMG",
+    "en": "HP% > HP > ATK% > Crit DMG"
+  },
+  "sources": [
+    "gfl2help",
+    "kn-peri"
+  ],
+  "presets": []
+}

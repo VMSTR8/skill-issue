@@ -1,0 +1,200 @@
+{
+  "name": "Krolik",
+  "gameId": 1001,
+  "element": "Burn",
+  "class": "Vanguard",
+  "weaponType": "BLD",
+  "summary": {
+    "ru": "Быстрый боец ближнего боя: вешает Overburn и возвращается на место.",
+    "en": "A fast melee fighter: applies Overburn and returns to her place."
+  },
+  "tips": [
+    {
+      "ru": "Держи её дальше 3 тайлов от союзников: так сильнее урон и больше движения.",
+      "en": "Keep her more than 3 tiles from allies: she deals more damage and moves further."
+    },
+    {
+      "ru": "Используй ульту по цели с Overburn: она игнорирует укрытие и даёт 5 тайлов движения.",
+      "en": "Use the ultimate on a target with Overburn: it ignores cover and gives 5 tiles of movement."
+    }
+  ],
+  "skills": [
+    {
+      "id": "slash",
+      "name": "Instantaneous Slash",
+      "kind": "basic",
+      "hit": "targeted",
+      "text": {
+        "ru": "80% ATK, Physical, вблизи.",
+        "en": "80% ATK, Physical, melee."
+      },
+      "icon": "10010101"
+    },
+    {
+      "id": "revolution",
+      "name": "Crushing Revolution",
+      "kind": "active",
+      "hit": "aoe",
+      "text": {
+        "ru": "120% ATK Physical в области 3x3, 1 Confectance. Если в 3 тайлах нет союзников, ещё 5 тайлов движения.",
+        "en": "120% ATK Physical in a 3x3 area, 1 Confectance. With no allies within 3 tiles, 5 more tiles of movement."
+      },
+      "icon": "10010501"
+    },
+    {
+      "id": "quenching",
+      "name": "Quenching Slash",
+      "kind": "active",
+      "hit": "targeted",
+      "text": {
+        "ru": "Overburn на 2 хода, 150% ATK Burn, 2 Confectance. Затем возвращается на исходный тайл.",
+        "en": "Overburn for 2 turns, 150% ATK Burn, 2 Confectance. Then returns to her starting tile."
+      },
+      "icon": "10010701"
+    },
+    {
+      "id": "slaughter",
+      "name": "Slaughter Sequence",
+      "kind": "ultimate",
+      "hit": "targeted",
+      "text": {
+        "ru": "4 Confectance. Рывок до 7 тайлов, 130% ATK Burn первому врагу. Если на нём Overburn, игнорирует укрытие и даёт 5 тайлов движения.",
+        "en": "4 Confectance. A dash of up to 7 tiles, 130% ATK Burn to the first enemy. If they have Overburn, ignores cover and gives 5 tiles of movement."
+      },
+      "icon": "10010401"
+    },
+    {
+      "id": "embers",
+      "name": "Embers",
+      "kind": "passive",
+      "hit": "none",
+      "text": {
+        "ru": "+15% урона по целям с Overburn. В конце действия вешает Overburn на 2 ближайших врагов в 5 тайлах на 2 хода.",
+        "en": "+15% damage to targets with Overburn. At the end of her action applies Overburn to the 2 nearest enemies within 5 tiles for 2 turns."
+      },
+      "icon": "10010801"
+    }
+  ],
+  "vertebrae": [
+    {
+      "level": 1,
+      "text": {
+        "ru": "Crushing Revolution игнорирует 30% защиты при Stability Break.",
+        "en": "Crushing Revolution ignores 30% of defense during Stability Break."
+      }
+    },
+    {
+      "level": 2,
+      "text": {
+        "ru": "Множитель Quenching Slash +10%.",
+        "en": "+10% to the Quenching Slash multiplier."
+      }
+    },
+    {
+      "level": 3,
+      "text": {
+        "ru": "Ульта за убийство даёт 2 Confectance.",
+        "en": "The ultimate gives 2 Confectance for a kill."
+      }
+    },
+    {
+      "level": 4,
+      "text": {
+        "ru": "Радиус пассивки +2 тайла.",
+        "en": "+2 tiles of passive range."
+      }
+    },
+    {
+      "level": 5,
+      "text": {
+        "ru": "Ульта: +100% Crit Rate по целям с Overburn.",
+        "en": "Ultimate: +100% Crit Rate against targets with Overburn."
+      }
+    },
+    {
+      "level": 6,
+      "text": {
+        "ru": "+20% Crit DMG по целям с Overburn.",
+        "en": "+20% Crit DMG against targets with Overburn."
+      }
+    }
+  ],
+  "keys": {
+    "fixed": [
+      {
+        "name": "Fierce Predator",
+        "text": {
+          "ru": "Crushing Revolution по одной цели +30% урона.",
+          "en": "Crushing Revolution deals +30% damage to a single target."
+        }
+      },
+      {
+        "name": "Blazing Fury",
+        "text": {
+          "ru": "+10% урона, если в 3 тайлах нет союзников.",
+          "en": "+10% damage with no allies within 3 tiles."
+        }
+      },
+      {
+        "name": "Instinctive Pursuit",
+        "text": {
+          "ru": "Blazing Assault II на 2 хода, если в начале действия на поле есть враг с Overburn.",
+          "en": "Blazing Assault II for 2 turns if an enemy has Overburn at the start of her action."
+        }
+      }
+    ],
+    "alternatives": [
+      {
+        "name": "Momentary Focus",
+        "text": {
+          "ru": "Ульта дешевле на 1 Confectance.",
+          "en": "The ultimate costs 1 Confectance less."
+        }
+      }
+    ],
+    "common": {
+      "name": "Art of Violence",
+      "text": {
+        "ru": "+3% Crit Rate. С Burn-баффом +5% урона и иммунитет к Frozen и Frigid.",
+        "en": "+3% Crit Rate. With a Burn buff, +5% damage and immunity to Frozen and Frigid."
+      }
+    },
+    "expansion": {
+      "name": "Aerial Bunny Assault",
+      "text": {
+        "ru": "+5% Crit Rate и Crit DMG за каждый пройденный перед атакой тайл, максимум 15%.",
+        "en": "+5% Crit Rate and Crit DMG for each tile moved before the attack, up to 15%."
+      }
+    }
+  },
+  "weapons": [
+    {
+      "ru": "Crowned Jackelope",
+      "en": "Crowned Jackelope"
+    },
+    {
+      "ru": "Rectrix",
+      "en": "Rectrix"
+    },
+    {
+      "ru": "Hare",
+      "en": "Hare"
+    },
+    {
+      "ru": "Pluma Edge",
+      "en": "Pluma Edge"
+    }
+  ],
+  "attachments": {
+    "ru": "Close Assault",
+    "en": "Close Assault"
+  },
+  "substats": {
+    "ru": "ATK% > ATK > Crit Rate > Crit DMG",
+    "en": "ATK% > ATK > Crit Rate > Crit DMG"
+  },
+  "sources": [
+    "gfl2help"
+  ],
+  "presets": []
+}

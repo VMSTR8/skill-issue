@@ -1,0 +1,241 @@
+{
+  "name": "Burn: Qiongjiu + Qiuhua",
+  "element": "Burn",
+  "mode": {
+    "ru": "Босс, 7 ходов",
+    "en": "Boss, 7 turns"
+  },
+  "summary": {
+    "ru": "Qiongjiu отвечает на атаки союзников, а OTs-14 записывает урон отряда и возвращает его двумя залпами.",
+    "en": "Qiongjiu answers allied attacks, while OTs-14 records the team's damage and returns it in two salvos."
+  },
+  "updated": "2027-01-01",
+  "members": [
+    {
+      "doll": "gfl2/qiongjiu",
+      "investment": "V0",
+      "role": {
+        "ru": "Главный урон",
+        "en": "Main damage"
+      },
+      "why": {
+        "ru": "Ходит первой: ульта должна сработать до targeted-атак союзников, на которые она отвечает",
+        "en": "Goes first: her ultimate must be active before the allied targeted attacks she answers"
+      }
+    },
+    {
+      "doll": "gfl2/vector",
+      "investment": "V0",
+      "role": {
+        "ru": "Бафф, тайлы",
+        "en": "Buffs, tiles"
+      },
+      "why": {
+        "ru": "До основного урона: вешает уязвимость к Burn и создаёт тайлы",
+        "en": "Before the main damage: applies Burn vulnerability and creates tiles"
+      }
+    },
+    {
+      "doll": "gfl2/loreley",
+      "investment": "V0",
+      "role": {
+        "ru": "Бафф, защита",
+        "en": "Buffs, defense"
+      },
+      "why": {
+        "ru": "До основного урона: ставит саммон и блокирует попадания",
+        "en": "Before the main damage: places a summon and blocks hits"
+      },
+      "tips": [
+        {
+          "ru": "Hidden Passion нужен для ульты в первый ход.",
+          "en": "Hidden Passion is needed for a turn 1 ultimate."
+        }
+      ]
+    },
+    {
+      "doll": "gfl2/qiuhua",
+      "investment": "V0",
+      "role": {
+        "ru": "Второй урон",
+        "en": "Second damage"
+      },
+      "why": {
+        "ru": "После баффов: чаще всех даёт Qiongjiu триггеры",
+        "en": "After the buffs: gives Qiongjiu the most Triggers"
+      },
+      "evidence": "inference"
+    },
+    {
+      "doll": "gfl2/ots-14",
+      "investment": "V0",
+      "role": {
+        "ru": "Залпы на 4-м и 7-м ходу",
+        "en": "Salvos on turns 4 and 7"
+      },
+      "why": {
+        "ru": "Последняя, кроме 4-го хода: записывает урон всех, кто ходил до неё",
+        "en": "Last, except on turn 4: records the damage of everyone who acted before her"
+      }
+    }
+  ],
+  "counter": {
+    "doll": "gfl2/qiongjiu",
+    "min": 3
+  },
+  "rotations": [
+    {
+      "id": "main",
+      "evidence": "guide",
+      "turns": [
+        {
+          "gfl2/qiongjiu": [
+            "momentum"
+          ],
+          "gfl2/vector": [
+            "finale",
+            "meltdown"
+          ],
+          "gfl2/loreley": [
+            "grace",
+            "brand"
+          ],
+          "gfl2/qiuhua": [
+            "leap",
+            "sizzle"
+          ],
+          "gfl2/ots-14": [
+            "adaptation",
+            "suppression"
+          ]
+        },
+        {
+          "gfl2/qiongjiu": [
+            "momentum"
+          ],
+          "gfl2/vector": [
+            "portent"
+          ],
+          "gfl2/loreley": [
+            "redbound",
+            "prelude"
+          ],
+          "gfl2/qiuhua": [
+            "sizzle"
+          ],
+          "gfl2/ots-14": [
+            "adaptation",
+            "instinct"
+          ]
+        },
+        {
+          "gfl2/qiongjiu": [
+            "momentum"
+          ],
+          "gfl2/vector": [
+            "finale",
+            "meltdown"
+          ],
+          "gfl2/loreley": [
+            "brand",
+            "prelude"
+          ],
+          "gfl2/qiuhua": [
+            "leap",
+            "sizzle"
+          ],
+          "gfl2/ots-14": [
+            "adaptation",
+            "suppression"
+          ]
+        },
+        {
+          "gfl2/qiongjiu": [
+            "momentum"
+          ],
+          "gfl2/vector": [
+            "portent"
+          ],
+          "gfl2/loreley": [
+            "grace",
+            "redbound"
+          ],
+          "gfl2/qiuhua": [
+            "boil"
+          ],
+          "gfl2/ots-14": [
+            "adaptation",
+            "demolition",
+            "blast",
+            "blast",
+            "blast"
+          ]
+        },
+        {
+          "gfl2/qiongjiu": [
+            "momentum"
+          ],
+          "gfl2/vector": [
+            "finale",
+            "meltdown"
+          ],
+          "gfl2/loreley": [
+            "brand",
+            "prelude"
+          ],
+          "gfl2/qiuhua": [
+            "leap",
+            "sizzle"
+          ],
+          "gfl2/ots-14": [
+            "adaptation",
+            "instinct"
+          ]
+        },
+        {
+          "gfl2/qiongjiu": [
+            "momentum"
+          ],
+          "gfl2/vector": [
+            "portent"
+          ],
+          "gfl2/loreley": [
+            "redbound",
+            "prelude"
+          ],
+          "gfl2/qiuhua": [
+            "sizzle"
+          ],
+          "gfl2/ots-14": [
+            "adaptation",
+            "suppression"
+          ]
+        },
+        {
+          "gfl2/qiongjiu": [
+            "momentum"
+          ],
+          "gfl2/vector": [
+            "finale",
+            "meltdown"
+          ],
+          "gfl2/loreley": [
+            "grace",
+            "brand"
+          ],
+          "gfl2/qiuhua": [
+            "leap",
+            "sizzle"
+          ],
+          "gfl2/ots-14": [
+            "adaptation",
+            "demolition",
+            "blast",
+            "blast",
+            "blast"
+          ]
+        }
+      ]
+    }
+  ]
+}

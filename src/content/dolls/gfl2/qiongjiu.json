@@ -221,6 +221,15 @@
   ],
   "presets": [
     {
+      "level": 0,
+      "code": "APC:AR4oqgAhPgg+CD4IPgg+CD4IPggA",
+      "note": {
+        "ru": "Ротация на 7 ходов",
+        "en": "7-turn rotation"
+      },
+      "untested": true
+    },
+    {
       "level": 6,
       "code": "APC:ASQoqgAhPgg+CD4IPgg+CD4IPggA",
       "source": "ruliweb-circle",

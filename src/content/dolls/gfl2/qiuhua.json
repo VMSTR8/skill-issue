@@ -198,9 +198,19 @@
   },
   "sources": [
     "gfl2help",
-    "signal"
+    "signal",
+    "inven-qiuhua"
   ],
   "presets": [
+    {
+      "level": 0,
+      "code": "APC:AfAoVgAh9hMOEA4Q9hMOED4I9hMOEA4Q9hMOEAA=",
+      "note": {
+        "ru": "Ротация на 7 ходов",
+        "en": "7-turn rotation"
+      },
+      "untested": true
+    },
     {
       "level": 6,
       "code": "APC:AfYoVgAgZBQ+CHwQlAwA",
