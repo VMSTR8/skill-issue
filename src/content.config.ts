@@ -67,6 +67,10 @@ const teams = defineCollection({
 		mode: text,
 		summary: text,
 		updated: z.string(),
+		/** Label and place on the game page. A regular team is reachable only from its dolls and other guides. */
+		kind: z.enum(['top', 'author', 'regular']),
+		/** Main damage dealer, large and in the centre of the team card. */
+		lead: reference('dolls'),
 		/** Listed in action order. */
 		members: z.array(
 			z.object({
@@ -92,7 +96,7 @@ const teams = defineCollection({
 				turns: z.array(z.record(z.string(), z.array(z.string()))),
 			}),
 		),
-	}),
+	}).refine((team) => team.members.some((m) => m.doll.id === team.lead.id), { path: ['lead'], message: 'lead is not one of the members' }),
 });
 
 /** Prose. Team guides live at <lang>/<game>/teams/<team>.mdx and pair with the team JSON of the same name. */

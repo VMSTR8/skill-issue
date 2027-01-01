@@ -10,6 +10,8 @@
     "en": "Qiongjiu answers allied attacks, while OTs-14 records the team's damage and returns it in two salvos."
   },
   "updated": "2027-01-01",
+  "kind": "top",
+  "lead": "gfl2/qiongjiu",
   "members": [
     {
       "doll": "gfl2/qiongjiu",

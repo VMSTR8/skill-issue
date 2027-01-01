@@ -1,10 +1,14 @@
 ---
 import { getCollection, getEntries } from 'astro:content';
 import GameLayout from '@/layouts/GameLayout.astro';
+import CopyCode from '@/components/ui/CopyCode.astro';
+import Evidence from '@/components/ui/Evidence.astro';
+import Icon from '@/components/ui/Icon.astro';
 import FactList from '@/components/guide/FactList.astro';
+import TeamCard from '@/components/guide/TeamCard.astro';
 import Terms from '@/components/guide/Terms.astro';
-import Presets from '@/components/guide/Presets.astro';
 import { art, slugify } from '@/lib/art';
+import { readPreset } from '@/lib/preset';
 import { i18n, inEveryLang } from '@/i18n';
 
 export async function getStaticPaths() {
@@ -15,11 +19,18 @@ export async function getStaticPaths() {
 }
 const { doll } = Astro.props;
 const { game, doll: slug } = Astro.params;
-const { t, teamHref, loc } = i18n(Astro.currentLocale);
+const { t, href, loc } = i18n(Astro.currentLocale);
 const d = loc(doll.data);
 const portrait = art(game, 'dolls', slug);
 const sources = await getEntries(doll.data.sources);
-const teams = (await getCollection('teams')).filter((t) => t.data.members.some((m) => m.doll.id === doll.id));
+const order = ['top', 'author', 'regular'];
+const teams = (await getCollection('teams'))
+	.filter((team) => team.data.members.some((m) => m.doll.id === doll.id))
+	.sort((a, b) => order.indexOf(a.data.kind) - order.indexOf(b.data.kind));
+for (const { code, level } of d.presets) {
+	const parsed = readPreset(code);
+	if (parsed.gameId !== d.gameId || parsed.level !== level) throw new Error(`Preset does not match ${doll.id} V${level}: ${code}`);
+}
 
 const hits = { targeted: 'targeted', aoe: 'AoE', none: '' };
 const skills = d.skills.map((s) => ({ ...s, icon: art(game, 'skills', s.icon), tag: [t.kinds[s.kind], hits[s.hit]].filter(Boolean).join(', ') }));
@@ -32,43 +43,90 @@ const alternatives = d.keys.alternatives.map((k) => ({ ...k, icon: art(game, 'ke
 ---
 <GameLayout game={game} title={d.name} description={t.dollLead(d.name)} section="dolls">
 	<Terms game={game}>
-	<div class="masthead">
-		<div>
-			<h1>{d.name}</h1>
-			<p class="meta">{d.element} / {d.class} / {d.weaponType}</p>
-			<p>{d.summary}</p>
-			{teams.length > 0 && <p>{t.teams}: {teams.map((e, i) => <>{i > 0 && ', '}<a href={teamHref(e.id)}>{e.data.name}</a></>)}</p>}
+	<div data-element={d.element}>
+		<a class="back" href={`${href(game)}#dolls-${d.element.toLowerCase()}`}>‹ {t.dolls}</a>
+		<div class="top">
+			<div class="portrait">
+				{portrait ? <img src={portrait} alt={`${t.portrait}: ${d.name}`} width="256" height="256" /> : <b aria-hidden="true">{d.name[0]}</b>}
+			</div>
+			<div class="masthead">
+				<h1>{d.name}</h1>
+				<p class="facts">{d.element}, {d.class}, {d.weaponType}</p>
+				<p>{d.summary}</p>
+			</div>
+			<div class="build">
+				<h2 class="unseen">{t.build}</h2>
+				<ul>
+					{keys.map((k) => (
+						<li data-terms><Icon src={k.icon} name={k.name} size={40} /><span>{k.name}{k.tag !== 'Fixed' && <small>{k.tag}</small>}</span></li>
+					))}
+				</ul>
+				<dl>
+					<dt>{t.weapon}</dt><dd>{d.weapons.map((w, i) => <>{i > 0 && ' › '}{i === 0 ? <strong>{w}</strong> : w}</>)}</dd>
+					<dt>{t.set}</dt><dd>{d.attachments}</dd>
+					<dt>{t.stats}</dt><dd>{d.substats}</dd>
+					{d.presets.length > 0 && (
+						<>
+						<dt>{t.codes}</dt>
+						<dd class="codes">
+							{d.presets.map((p) => (
+								<span><CopyCode code={p.code} text={t.copyLevel(`V${p.level}`)} label={[d.name, p.note].filter(Boolean).join(', ')} />{p.note && <small>{p.note}</small>}{p.untested && <Evidence kind="untested" />}</span>
+							))}
+						</dd>
+						</>
+					)}
+				</dl>
+			</div>
 		</div>
-		{portrait && <img src={portrait} alt={`${t.portrait}: ${d.name}`} width="256" height="256" />}
-	</div>
-	<div class="prose">
-		<h2>{t.howToPlay}</h2>
-		<ul>{d.tips.map((tip) => <li>{tip}</li>)}</ul>
-		<h2>{t.keys}</h2>
-		<FactList items={keys} />
-		<details><summary>{t.otherKeys}</summary><FactList items={alternatives} /></details>
-		<h2>{t.gear}</h2>
-		<ul>
-			<li><strong>{t.weapons}:</strong> {d.weapons.join(', ')}</li>
-			<li><strong>{t.set}:</strong> {d.attachments}</li>
-			<li><strong>{t.stats}:</strong> {d.substats}</li>
-		</ul>
-		{d.presets.length > 0 && <><h2>{t.codes}</h2><Presets doll={doll.id} /></>}
+		<div class="pair">
+			<section><h2>{t.howToPlay}</h2><ul>{d.tips.map((tip) => <li>{tip}</li>)}</ul></section>
+			<section><h2>{t.vLevels}</h2><FactList items={d.vertebrae.map((v) => ({ name: `V${v.level}`, text: v.text }))} icons={false} /></section>
+		</div>
+		{teams.length > 0 && <><h2>{t.teams}</h2><div class="teams">{teams.map((team) => <TeamCard team={team} lazy />)}</div></>}
 		<h2>{t.skills}</h2>
 		<FactList items={skills} />
-		<h2>{t.vLevels}</h2>
-		<FactList items={d.vertebrae.map((v) => ({ name: `V${v.level}`, text: v.text }))} icons={false} />
+		<h2>{t.keysInDetail}</h2>
+		<FactList items={keys} />
+		{alternatives.length > 0 && <details><summary>{t.otherKeys}</summary><FactList items={alternatives} /></details>}
 		<h2>{t.sources}</h2>
-		<ul>{sources.map((s) => <li><a href={s.data.url}>{loc(s.data.title)}</a>{s.data.updated && `, ${s.data.updated}`}</li>)}</ul>
+		<ul class="sources">{sources.map((s) => <li><a href={s.data.url}>{loc(s.data.title)}</a>{s.data.updated && `, ${s.data.updated}`}</li>)}</ul>
 	</div>
 	</Terms>
 </GameLayout>
 <style>
-	.masthead { display: flex; justify-content: space-between; align-items: end; gap: 2rem; }
-	.masthead p { margin-block: 0.4rem 0; max-inline-size: 40rem; }
-	.masthead img { inline-size: clamp(8rem, 26vw, 16rem); block-size: auto; margin-block-end: -1.3rem; }
-	.meta { color: var(--accent-text); font-family: var(--font-display); }
-	.prose { max-inline-size: 50rem; }
+	.top { display: grid; grid-template: 'portrait head' auto 'portrait build' 1fr / 21rem minmax(0, 1fr); gap: 1.1rem 2.25rem; }
+	.portrait { grid-area: portrait; display: flex; align-items: end; justify-content: center; min-block-size: 24rem; overflow: hidden; background: linear-gradient(0deg, color-mix(in srgb, var(--element) 45%, var(--surface)), var(--surface) 85%); }
+	.portrait img { flex: none; inline-size: 118%; max-inline-size: none; mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent), linear-gradient(transparent, #000 12%); mask-composite: intersect; }
+	.portrait b { align-self: center; font: 700 9rem var(--font-display); color: var(--element); }
+	.masthead { grid-area: head; }
+	h1 { font-size: clamp(1.9rem, 4.5vw, 3.1rem); }
+	.masthead p { max-inline-size: 44rem; margin: 0.4rem 0 0; line-height: 1.5; color: var(--muted); }
+	.masthead .facts { font: 500 1.06rem var(--font-display); color: var(--element); }
+	.build { grid-area: build; position: relative; container-type: inline-size; padding: 1.1rem 1.25rem; background: var(--surface); }
+	.build ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem 0.7rem; }
+	.build li { display: flex; align-items: center; gap: 0.5rem; margin: 0; min-inline-size: 0; min-block-size: 2.75rem; font-size: 0.875rem; line-height: 1.25; }
+	.build li > span:last-child { min-inline-size: 0; overflow-wrap: break-word; }
+	.build li :global(.term) { text-decoration-color: var(--line); }
+	.build li small { display: block; color: var(--element); }
+	dl { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.5rem 1rem; margin: 1rem 0 0; line-height: 1.45; }
+	dt { color: var(--muted); }
+	dd { margin: 0; }
+	.codes { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; }
+	.codes > span { display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; align-items: center; min-inline-size: 0; }
+	.codes small { color: var(--muted); }
+	.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; }
+	h2 { font-size: 1.5rem; }
+	.pair section > ul { margin: 0; padding-inline-start: 1.25rem; }
+	.pair li::marker { color: var(--element); }
+	.teams { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1.25rem 1rem; }
 	details { margin-block-start: 1rem; }
-	@media (max-width: 40rem) { .masthead { align-items: start; gap: 1rem; } .masthead img { inline-size: 7rem; } }
+	.sources { margin: 0; padding-inline-start: 1.25rem; }
+	@container (width < 42rem) { .build ul { grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); } }
+	@container (width < 24rem) { dl { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; } dd { margin-block-end: 0.5rem; } }
+	@media (max-width: 62rem) { .top { grid-template-columns: 14rem minmax(0, 1fr); column-gap: 1.5rem; } .pair { grid-template-columns: minmax(0, 1fr); } }
+	@media (max-width: 44rem) {
+		.top { grid-template: 'portrait' auto 'head' auto 'build' auto / minmax(0, 1fr); }
+		.portrait { align-items: start; min-block-size: 0; block-size: 15rem; }
+		.portrait img { inline-size: 17rem; }
+	}
 </style>

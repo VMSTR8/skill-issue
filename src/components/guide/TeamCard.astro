@@ -1,0 +1,54 @@
+---
+/** A team as a group photo: the main doll large in the centre, the rest around her. One link as a whole. */
+import { getEntry, type CollectionEntry } from 'astro:content';
+import { i18n } from '@/i18n';
+import { art } from '@/lib/art';
+import { shortName } from '@/lib/names';
+interface Props { team: CollectionEntry<'teams'>; /** For cards below the first screen or in a closed tab. */ lazy?: boolean }
+const { team, lazy = false } = Astro.props;
+const { t, teamHref } = i18n(Astro.currentLocale);
+const { members, lead, kind, element } = team.data;
+const dolls = await Promise.all(
+	members.map(async (m) => {
+		const doll = await getEntry(m.doll);
+		if (!doll) throw new Error(`Unknown doll: ${m.doll.id}`);
+		const [game, slug] = doll.id.split('/');
+		return { id: doll.id, name: doll.data.name, level: m.investment, portrait: art(game, 'dolls', slug) };
+	}),
+);
+const main = dolls.filter((d) => d.id === lead.id);
+const rest = dolls.filter((d) => d.id !== lead.id);
+const photo = [...rest.slice(0, 2), ...main, ...rest.slice(2)];
+const named = [...main, ...rest];
+---
+<a class="card" href={teamHref(team.id)} data-element={element}>
+	<span class="photo" aria-hidden="true">
+		{photo.map((d) => <span class:list={{ lead: d.id === lead.id }}>{d.portrait ? <img src={d.portrait} alt="" width="256" height="256" loading={lazy ? 'lazy' : undefined} /> : <b>{d.name[0]}</b>}</span>)}
+	</span>
+	{kind !== 'regular' && <span class:list={['tag', kind]}>{t.teamKinds[kind]}</span>}
+	<h3>{shortName(team.data)}</h3>
+	<span class="names">{named.map((d, i) => <>{i > 0 && ', '}<span>{d.name}{d.level !== 'V0' && <b> {d.level}</b>}</span></>)}</span>
+</a>
+<style>
+	.card { display: block; position: relative; container-type: inline-size; color: var(--text); text-decoration: none; }
+	.photo { display: flex; justify-content: center; align-items: end; aspect-ratio: 2.15; overflow: hidden; background: linear-gradient(0deg, color-mix(in srgb, var(--element) 38%, var(--surface)), var(--surface) 85%); }
+	.photo span { flex: none; inline-size: 26%; filter: brightness(0.72); transition: filter 0.2s; }
+	.photo span + span { margin-inline-start: -10.5%; }
+	.photo .lead { z-index: 1; inline-size: 38%; filter: none; }
+	/* Some portraits have a background of their own, soft edges hide its borders. */
+	img { inline-size: 100%; mask: linear-gradient(90deg, transparent, #000 16% 84%, transparent), linear-gradient(transparent, #000 14%); mask-composite: intersect; }
+	.photo b { display: grid; place-items: center; aspect-ratio: 1; font: 700 3rem var(--font-display); color: var(--element); }
+	.photo .lead b { font-size: 5rem; }
+	.tag { position: absolute; inset: 0 auto auto 0; z-index: 2; }
+	h3 { margin: 0.7rem 0 0.15rem; font-size: 1.4rem; }
+	.names { display: block; color: var(--muted); font-size: 0.92rem; line-height: 1.45; text-wrap: pretty; }
+	.names span { white-space: nowrap; }
+	.names b { color: var(--author); font-weight: 600; }
+	@media (hover: hover) { .card:hover h3 { color: var(--element); } .card:hover .photo span { filter: none; } }
+	@container (width > 58rem) {
+		.photo { aspect-ratio: auto; block-size: 17rem; }
+		.photo span { inline-size: 12.5rem; }
+		.photo span + span { margin-inline-start: -2.4rem; }
+		.photo .lead { inline-size: 16.5rem; }
+	}
+</style>

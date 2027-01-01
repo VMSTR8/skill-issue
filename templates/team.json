@@ -10,6 +10,8 @@
     "en": "What the team is built on, one sentence."
   },
   "updated": "YYYY-MM-DD",
+  "kind": "top",
+  "lead": "gfl2/doll-id",
   "members": [
     {
       "doll": "gfl2/doll-id",

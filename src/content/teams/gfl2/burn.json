@@ -10,6 +10,8 @@
     "en": "Qiongjiu shoots after every allied targeted attack, the others set her up and boost Burn damage."
   },
   "updated": "2026-12-31",
+  "kind": "author",
+  "lead": "gfl2/qiongjiu",
   "members": [
     {
       "doll": "gfl2/qiongjiu",

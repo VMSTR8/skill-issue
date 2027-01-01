@@ -3,12 +3,13 @@ import { getCollection, getEntry, render } from 'astro:content';
 import { i18n, inEveryLang } from '@/i18n';
 import GameLayout from '@/layouts/GameLayout.astro';
 import Evidence from '@/components/ui/Evidence.astro';
-import Toc from '@/components/ui/Toc.astro';
 import Note from '@/components/ui/Note.astro';
 import Builds from '@/components/guide/Builds.astro';
+import GuideTabs from '@/components/guide/GuideTabs.astro';
 import Rotation from '@/components/guide/Rotation.astro';
 import Squad from '@/components/guide/Squad.astro';
 import Terms from '@/components/guide/Terms.astro';
+import { shortName } from '@/lib/names';
 
 export async function getStaticPaths() {
 	return inEveryLang((await getCollection('teams')).map((team) => {
@@ -17,33 +18,35 @@ export async function getStaticPaths() {
 	}));
 }
 const { team } = Astro.props;
-const { lang, t, loc } = i18n(Astro.currentLocale);
+const { lang, t, loc, href } = i18n(Astro.currentLocale);
 const { game, team: slug } = Astro.params;
+const { element, kind, mode, summary } = team.data;
 const guide = await getEntry('guides', `${lang}/${game}/teams/${slug}`);
 if (!guide) throw new Error(`Missing guide: ${lang}/${game}/teams/${slug}`);
-const { Content, headings } = await render(guide);
-const toc = headings.filter((h) => h.depth === 2);
+const { Content } = await render(guide);
+/** An element with regular teams only has no section on the game page. */
+const listed = (await getCollection('teams')).some((e) => e.id.startsWith(`${game}/`) && e.data.element === element && e.data.kind !== 'regular');
 ---
 <GameLayout game={game} title={guide.data.title} description={guide.data.description} section="teams">
 	<Terms game={game}>
-	<div class="masthead">
-		<h1>{team.data.name}</h1>
-		<p class="mode">{loc(team.data.mode)}</p>
-		<p>{loc(team.data.summary)}</p>
-	</div>
-	<h2 class="order">{t.turnOrder}</h2>
-	<Squad team={team.id} />
-	<div class="columns">
-		<Toc items={toc.map((h) => ({ id: h.slug, label: h.text }))} />
-		<div class="prose"><Content components={{ Builds, Evidence, Note, Rotation }} /></div>
+	<div data-element={element}>
+		<a class="back" href={`${href(game)}#${listed ? element.toLowerCase() : 'teams'}`}>‹ {listed ? element : t.teams}</a>
+		<div class="masthead">
+			<h1>{shortName(team.data)}</h1>
+			{kind !== 'regular' && <span class:list={['tag', kind]}>{t.teamKinds[kind]}</span>}
+			<span class="mode">{loc(mode)}</span>
+			<p>{loc(summary)}</p>
+			{kind === 'author' && <p class="note">{t.authorNote}</p>}
+		</div>
+		<Squad team={team.id} />
+		<GuideTabs team={team} guide={guide.id}><Content components={{ Builds, Evidence, Note, Rotation }} /></GuideTabs>
 	</div>
 	</Terms>
 </GameLayout>
 <style>
-	.masthead p { font-size: 1.15rem; color: var(--muted); max-inline-size: 44rem; margin-block-end: 0; }
-	.masthead .mode { font-size: 1rem; font-weight: 700; color: var(--accent-text); margin-block: 0 0.4rem; }
-	.order { font-size: 1.2rem; margin: 1.5rem 0 0.75rem; }
-	.columns { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 3rem; margin-block-start: 3rem; }
-	.prose > :global(p), .prose > :global(ul), .prose > :global(ol) { max-inline-size: 46rem; }
-	@media (max-width: 70rem) { .columns { grid-template-columns: minmax(0, 1fr); margin-block-start: 2rem; } }
+	.masthead { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; }
+	h1 { font-size: clamp(1.9rem, 4.5vw, 3.1rem); }
+	.mode { font: 500 1rem var(--font-display); color: var(--muted); }
+	p { flex-basis: 100%; max-inline-size: 44rem; margin: 0; font-size: 1.06rem; line-height: 1.5; color: var(--muted); }
+	.note { font-size: 0.94rem; }
 </style>

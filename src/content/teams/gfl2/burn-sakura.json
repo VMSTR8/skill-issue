@@ -10,6 +10,8 @@
     "en": "Sakura places marks and every Burn attack of the team sets them off."
   },
   "updated": "2027-01-01",
+  "kind": "regular",
+  "lead": "gfl2/qiuhua",
   "members": [
     {
       "doll": "gfl2/vector",

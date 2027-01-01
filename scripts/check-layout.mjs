@@ -37,7 +37,8 @@ function probe(narrow) {
 	const all = [...document.body.querySelectorAll('*')].filter(shown);
 	const extra = document.documentElement.scrollWidth - innerWidth;
 	if (extra > 0) out.push(`page scrolls sideways by ${extra}px`);
-	const scrolls = (e) => { for (let p = e; p !== document.body; p = p.parentElement) if (['auto', 'scroll'].includes(getComputedStyle(p).overflowX)) return true; return false; };
+	// A picture may be cropped by its frame on purpose, text may only scroll.
+	const scrolls = (e) => { for (let p = e; p !== document.body; p = p.parentElement) if (['auto', 'scroll', ...(e.localName === 'img' ? ['hidden', 'clip'] : [])].includes(getComputedStyle(p).overflowX)) return true; return false; };
 	const wide = all.find((e) => box(e).right > innerWidth + 1 && !scrolls(e));
 	if (wide) out.push(`past the right edge: ${label(wide)}`);
 	const clipped = all.find((e) => e.children.length === 0 && e.localName !== 'code' && getComputedStyle(e).display !== 'inline' && e.scrollWidth > e.clientWidth + 1 && e.clientWidth);

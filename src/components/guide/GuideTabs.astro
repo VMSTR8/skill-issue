@@ -1,0 +1,41 @@
+---
+/**
+ * Puts the five sections of a team guide into three tabs by the moment they are needed.
+ * The guide itself is plain MDX and does not know about the tabs. Sections are found by number,
+ * because their titles differ between languages. The order is fixed by templates/team.mdx.
+ */
+import { getEntry, type CollectionEntry } from 'astro:content';
+import Evidence from '@/components/ui/Evidence.astro';
+import TabSet from '@/components/ui/TabSet.astro';
+import { i18n } from '@/i18n';
+import { splitSections } from '@/lib/sections';
+interface Props { team: CollectionEntry<'teams'>; /** Guide id, for the build error. */ guide: string }
+const { team, guide } = Astro.props;
+const { t, loc } = i18n(Astro.currentLocale);
+const [positioning, rotation, builds, invest, replacements] = splitSections(await Astro.slots.render('default'), 5, guide);
+const reasons = await Promise.all(team.data.members.map(async (m) => ({ name: (await getEntry(m.doll))?.data.name, why: loc(m.why), evidence: m.evidence })));
+---
+<TabSet label={t.guideSections} tabs={[{ id: 'fight', label: t.fight }, { id: 'prepare', label: t.prepare }, { id: 'improve', label: t.improve }]}>
+	<section id="fight" data-panel="fight" class="prose">
+		<h2 class="tab-title">{t.fight}</h2>
+		<Fragment set:html={rotation} />
+	</section>
+	<section id="prepare" data-panel="prepare" class="prose">
+		<h2 class="tab-title">{t.prepare}</h2>
+		<Fragment set:html={builds} />
+		<Fragment set:html={positioning} />
+		<h2>{t.whyOrder}</h2>
+		<ol>{reasons.map((r) => <li><strong>{r.name}.</strong> {r.why}. {r.evidence && <Evidence kind={r.evidence} />}</li>)}</ol>
+	</section>
+	<section id="improve" data-panel="improve" class="prose">
+		<h2 class="tab-title">{t.improve}</h2>
+		<Fragment set:html={invest} />
+		<Fragment set:html={replacements} />
+	</section>
+</TabSet>
+<style>
+	section :global(h2) { font-size: 1.5rem; }
+	.tab-title + :global(h2) { margin-block-start: 0; }
+	section :global(:is(ul, ol) > li::marker) { color: var(--element); font-weight: 700; }
+	section > :global(:is(ul, ol)) { padding-inline-start: 1.25rem; max-inline-size: 60rem; }
+</style>

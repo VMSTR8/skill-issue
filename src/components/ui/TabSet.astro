@@ -1,0 +1,88 @@
+---
+/**
+ * Tabs made of plain links. A panel is any element inside with data-panel="<tab id>", several may share one tab.
+ * Without JavaScript every panel is visible and the tabs are links to them.
+ * A link with data-tab anywhere inside switches tabs too. Sets can be nested.
+ */
+interface Props {
+	tabs: { id: string; label: string; /** Read aloud instead of a short label. */ name?: string; element?: string }[];
+	label: string;
+	look?: 'bar' | 'steps';
+}
+const { tabs, label, look = 'bar' } = Astro.props;
+---
+<tab-set>
+	<nav class={look} aria-label={label} style={`--tabs:${tabs.length}`}>
+		{tabs.map((tab, i) => <a href={`#${tab.id}`} data-tab data-element={tab.element} aria-label={tab.name} aria-current={i === 0 ? 'true' : undefined}>{tab.label}</a>)}
+	</nav>
+	<slot />
+</tab-set>
+<style>
+	tab-set { display: block; position: relative; container-type: inline-size; }
+	a { display: grid; place-items: center; min-block-size: var(--tap); text-decoration: none; text-align: center; font: 700 1.1rem / 1.2 var(--font-display); }
+	.bar { position: sticky; inset-block-start: 0; z-index: 3; display: flex; margin-block-end: 1.75rem; background: var(--bar); backdrop-filter: blur(12px); border-block-end: 1px solid var(--line); }
+	.bar a { min-block-size: 3.25rem; padding-inline: 1.5rem; margin-block-end: -1px; color: var(--muted); border-block-end: 3px solid transparent; }
+	.bar a[aria-current] { color: var(--text); border-color: var(--element); }
+	.bar a[data-element][aria-current] { color: var(--element); }
+	.steps { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-block-end: 1rem; }
+	.steps a { min-inline-size: 3rem; min-block-size: 3rem; background: var(--surface); color: var(--text); font-size: 1.2rem; }
+	.steps a[aria-current] { background: var(--element); color: var(--on-accent); }
+	@media (hover: hover) {
+		.bar a:hover { color: var(--text); }
+		.steps a:not([aria-current]):hover { background: var(--surface-2); }
+	}
+	@container (width < 44rem) {
+		.bar { display: grid; grid-template-columns: repeat(min(3, var(--tabs)), minmax(0, 1fr)); }
+		.bar a { min-block-size: var(--tap); padding-inline: 0.25rem; font-size: 1rem; }
+		.steps { position: sticky; inset-block-start: var(--tap); z-index: 2; display: grid; grid-template-columns: repeat(min(7, var(--tabs)), minmax(0, 1fr)); padding-block: 0.5rem; background: var(--bar); backdrop-filter: blur(12px); }
+		.steps a { min-inline-size: 0; }
+	}
+	/* Room for the sticky rows above a section opened by a link. */
+	tab-set :global([id]) { scroll-margin-block-start: 5rem; }
+	@container (width < 44rem) { tab-set :global([id]) { scroll-margin-block-start: 7.5rem; } }
+	/* These numbers are not sticky on wide screens: a link to a panel must leave them in view. */
+	@container (width >= 44rem) { .steps ~ :global([data-panel]) { scroll-margin-block-start: 9rem; } }
+	/* Panels have a display of their own on the pages, and it must not show a closed one. */
+	:global([data-panel][hidden]) { display: none !important; }
+	/* Until the script runs, so the page does not jump. */
+	@media (scripting: enabled) { tab-set:not(:defined) :global([data-panel] ~ [data-panel]) { display: none; } }
+</style>
+<script>
+	customElements.define('tab-set', class extends HTMLElement {
+		connectedCallback() {
+			const own = (selector: string) => [...this.querySelectorAll<HTMLElement>(selector)].filter((e) => e.closest('tab-set') === this);
+			const nav = this.querySelector('nav')!;
+			const tabs = [...nav.querySelectorAll('a')];
+			const panels = own('[data-panel]');
+			const open = (id?: string) => {
+				for (const panel of panels) panel.hidden = panel.dataset.panel !== id;
+				for (const tab of tabs) tab.hash === `#${id}` ? tab.setAttribute('aria-current', 'true') : tab.removeAttribute('aria-current');
+			};
+			/** A target outside this set changes nothing here. */
+			const openTarget = () => {
+				const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+				const panel = target && panels.find((p) => p.contains(target));
+				if (!panel) return;
+				open(panel.dataset.panel);
+				target.scrollIntoView();
+			};
+			for (const link of own('a[data-tab]') as HTMLAnchorElement[]) {
+				link.addEventListener('click', (e) => {
+					if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+					e.preventDefault();
+					const id = link.hash.slice(1);
+					open(id);
+					history.replaceState(null, '', link.hash);
+					// "Next" disappears with its panel, so the focus moves to the tab it opened.
+					if (!nav.contains(link)) tabs.find((tab) => tab.hash === link.hash)?.focus();
+					// Switched from the sticky row in the middle of a long section: start the new one from its top.
+					const panel = panels.find((p) => !p.hidden);
+					if (panel && panel.getBoundingClientRect().top < nav.getBoundingClientRect().bottom - 1) panel.scrollIntoView();
+				});
+			}
+			open(panels[0]?.dataset.panel);
+			openTarget();
+			addEventListener('hashchange', openTarget);
+		}
+	});
+</script>

@@ -1,63 +1,56 @@
 ---
+/** The team in action order. Each doll is a link to her page. */
 import { getEntry } from 'astro:content';
-import Evidence from '@/components/ui/Evidence.astro';
 import { art } from '@/lib/art';
 import { breakable } from '@/lib/names';
 import { i18n } from '@/i18n';
 interface Props { team: string }
-const { dollHref, loc } = i18n(Astro.currentLocale);
+const { dollHref, loc, t } = i18n(Astro.currentLocale);
 const team = await getEntry('teams', Astro.props.team);
 if (!team) throw new Error(`Unknown team: ${Astro.props.team}`);
-const members = await Promise.all(
-	team.data.members.map(async (m) => {
+const { members, lead, element } = team.data;
+const dolls = await Promise.all(
+	members.map(async (m) => {
 		const doll = await getEntry(m.doll);
 		if (!doll) throw new Error(`Unknown doll: ${m.doll.id}`);
 		const [game, slug] = doll.id.split('/');
-		return { ...m, role: loc(m.role), why: loc(m.why), id: doll.id, data: doll.data, portrait: art(game, 'dolls', slug) };
+		return { id: doll.id, name: doll.data.name, level: m.investment, role: loc(m.role), portrait: art(game, 'dolls', slug) };
 	}),
 );
 ---
-<div class="squad"><ol>
-	{members.map((m, i) => (
-		<li>
-			<a href={dollHref(m.id)}>
-				<span class="n" aria-hidden="true">{i + 1}</span>
-				<span class="portrait" aria-hidden="true">
-					{m.portrait ? <img src={m.portrait} alt="" width="256" height="256" /> : <b>{m.data.name[0]}</b>}
-				</span>
-				<span class="name">{breakable(m.data.name)}</span>
-				<span class="level">{m.investment}</span>
-				<span class="role">{m.role}</span>
+<div class="squad" data-element={element}><ol aria-label={t.turns}>
+	{dolls.map((d, i) => (
+		<li class:list={{ lead: d.id === lead.id }}>
+			<a href={dollHref(d.id)}>
+				<span class="portrait" aria-hidden="true">{d.portrait ? <img src={d.portrait} alt="" width="256" height="256" /> : <b>{d.name[0]}</b>}</span>
+				<strong><i aria-hidden="true">{i + 1}</i> {breakable(d.name)}{d.level !== 'V0' && <em> {d.level}</em>}</strong>
+				<small>{d.role}</small>
 			</a>
-			<p><span class="who">{m.data.name}. {m.role}.</span> {m.why} {m.evidence && <Evidence kind={m.evidence} />}</p>
 		</li>
 	))}
 </ol></div>
 <style>
-	.squad { container-type: inline-size; }
-	ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.6rem; }
-	li { display: grid; grid-row: span 2; grid-template-rows: subgrid; margin: 0; }
-	a { display: grid; grid-template-columns: 1fr auto; position: relative; color: inherit; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-block-end: 3px solid var(--accent); }
-	a:hover { border-color: var(--accent); }
-	.n { position: absolute; z-index: 1; inset: 0 auto auto 0; inline-size: 2rem; line-height: 2rem; text-align: center; background: var(--accent); color: var(--on-accent); font: 700 1.1rem / 2rem var(--font-display); }
-	.portrait { grid-column: 1 / -1; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; background: linear-gradient(var(--surface-2), var(--surface)); }
-	.portrait img { inline-size: 100%; block-size: 100%; object-fit: cover; }
-	.portrait b { font: 700 4rem / 1 var(--font-display); color: var(--line); }
-	.name { padding: 0.5rem 0 0 0.75rem; font: 700 1.15rem / 1.2 var(--font-display); }
-	.level { padding: 0.5rem 0.75rem 0 0; font: 700 1.05rem / 1.2 var(--font-display); color: var(--accent-text); }
-	.role { grid-column: 1 / -1; padding: 0.15rem 0.75rem 0.6rem; font-size: 0.88rem; color: var(--muted); }
-	p { margin: 0; font-size: 0.88rem; line-height: 1.45; color: var(--muted); }
-	.who { display: none; }
-	/* Narrow: a strip of portraits, then one line of explanation per doll. */
-	@container (width < 38rem) {
-		ol { gap: 0.25rem; }
-		li { display: contents; }
-		a { grid-row: 1; grid-template-columns: minmax(0, 1fr); text-align: center; }
-		.n { inline-size: 1.35rem; font: 700 0.9rem / 1.35rem var(--font-display); }
-		.role { display: none; }
-		.name { padding: 0.35rem 0 0; font-size: 0.8125rem; letter-spacing: -0.03em; }
-		.level { padding: 0 0 0.35rem; font-size: 0.9rem; }
-		.who { display: inline; color: var(--text); font-weight: 600; }
-		p { grid-column: 1 / -1; margin-block: 0.3rem 0; font-size: 0.92rem; }
+	.squad { --photo: 15.5rem; container-type: inline-size; margin-block: 1.5rem 2.5rem; }
+	ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: clip; background: linear-gradient(0deg, color-mix(in srgb, var(--element) 38%, var(--surface)), var(--surface) 85%) 0 0 / 100% var(--photo) no-repeat; }
+	li { margin: 0; }
+	.lead { position: relative; z-index: 1; }
+	a { display: block; color: var(--text); text-decoration: none; }
+	.portrait { display: flex; justify-content: center; align-items: end; block-size: var(--photo); overflow-y: clip; }
+	img { flex: none; inline-size: min(118%, var(--photo) * 1.05); max-inline-size: none; filter: brightness(0.8); mask: linear-gradient(90deg, transparent, #000 15% 85%, transparent), linear-gradient(transparent, #000 14%); mask-composite: intersect; }
+	.lead img { inline-size: min(136%, var(--photo) * 1.1); filter: none; }
+	.portrait b { align-self: center; font: 700 4rem var(--font-display); color: var(--element); }
+	strong { display: block; padding: 0.75rem 0.5rem 0 0; font: 700 1.15rem / 1.2 var(--font-display); }
+	i { font-style: normal; color: var(--element); }
+	em { font-style: normal; color: var(--author); }
+	small { display: block; padding: 0.15rem 0.5rem 0 0; font-size: 0.9rem; line-height: 1.35; color: var(--muted); }
+	@media (hover: hover) { a:hover img { filter: none; } a:hover strong { color: var(--element); } }
+	@container (width < 60rem) { ol { --photo: 11rem; } }
+	@container (width < 40rem) {
+		ol { --photo: 6.5rem; }
+		strong { padding: 0.45rem 0.2rem 0 0; font-size: 0.8125rem; letter-spacing: -0.03em; }
+		a { position: relative; }
+		i { position: absolute; inset: 0.15rem auto auto 0.25rem; font-size: 0.95rem; }
+		em { display: block; }
+		small { font-size: 0.8125rem; line-height: 1.25; letter-spacing: -0.02em; overflow-wrap: anywhere; hyphens: auto; }
 	}
 </style>

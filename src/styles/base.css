@@ -22,6 +22,10 @@
 		--element: var(--accent);
 		--good: light-dark(#1d7a45, #6fcf97);
 		--warn: light-dark(#8a5a00, #e8b84f);
+		/* The author's own team and V-levels above V0. */
+		--author: light-dark(#7a5b00, #f0d060);
+		/* Sticky rows of tabs. A theme with a picture behind the page makes it translucent, the row blurs what is under it. */
+		--bar: var(--bg);
 		--font-display: var(--font-exo), system-ui, sans-serif;
 		--font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 		--page: 76rem;
@@ -50,10 +54,19 @@
 	.lang a[aria-current] { background: var(--accent); color: var(--on-accent); }
 	/* No room for both: keep only the language you can switch to. */
 	@media (max-width: 22.4rem) { .lang a[aria-current] { display: none; } }
+	/* Link to the list above the page title. */
+	.back { display: inline-flex; align-items: center; min-block-size: var(--tap); color: var(--muted); font: 500 1rem var(--font-display); text-decoration: none; }
+	.back:hover { color: var(--text); }
+	/* Label of a team, on its card and on its page. */
+	.tag { padding-inline: 0.55rem; background: var(--element); color: var(--on-accent); font: 700 0.8125rem / 1.5rem var(--font-display); }
+	.tag.author { background: var(--author); }
+	/* The tab already says it. Needed only when all panels are visible at once. */
+	@media (scripting: enabled) { .tab-title { display: none; } }
 	/* Page title for screen readers and search, where the page speaks for itself. */
 	.unseen { position: absolute; clip-path: inset(50%); pointer-events: none; }
 	.wrap { max-inline-size: var(--page); margin-inline: auto; padding-inline: max(clamp(1rem, 4vw, 2rem), env(safe-area-inset-left), env(safe-area-inset-right)); }
 	.prose table:not([class]) { border-collapse: collapse; }
 	.prose > table { inline-size: 100%; }
 	.prose > table :is(th, td) { text-align: start; vertical-align: top; padding: 0.7rem 0.75rem 0.7rem 0; border-block-end: 1px solid var(--line); }
+	@media (max-width: 30rem) { .prose > table { font-size: 0.875rem; } .prose > table :is(th, td) { padding-inline-end: 0.5rem; } }
 }

@@ -10,6 +10,8 @@
     "en": "Centaureissi heals the team and strengthens Cecilia, who attacks every turn and shields everyone."
   },
   "updated": "2027-01-01",
+  "kind": "top",
+  "lead": "gfl2/cecilia",
   "members": [
     {
       "doll": "gfl2/loreley",
